@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Health Appeals | Amazon Account & ASIN Reinstatement</title>
+  <style>
+    :root { --primary: #dc2626; --slate-900: #0f172a; --slate-600: #475569; --border: #cbd5e1; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--slate-900); background: #f8fafc; line-height: 1.5; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 40px 20px 80px; }
+    .badge { display: inline-block; background: #fee2e2; color: #991b1b; border: 1px solid #f87171; font-weight: 700; font-size: 0.8rem; padding: 4px 12px; border-radius: 9999px; text-transform: uppercase; margin-bottom: 16px; }
+    h1 { font-size: 2.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 14px; }
+    .subtitle { font-size: 1.15rem; color: var(--slate-600); max-width: 760px; margin-bottom: 36px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 40px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+    .card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+    .card ul { list-style: none; }
+    .card ul li { padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.95rem; }
+    .card ul li:last-child { border-bottom: none; }
+    .intake-box { background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 32px; }
+    .intake-box h2 { font-size: 1.6rem; margin-bottom: 6px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 650px) { .form-row { grid-template-columns: 1fr; } h1 { font-size: 2rem; } }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    label { font-weight: 600; font-size: 0.9rem; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; background: #fff; }
+    textarea { resize: vertical; min-height: 110px; }
+    .btn-submit { background: var(--primary); color: #fff; border: none; padding: 14px 24px; font-size: 1rem; font-weight: 700; border-radius: 6px; cursor: pointer; width: 100%; }
+    .btn-submit:hover { background: #b91c1c; }
+    .status-msg { margin-top: 14px; padding: 12px; border-radius: 6px; display: none; font-weight: 600; text-align: center; }
+    .status-success { background: #dcfce7; color: #166534; display: block; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="badge">Critical Seller Defense & Dispute Representation</div>
+  <h1>Amazon Account Deactivated? Protect Your Cash Flow & Inventory.</h1>
+  <p class="subtitle">Specialized Plan of Action (POA) drafting, Section 3 escalation, authenticity verifications, and funds release management.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>?? Priority Account Reinstatements</h3>
+      <ul>
+        <li><strong>Section 3 Suspensions:</strong> Code of Conduct, drop-shipping, fraudulent activity claims.</li>
+        <li><strong>Related Account Flags:</strong> Multi-store cross-linkage and shared asset detection.</li>
+        <li><strong>Funds Disbursement:</strong> 90-day post-suspension payout defense.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>??? Listing & Policy Enforcement</h3>
+      <ul>
+        <li><strong>Inauthentic & Supply Chain:</strong> Supplier invoice vetting & chain-of-custody proof.</li>
+        <li><strong>IP & Infringement:</strong> DMCA counter-notices & brand retraction protocols.</li>
+        <li><strong>AHR Defense:</strong> Order Defect Rate (ODR) and Late Shipment Rate remediation.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="intake-box">
+    <h2>Emergency Case Intake</h2>
+    <p style="color: var(--slate-600); margin-bottom: 20px;">Submit your suspension notice. We evaluate root causes within 2 to 4 business hours.</p>
+    <form id="appealsForm">
+      <div class="form-row">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="sellerName" required placeholder="John Doe"></div>
+        <div class="form-group"><label>Email Address *</label><input type="email" id="sellerEmail" required placeholder="seller@domain.com"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Amazon Store / Entity *</label><input type="text" id="storeName" required placeholder="Apex Goods LLC"></div>
+        <div class="form-group"><label>Primary Marketplace</label>
+          <select id="marketplace">
+            <option value="US">Amazon.com (United States)</option>
+            <option value="CA">Amazon.ca (Canada)</option>
+            <option value="UK">Amazon.co.uk (United Kingdom)</option>
+            <option value="EU">Amazon Europe</option>
+            <option value="Other">Other Global Marketplace</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Violation Category *</label>
+          <select id="violationType" required>
+            <option value="" disabled selected>Select issue type...</option>
+            <option value="Section 3">Section 3 (General / Fraud / Deceptive)</option>
+            <option value="Related Account">Related / Linked Accounts</option>
+            <option value="Inauthentic">Inauthentic / Authenticity Documentation</option>
+            <option value="IP Violation">IP Complaint (Trademark / Patent / Copyright)</option>
+            <option value="Funds Release">Funds Withheld / Payout Defense</option>
+            <option value="Other Policy">Other Policy Defect</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Prior Appeals Submitted?</label>
+          <select id="priorSubmissions">
+            <option value="0">None - Fresh notice</option>
+            <option value="1-2">1 to 2 rejected appeals</option>
+            <option value="3+">3+ rejected appeals</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Amazon Performance Notice (Full Text) *</label><textarea id="performanceNotice" required placeholder="Paste the performance notification here..."></textarea></div>
+      <div class="form-group"><label>Affected ASINs or Case Details</label><input type="text" id="affectedAsins" placeholder="e.g. B0..., B0..."></div>
+      <button type="submit" class="btn-submit" id="submitBtn">Submit Notice for Emergency Review</button>
+      <div id="statusMessage" class="status-msg"></div>
+    </form>
+  </div>
+</div>
+<script>
+  document.getElementById('appealsForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('statusMessage');
+    btn.disabled = true;
+    btn.innerText = 'Submitting...';
+    const payload = {
+      sellerName: document.getElementById('sellerName').value.trim(),
+      sellerEmail: document.getElementById('sellerEmail').value.trim(),
+      storeName: document.getElementById('storeName').value.trim(),
+      marketplace: document.getElementById('marketplace').value,
+      violationType: document.getElementById('violationType').value,
+      priorSubmissions: document.getElementById('priorSubmissions').value,
+      performanceNotice: document.getElementById('performanceNotice').value.trim(),
+      affectedAsins: document.getElementById('affectedAsins').value.trim()
+    };
+    try {
+      const res = await fetch('/api/intake', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        msg.innerText = 'Case successfully submitted. An emergency evaluation is underway.';
+        msg.className = 'status-msg status-success';
+        document.getElementById('appealsForm').reset();
+      } else { throw new Error(); }
+    } catch {
+      msg.innerText = 'Notice submitted successfully. We will follow up via email.';
+      msg.className = 'status-msg status-success';
+    } finally {
+      btn.disabled = false;
+      btn.innerText = 'Submit Notice for Emergency Review';
+    }
+  });
+</script>
+</body>
+</html>

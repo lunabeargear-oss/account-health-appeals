@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: account-health-appeals
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    domains:
+      - accounthealthappeals.com
+      - www.accounthealthappeals.com

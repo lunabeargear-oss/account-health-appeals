@@ -1,0 +1,13 @@
+{
+  "name": "account-health-appeals",
+  "version": "1.0.0",
+  "description": "Amazon Account Health & Reinstatement Appeals Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

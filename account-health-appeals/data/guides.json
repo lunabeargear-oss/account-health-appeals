@@ -1,0 +1,366 @@
+[
+  {
+    "id": "guide-26",
+    "slug": "amazon-withheld-funds-90-day-disbursement-recovery-appeal",
+    "category": "Amazon Account Health",
+    "title": "Amazon Withheld Funds & 90-Day Disbursement Hold: Video Verification & Release Playbook",
+    "summary": "Step-by-step protocol for unlocking frozen Amazon Seller Central payouts after a Section 3 deactivation, including the 90-day funds disbursement interview and supply-chain proof packet.",
+    "steps": [
+      "Wait until the 90-day post-deactivation window opens (or resolve the primary Section 3 appeal first) and verify there are no unresolved A-to-z claims or chargebacks draining your reserve.",
+      "Assemble a character-for-character identity and supply-chain packet: government ID, LLC Articles, EIN letter, bank statement under 180 days old, and unedited distributor invoices covering 365 days of flagged ASIN volume.",
+      "Prepare for the virtual funds-verification interview by having physical originals on desk and rehearsing exact supplier names, order dates, and unit counts.",
+      "Email disbursement-appeals@amazon.com with your concise packet and case history; if Amazon still withholds undisputed funds after verification, consult a licensed attorney regarding BSA arbitration."
+    ],
+    "relatedProductId": "prod-poa"
+  },
+  {
+    "id": "guide-25",
+    "slug": "amazon-related-account-suspension-section-3-separation-proof",
+    "category": "Amazon Account Health",
+    "title": "Amazon Related & Linked Account Section 3 Suspension: Proving Operational Separation",
+    "summary": "How to diagnose hidden IP, banking, VA login, or address linkages under Amazon Section 3 and submit verifiable separation documentation instead of getting stuck in auto-rejection loops.",
+    "steps": [
+      "Audit every shared vector across the last 180 days: former employees, virtual assistants, 3PL/prep center addresses, shared Wi-Fi/VPN IPs, credit cards, bank accounts, and LLC registered agent addresses.",
+      "Determine whether the linked account is yours (which must be reinstated first) or an unrelated third party (such as a former contractor, agency, or dissolved partnership).",
+      "Compile notarized or official proof of separation: terminated contractor agreements, LLC dissolution/transfer filings, independent EIN/bank statements, and User Permissions revocation screenshots.",
+      "Submit one concise, evidence-led appeal through Account Health referencing exact dates, entity names, and attached exhibits—never open duplicate Seller Support cases."
+    ],
+    "relatedProductId": "prod-poa"
+  },
+  {
+    "id": "guide-19",
+    "slug": "amazon-cosmo-rufus-ai-5-product-shortlist-listing-optimization",
+    "category": "Store SEO & Conversion",
+    "title": "Amazon COSMO & Rufus AI Optimization: Winning the 5-Product Conversational Shortlist",
+    "summary": "How to structure backend Seller Central attributes, two-part titles, and listing Q&As so Amazon's COSMO semantic graph recommends your ASIN inside Rufus AI without overpaying for Sponsored Prompts.",
+    "steps": [
+      "Audit your Category Listings Report and populate 100% of structured backend product attributes (intended use, target audience, material, care instructions, compatibility) that COSMO reads ahead of marketing copy.",
+      "Adopt Amazon's clean two-part title hierarchy: lead with the exact core product identifier and primary spec before the delimiter, keeping total length concise for mobile and voice parsing.",
+      "Replace generic feature bullets with intent-mapped benefit statements answering the specific 'best for [use case]' questions buyers type into Rufus.",
+      "Seed 8 to 12 detailed Q&A entries on every flagship ASIN covering sizing, compatibility, and real-world scenarios so Rufus can cite verified answers directly."
+    ],
+    "relatedProductId": "prod-seo"
+  },
+  {
+    "id": "guide-20",
+    "slug": "amazon-180-day-3-strike-ip-violation-brand-registry-reseller-role",
+    "category": "Amazon Account Health",
+    "title": "Amazon's 180-Day 3-Strike IP Tripwire & June 2026 Brand Registry Reseller Role Mandate",
+    "summary": "Why a third IP complaint within 180 days deactivates even a 400+ AHR account—and how to secure formal Brand Registry Reseller roles and clear Suspected IP flags.",
+    "steps": [
+      "Audit your trailing 180-day Account Health policy violations by category immediately; remember that deleting a flagged listing never removes an open strike from your 3-strike IP threshold.",
+      "If you are a registered trademark owner flagged for Suspected IP on your own brand, submit your USPTO TSDR printout, LLC beneficial-ownership proof, and Brand Representative role assignment in a single indexed PDF.",
+      "Under the June 1, 2026 ASIN Creation Policy, request formal 'Authorized Reseller' role assignment inside Amazon Brand Registry from brand partners before creating new branded catalog entries.",
+      "For rights-owner IP complaints on authentic wholesale stock, pair a polite brand retraction outreach email with an Account Health Dispute packet (unedited distributor invoice + payment proof + carrier POD)."
+    ],
+    "relatedProductId": "prod-poa"
+  },
+  {
+    "id": "guide-21",
+    "slug": "amazon-section-3-fabricated-invoice-rejection-chain-of-custody-fix",
+    "category": "Brand Ungating",
+    "title": "Overcoming Amazon 'Concerns Invoices May Be Fabricated' Rejections & NPN Compliance Loops",
+    "summary": "How to clear automated document-tampering rejections on genuine wholesale invoices and break 20+ day Health Canada NPN / product safety review loops.",
+    "steps": [
+      "Never pass a supplier invoice through PDF-editing or cropping tools before upload; submit the native commercial PDF issued by the distributor with all pricing and headers intact.",
+      "Attach corroborating chain-of-custody proof alongside the invoice: your bank or business card statement showing the exact supplier debit plus the carrier Bill of Lading or signed Proof of Delivery.",
+      "Verify that the distributor's phone number, physical address, and corporate domain on the invoice header match public business registries and that your buyer block matches Seller Central Legal Entity settings verbatim.",
+      "For stalled Health Canada NPN or CPSC compliance cases past 15 business days, attach the official government database extract (e.g., LNHPD 8-digit NPN record) and 6-sided physical label photos showing the registration number on the front panel."
+    ],
+    "relatedProductId": "prod-ungate"
+  },
+  {
+    "id": "guide-16",
+    "slug": "amazon-persona-identity-verification-session-expired-upload-fix",
+    "category": "Amazon Account Health",
+    "title": "Fixing Amazon Persona Identity Verification 'Session Expired' & Missing Appeal Upload Buttons",
+    "summary": "How to request a fresh Persona verification token, bypass missing Account Health document-upload fields, and verify legal entity name changes without endless support loops.",
+    "steps": [
+      "Do not open a Persona identity verification link on one computer and switch devices mid-session—tokens bind to the initial browser session and expire immediately on device handoff.",
+      "Test your HD webcam (or connect your smartphone as a continuity camera) before clicking the Persona link so ID holograms and fine print focus cleanly on the first attempt.",
+      "If your Account Health appeal page lacks a document-upload button after an entity or company name change, request an Account Health Support callback to escalate a portal reset to the Seller Identity Verification team.",
+      "Combine prior and updated business licenses, name-change certificates, and a <90-day utility bill into a single indexed PDF under 10 MB ready for the re-enabled portal."
+    ],
+    "relatedProductId": "prod-poa"
+  },
+  {
+    "id": "guide-17",
+    "slug": "amazon-direct-validation-tic-testing-error-5461-8572-playbook",
+    "category": "Brand Ungating",
+    "title": "Amazon Direct Validation (TIC) Lab Submissions & Clearing Error 5461 / 8572 Blocks",
+    "summary": "How to route UL, UN38.3, and CPSC toy compliance reports through Amazon's Direct Validation TIC portal and unlock Error 5461/8572 brand catalog restrictions within the 96-hour window.",
+    "steps": [
+      "Initiate all required product safety testing or existing-report reviews directly inside Seller Central > Account Health > Manage Your Compliance so your TIC provider receives a linked Test Request Form (TRF) ID.",
+      "Confirm the TIC laboratory uploads your passing UL, UN38.3, or ASTM F963/CPC validation directly through the TIC portal rather than attaching PDFs to general Seller Support cases.",
+      "To clear Error 5461 or Error 8572, submit your GS1 company prefix certificate (or brand LOA), exact brand capitalization string, and 6-sided real-world packaging photos showing the permanently affixed barcode.",
+      "Build your new ASIN listings within 24–96 hours of receiving Error 5461 approval, as temporary catalog-creation windows expire after 96 hours on restricted brands."
+    ],
+    "relatedProductId": "prod-ungate"
+  },
+  {
+    "id": "guide-18",
+    "slug": "shopify-flow-abandoned-cart-consent-leak-checkout-recovery",
+    "category": "Store SEO & Conversion",
+    "title": "Fixing the Shopify Flow Abandoned Cart Consent Leak & Zero-Purchase Checkout Drop-Offs",
+    "summary": "Why custom Shopify Flow marketing emails miss 80%+ of cart abandoners who skip the marketing checkbox—and how to configure transactional checkout recovery and express wallets.",
+    "steps": [
+      "Audit your Shopify Flow cart-recovery automation: replace the 'Send marketing email' action (which blocks non-subscribed buyers) with native Shopify Abandoned Checkout notifications or compliant transactional triggers.",
+      "Display exact shipping rates, delivery windows, and return terms directly below the Add-to-Cart button so buyers never hit surprise fee shock on the payment screen.",
+      "Verify Apple Pay, Google Pay, and Shop Pay express checkout buttons on a live mobile device across iOS Safari and Android Chrome.",
+      "Run a 3-touch abandoned checkout sequence (1 hour: technical/cart link, 24 hours: FAQ/social proof, 72 hours: bundle or incentive offer) to recover 10%–15% of lost checkouts."
+    ],
+    "relatedProductId": "prod-seo"
+  },
+  {
+    "id": "guide-13",
+    "slug": "amazon-section-3-video-verification-interview-prep",
+    "category": "Amazon Account Health",
+    "title": "Amazon Section 3 Virtual Identity Verification: Video Call & Document Checklist",
+    "summary": "How to pass Amazon's live video identity verification interview, align corporate and banking documents within the 180-day window, and release frozen Section 3 disbursements.",
+    "steps": [
+      "Assemble physical originals of your government photo ID, LLC/EIN registration, piped utility bill (<90 days), and bank statement (<180 days) matching Seller Central character for character.",
+      "Prepare unedited commercial distributor invoices, payment proofs (wire/ACH/card statement), and carrier Proofs of Delivery covering 100% of trailing 365-day sales for any flagged ASINs.",
+      "Organize physical documents in a tabbed binder so you can hold each original clearly up to the camera when requested by the Amazon Seller Identity Verification associate.",
+      "If no decision arrives within 5–7 business days post-interview, request an Account Health Support callback with your interview timestamp and escalation case ID."
+    ],
+    "relatedProductId": "prod-poa"
+  },
+  {
+    "id": "guide-14",
+    "slug": "amazon-false-childrens-toy-cpc-high-pricing-error-fix",
+    "category": "Brand Ungating",
+    "title": "Fixing False Children's Product Certificate (CPC) Flags & High Pricing Deactivations",
+    "summary": "How to clear erroneous children's toy safety flags on adult collectibles and reset automated Amazon High Pricing Error blocks during peak Q4 selling.",
+    "steps": [
+      "Audit the flagged ASIN via a Category Listings Report to check whether minimum_manufacturer_age_recommended or department attributes were overwritten into the Toy/Under-12 bucket.",
+      "Submit a partial-update flat file with manufacturer age-grading proof (14+ or 15+ collector designation) and high-resolution 6-sided packaging photos showing age warnings.",
+      "For simultaneous High Pricing Error blocks, update Minimum and Maximum price bounds in Manage Inventory and attach manufacturer MSRP or market-comp evidence via Seller Support.",
+      "If FBA units remain stranded approaching a compliance deadline, file a formal catalog attribute lock request through Brand Registry or Account Health Support."
+    ],
+    "relatedProductId": "prod-ungate"
+  },
+  {
+    "id": "guide-15",
+    "slug": "amazon-q4-aged-inventory-surcharge-hold-vs-remove-math",
+    "category": "Wholesale & Ops",
+    "title": "Amazon Q4 Peak Storage ($2.40/cu ft) & Aged-Inventory Surcharge: Hold vs. Remove Formula",
+    "summary": "Calculating true unit holding cost when Q4 $2.40/cu ft storage stacks with 271+ day aged-inventory surcharges ($5.45–$7.90/cu ft) and the 3.5% FBA fuel surcharge.",
+    "steps": [
+      "Export your FBA Inventory Age report and flag all standard-size SKUs approaching the 181-day ($0.50/cu ft) and 271-day ($5.45/cu ft) monthly surcharge cliffs.",
+      "Multiply unit cubic feet by $2.40 (Q4 base storage) plus the applicable aged-inventory tier and include the 3.5% fuel and logistics surcharge on outbound FBA fulfillment fees.",
+      "Compare 30-day forward net cash after holding fees against an immediate 15%–25% price markdown or FBA Outlet deal to clear velocity before the 15th of the month snapshot.",
+      "Submit removal orders for sub-margin 271+ day stock prior to the monthly inventory cleanup date and liquidate via secondary wholesale or DTC bundle offers."
+    ],
+    "relatedProductId": "prod-dir"
+  },
+  {
+    "id": "guide-1",
+    "slug": "amazon-section-3-reinstatement-plan-of-action",
+    "category": "Amazon Account Health",
+    "title": "Amazon Section 3 Deactivation: Root-Cause & Plan of Action Checklist",
+    "summary": "How to structure an evidence-backed Plan of Action, verify supply chain invoices, and prepare for identity video verification without triggering auto-rejections.",
+    "steps": [
+      "Identify the exact policy trigger from the initial deactivation email—never guess or submit a generic template.",
+      "Match supplier name, physical address, phone, and website against official distributor records.",
+      "Structure the Plan of Action into three concise sections: Root Cause, Immediate Corrective Actions, and Long-Term Preventive Controls.",
+      "Attach unedited PDF invoices highlighting only the relevant ASIN/UPC line items alongside proof of delivery."
+    ],
+    "relatedProductId": "prod-poa"
+  },
+  {
+    "id": "guide-2",
+    "slug": "amazon-brand-ungating-invoice-requirements",
+    "category": "Brand Ungating",
+    "title": "Brand Ungating Invoice & Authorized Distributor Standards",
+    "summary": "Exact document formatting, minimum unit quantities, and entity-matching checks required to pass Amazon brand and category approval on the first submission.",
+    "steps": [
+      "Source a minimum of 10 units per ASIN from a verifiable authorized wholesale distributor.",
+      "Confirm buyer name and physical address on the invoice match Seller Central legal entity details verbatim.",
+      "Ensure the invoice date is within 180 days and reflects a completed purchase rather than a pro-forma quote.",
+      "Cross-check UPC/EAN codes on the invoice against the live Amazon catalog entry before uploading."
+    ],
+    "relatedProductId": "prod-ungate"
+  },
+  {
+    "id": "guide-3",
+    "slug": "amazon-ahr-violation-removal-playbook",
+    "category": "Amazon Account Health",
+    "title": "Account Health Rating (AHR) Drop: Removing High-Impact Violations",
+    "summary": "Prioritizing critical and high-impact policy warnings (inauthentic, IP, restricted products) to pull your Account Health Rating back into the green zone.",
+    "steps": [
+      "Sort open Account Health flags by impact severity—address Critical and High-impact violations first.",
+      "Verify whether an IP complaint is a trademark, copyright, design patent, or counterfeit claim.",
+      "Submit complete chain-of-custody documentation or pursue a formal rights-owner retraction.",
+      "Audit remaining catalog titles, bullets, and backend search terms for restricted or trademarked keywords."
+    ],
+    "relatedProductId": "prod-poa"
+  },
+  {
+    "id": "guide-4",
+    "slug": "amazon-error-5665-brand-name-approval",
+    "category": "Brand Ungating",
+    "title": "How to Fix Amazon Error 5665 and Pass Brand Name Approval",
+    "summary": "Step-by-step packaging photo standards and Seller Support case formatting to clear Error 5665 for private-label and emerging brands.",
+    "steps": [
+      "Photograph the physical product or packaging showing the brand name permanently affixed (no digital mockups or removable stickers).",
+      "Capture the product held in hand or resting on a table so reviewers can verify real-world manufacturing.",
+      "Confirm the brand name string matches your application capitalization and spacing character for character.",
+      "Open a Seller Support case attaching the exact Error 5665 screenshot, brand string, and product photos."
+    ],
+    "relatedProductId": "prod-ungate"
+  },
+  {
+    "id": "guide-5",
+    "slug": "amazon-inauthentic-complaint-supply-chain-audit",
+    "category": "Amazon Account Health",
+    "title": "Resolving Amazon Inauthentic Product Complaints & Funds Holds",
+    "summary": "How to prove authenticity with compliant supplier invoices, chain-of-custody records, and corrective QC SOPs to unlock disbursements.",
+    "steps": [
+      "Pull the full order history, returns comments, and Voice of the Customer notes for the flagged ASIN.",
+      "Compile distributor invoices covering the trailing 365 days of unit volume sold on Amazon.",
+      "Include supplier contact details and authorization proof if you purchased through a regional distributor.",
+      "Document incoming inspection and FBA prep quality-control checkpoints to prevent damaged-as-fake returns."
+    ],
+    "relatedProductId": "prod-poa"
+  },
+  {
+    "id": "guide-6",
+    "slug": "amazon-asin-suppression-buy-box-recovery",
+    "category": "Amazon Account Health",
+    "title": "ASIN Suppression & Buy Box Loss: Diagnostic & Flat-File Recovery",
+    "summary": "Pinpointing image, attribute, pricing, and listing-hijack triggers that pull ASINs out of search results or strip the Featured Offer.",
+    "steps": [
+      "Check Manage Inventory > Search Suppressed and Fix Your Products for missing required attributes.",
+      "Download a Category Listings Report to inspect overwritten brand, UPC, or compliance fields.",
+      "Upload a partial-update flat file to restore clean catalog values and lock attributes via Brand Registry.",
+      "Verify competitive external pricing and fulfillment metrics (OTDR/VTR) to regain Featured Offer eligibility."
+    ],
+    "relatedProductId": "prod-seo"
+  },
+  {
+    "id": "guide-7",
+    "slug": "amazon-restricted-category-approval-checklist",
+    "category": "Brand Ungating",
+    "title": "Restricted Category Ungating: Topicals, Grocery, Toys & Apparel",
+    "summary": "Compliance certificates, safety testing (CPC/COA), and distributor invoice checklists for high-margin gated Amazon categories.",
+    "steps": [
+      "Check category-specific compliance requirements: Children's Product Certificate (CPC) for toys, COA/GMP for topicals and supplements.",
+      "Verify that testing lab reports are issued by a CPSC-accepted or ISO 17025 accredited lab.",
+      "Confirm FDA/labeling requirements, lot numbers, and expiration date formatting on packaging photos.",
+      "Submit clean PDF documentation packets with matching SKU, ASIN, and manufacturer contact info."
+    ],
+    "relatedProductId": "prod-ungate"
+  },
+  {
+    "id": "guide-8",
+    "slug": "programmatic-seo-ecommerce-collection-architecture",
+    "category": "Store SEO & Conversion",
+    "title": "Programmatic SEO for E-Commerce: High-Intent Collection Pages",
+    "summary": "Turn product attributes, buyer use cases, and pain points into scalable, indexable landing pages that capture non-branded organic search traffic 24/7.",
+    "steps": [
+      "Map bottom-of-funnel modifiers (use case, material, compatibility, size, problem solved).",
+      "Build a clean URL taxonomy with unique H1s, meta titles, canonical tags, and structured JSON-LD schema.",
+      "Add internal cross-links between problem guides, collection pages, and flagship SKUs.",
+      "Track Google Search Console indexation and organic conversion rate weekly to expand winning clusters."
+    ],
+    "relatedProductId": "prod-seo"
+  },
+  {
+    "id": "guide-9",
+    "slug": "ecommerce-conversion-rate-audit-checklist",
+    "category": "Store SEO & Conversion",
+    "title": "Storefront CRO Audit: Fixing Leaks from Landing Page to Checkout",
+    "summary": "A 15-point speed, mobile UX, trust-signal, and checkout friction audit designed to lift conversion rate without spending an extra dollar on ads.",
+    "steps": [
+      "Audit above-the-fold mobile layout: value proposition, price, and primary Add-to-Cart CTA visible immediately.",
+      "Compress hero media and defer non-critical third-party scripts to keep mobile load under 2.5 seconds.",
+      "Display shipping timelines, return policy, and express payment badges directly beside the purchase button.",
+      "Deploy automated cart-abandonment, browse-abandonment, and post-purchase replenishment email flows."
+    ],
+    "relatedProductId": "prod-seo"
+  },
+  {
+    "id": "guide-10",
+    "slug": "shopify-squarespace-technical-seo-checklist",
+    "category": "Store SEO & Conversion",
+    "title": "Shopify & Squarespace Technical SEO: Sitemaps, Schema & Speed",
+    "summary": "Fixing duplicate collection URLs, thin product descriptions, missing Product/Offer schema, and Core Web Vitals bottlenecks.",
+    "steps": [
+      "Verify canonical tags point product variants and filtered collection URLs to clean primary URLs.",
+      "Implement valid JSON-LD Product, Offer, BreadcrumbList, and FAQPage structured data.",
+      "Eliminate redirect chains, broken internal 404s, and oversized unoptimized PNG hero assets.",
+      "Submit your dynamic XML sitemap to Google Search Console and Bing Webmaster Tools."
+    ],
+    "relatedProductId": "prod-seo"
+  },
+  {
+    "id": "guide-11",
+    "slug": "wholesale-distributor-vetting-directory",
+    "category": "Wholesale & Ops",
+    "title": "Vetting Wholesale Distributors for Compliant Omnichannel Resale",
+    "summary": "How to verify distributor legitimacy, check MAP policies, and maintain clean documentation for both Amazon and direct-to-consumer storefronts.",
+    "steps": [
+      "Verify distributor authorization directly with the brand manufacturer before placing an opening order.",
+      "Confirm MAP (Minimum Advertised Price) and third-party marketplace resale terms in writing.",
+      "Standardize PO, commercial invoice, and Bill of Lading archiving for instant compliance audits.",
+      "Calculate true landed unit margin including referral fees, fulfillment, freight, and return reserve."
+    ],
+    "relatedProductId": "prod-dir"
+  },
+  {
+    "id": "guide-12",
+    "slug": "ecommerce-real-time-incident-response-sop",
+    "category": "Wholesale & Ops",
+    "title": "Real-Time E-Commerce Incident Response: Preventing Revenue Downtime",
+    "summary": "Monitoring checkout failures, broken shipping rates, inventory sync drift, and ad-landing 404s before they drain daily sales.",
+    "steps": [
+      "Configure automated uptime and synthetic checkout checks every 5 minutes on top revenue URLs.",
+      "Alert immediately on payment-gateway webhook failures, 5xx errors, or sudden conversion drops.",
+      "Maintain version-controlled theme backups so faulty app updates can be rolled back in under 2 minutes.",
+      "Log every root cause in a shared runbook to eliminate repeat operational bottlenecks."
+    ],
+    "relatedProductId": "prod-dir"
+  },
+  {
+    "id": "guide-22",
+    "slug": "amazon-error-8541-brand-name-change-variation-flat-file-fix",
+    "category": "Brand Ungating",
+    "title": "Fixing Amazon Error 8541 After a Brand Name Change & Post-August 2026 Variation Rebuilds",
+    "summary": "How to clear Error 8541 single-matching catalog conflicts after an Amazon brand re-alias and rebuild parent-child variations following the August 2026 Variation Wizard retirement.",
+    "steps": [
+      "Pull a Category Listings Report (CLR) from Seller Central to verify the exact backend brand string, GS1 GTIN prefix, and manufacturer part number locked to each historical ASIN.",
+      "Submit a Brand Registry Catalog Escalation packet linking your former brand alias and updated trademark certificate so Amazon's internal catalog team synchronizes the brand_name attribute across all child ASINs.",
+      "Because Amazon retired the legacy Variation Wizard at the end of August 2026, use the 'Add New Variant' workflow or a Category-Specific Inventory Flat File with update_delete set to 'PartialUpdate' to re-bind orphaned child ASINs.",
+      "Wait 24 hours after the catalog team clears Error 8541 before pushing title or image updates so automated single-matching locks do not re-trigger."
+    ],
+    "relatedProductId": "prod-ungate"
+  },
+  {
+    "id": "guide-23",
+    "slug": "amazon-buy-box-suppressed-higher-than-average-price-new-seller-rotation",
+    "category": "Amazon Account Health",
+    "title": "Amazon Featured Offer (Buy Box) Suppressed for 'Higher Than Average' Price: Margin-Safe Recovery",
+    "summary": "How manufacturer-direct and wholesale FBA sellers restore suppressed Featured Offer eligibility without selling at a loss or triggering aggressive-undercut rotation locks.",
+    "steps": [
+      "Enable the 'Featured Offer Eligible' column inside Manage Inventory to verify whether the suppression is a competitive external price-match block, a historical 90-day reference-price ceiling, or a new-account velocity hold.",
+      "Audit external MSRP and authorized retailer URLs; if an outdated clearance listing on Walmart, eBay, or a liquidator site dragged down Amazon's reference price, document the current manufacturer MSRP sheet for Seller Support.",
+      "Avoid slashing price far below the prevailing Featured Offer on a brand-new seller account—extreme undercutting flags Amazon's pricing-anomaly filter and stalls Buy Box rotation until trailing order history matures.",
+      "Set a margin-safe 'Minimum Price' and 'List Price / MSRP' inside your Category Listings Report and Automate Pricing rules so Amazon recalibrates your reference threshold without eroding unit profit."
+    ],
+    "relatedProductId": "prod-poa"
+  },
+  {
+    "id": "guide-24",
+    "slug": "shopify-high-ticket-vs-accessory-conversion-rate-funnel-split",
+    "category": "Store SEO & Conversion",
+    "title": "Lifting 0.8% Shopify Conversion Rates: Splitting High-Ticket Gear from Accessory Funnels",
+    "summary": "Why blended conversion rates mislead multi-SKU Shopify stores—and how interactive spec comparisons, traffic-source segmentation, and accessory order bumps push conversion past 2.5%.",
+    "steps": [
+      "Segment your Shopify conversion rate by product tier (high-consideration flagship gear vs. low-ticket impulse accessories) and by traffic source (cold social ads vs. high-intent organic search and email).",
+      "Add decision-clarity modules directly above the fold on high-ticket product pages: side-by-side model comparison tables, exact compatibility/dimension specs, audio/video demos, and risk-reversal warranty badges.",
+      "Build programmatic long-tail collection pages targeting buyer-intent use cases ('best [product] for [specific problem]') so organic visitors land on pre-filtered solutions rather than a 500-SKU catalog grid.",
+      "Pair every flagship product page and cart drawer with a 1-click essential accessory order bump and verify that abandoned-checkout emails fire independently of marketing opt-in consent leaks."
+    ],
+    "relatedProductId": "prod-seo"
+  }
+]

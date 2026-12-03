@@ -1,11 +1,18 @@
 services:
   - type: web
     name: account-health-appeals
-    env: node
+    runtime: node
     plan: free
-    buildCommand: npm install
-    startCommand: npm start
+    buildCommand: ""
+    startCommand: "node server.js"
+    healthCheckPath: /health
     autoDeploy: true
-    domains:
-      - accounthealthappeals.com
-      - www.accounthealthappeals.com
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SITE_URL
+        value: https://accounthealthappeals.com
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: OWNER_ADMIN_KEY
+        generateValue: true

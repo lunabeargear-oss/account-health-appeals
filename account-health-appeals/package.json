@@ -1,13 +1,12 @@
 {
-  "name": "account-health-appeals",
+  "name": "ecommerce-solutions",
   "version": "1.0.0",
-  "description": "Amazon Account Health & Reinstatement Appeals Portal",
+  "description": "E-commerce Solutions — Programmatic SEO Directory, Digital Products, Store Design & Amazon Account Specialist Platform",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
-  "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^4.19.2"
+  "engines": {
+    "node": ">=18.0.0"
   }
 }

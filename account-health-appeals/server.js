@@ -7,6 +7,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const SITE_URL = (process.env.SITE_URL || 'https://accounthealthappeals.com').replace(/\/$/, '');
 const CANONICAL_HOST = new URL(SITE_URL).host;
 const STRIPE_KEY = process.env.STRIPE_SECRET_KEY || '';
+const PAYPAL_ME_URL = (process.env.PAYPAL_ME_URL || '').replace(/\/$/, '');
 
 const DATA_DIR = path.join(__dirname, 'data');
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -48,6 +49,42 @@ const DIGITAL_PRODUCTS = {
     billing: 'One-time',
     desc: 'Technical SEO schema, collection page templates, conversion CRO checklist, and product-page copy formulas.',
     files: ['Store_SEO_Launch_Blueprint.pdf']
+  },
+    'svc-ungating': {
+    id: 'svc-ungating',
+    name: 'Amazon Brand & Category Ungating (1 Brand)',
+    priceCents: 19900,
+    mode: 'payment',
+    billing: 'One-time',
+    desc: 'Invoice compliance audit, LOA structure, and Seller Central ungating packet (24-48 hr turnaround).',
+    files: ['Brand_Ungating_Verification_Pack.pdf']
+  },
+  'svc-asin': {
+    id: 'svc-asin',
+    name: 'ASIN Suppression & Buy Box Recovery (Start Deposit)',
+    priceCents: 49500,
+    mode: 'payment',
+    billing: 'One-time',
+    desc: 'Root-cause catalog audit, compliance documentation review, and custom reinstatement submission.',
+    files: ['Amazon_Reinstatement_POA_Kit.pdf']
+  },
+  'svc-ahr': {
+    id: 'svc-ahr',
+    name: 'Account Health & 180-Day IP Defense (Start Deposit)',
+    priceCents: 75000,
+    mode: 'payment',
+    billing: 'One-time',
+    desc: 'Chain-of-custody invoice audit, AHR violation defense, and custom Plan of Action (24-72 hr review).',
+    files: ['Amazon_Reinstatement_POA_Kit.pdf']
+  },
+  'svc-section3': {
+    id: 'svc-section3',
+    name: 'Section 3 Reinstatement — Immediate Start Retainer',
+    priceCents: 129500,
+    mode: 'payment',
+    billing: 'One-time',
+    desc: 'Priority same-day intake, full supply-chain & video verification prep, and custom Section 3 appeal.',
+    files: ['Amazon_Reinstatement_POA_Kit.pdf']
   },
   'prod-bundle-all': {
     id: 'prod-bundle-all',
@@ -792,6 +829,8 @@ async function createStripeCheckoutSession(items) {
   params.append('mode', hasSub ? 'subscription' : 'payment');
   params.append('success_url', `${SITE_URL}/downloads?session_id={CHECKOUT_SESSION_ID}&items=${encodeURIComponent(itemIds)}`);
   params.append('cancel_url', `${SITE_URL}/?checkout=canceled`);
+  params.append('allow_promotion_codes', 'true');
+  params.append('billing_address_collection', 'auto');
 
   items.forEach((item, idx) => {
     const prod = DIGITAL_PRODUCTS[item.id];
@@ -836,6 +875,15 @@ const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = urlObj.pathname;
 
+  if (pathname === '/api/payment-methods' && req.method === 'GET') {
+    return sendJson(res, 200, {
+      stripeConfigured: Boolean(STRIPE_KEY),
+      paypalConfigured: Boolean(PAYPAL_ME_URL),
+      paypalMeUrl: PAYPAL_ME_URL || null,
+      methods: ['Credit / Debit Card', 'Apple Pay', 'Google Pay', 'PayPal', 'Zelle / Venmo']
+    });
+  }
+
   if ((pathname === '/api/health' || pathname === '/health') && (req.method === 'GET' || req.method === 'HEAD')) {
     if (req.method === 'HEAD') {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -846,6 +894,7 @@ const server = http.createServer(async (req, res) => {
       brand: 'AccountHealthAppeals.com — E-commerce Solutions',
       canonicalSiteUrl: SITE_URL,
       stripeConfigured: Boolean(STRIPE_KEY),
+      paypalConfigured: Boolean(PAYPAL_ME_URL),
       guidesCount: readJson(GUIDES_FILE, []).length,
       blogPostsCount: readJson(BLOG_FILE, []).length,
       servicePagesCount: Object.keys(SERVICE_PAGES).length,

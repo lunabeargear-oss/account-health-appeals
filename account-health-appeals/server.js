@@ -262,6 +262,40 @@ const SSR_STYLES = `
   footer{background:var(--canopy);color:#cce6e2;padding:26px 0;font-size:.84rem;margin-top:auto}
   footer a{color:#fff}
   .footer-flex{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+  .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--border);background:#fff;margin-bottom:20px}
+  .table-wrap table{border:none;border-radius:0;min-width:640px}
+  .ssr-mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(13,59,52,.97);border-top:1px solid rgba(255,255,255,.18);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px;box-shadow:0 -8px 24px rgba(0,0,0,.22)}
+  .ssr-mobile-bar a{flex:1;min-height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;font-weight:700;font-size:.95rem;text-decoration:none}
+  .ssr-mb-p{background:#16a3a5;color:#fff}
+  .ssr-mb-s{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22)}
+  @media (min-width:1025px){
+    body{font-size:17px}
+    .wrap{width:min(1040px,92vw)}
+    p,li{font-size:1.02rem;line-height:1.72}
+  }
+  @media (max-width:1024px) and (min-width:641px){
+    body{font-size:16.5px}
+    .wrap{width:94vw}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .nav-links a,.btn{min-height:44px;display:inline-flex;align-items:center}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{width:92vw}
+    .nav{padding:10px 0;gap:10px}
+    .nav-links{gap:8px;width:100%}
+    .nav-links a{font-size:.9rem;padding:8px 10px;min-height:42px;display:inline-flex;align-items:center;background:rgba(255,255,255,.08);border-radius:10px}
+    main{padding:22px 0 36px}
+    h1{font-size:1.72rem;line-height:1.2}
+    h2{font-size:1.3rem}
+    .card{padding:18px 16px;border-radius:16px}
+    .cta-box{padding:20px 16px;flex-direction:column;align-items:stretch}
+    .cta-box .btn{width:100%;min-height:46px}
+    .btn{min-height:46px;font-size:.96rem}
+    .grid{grid-template-columns:1fr}
+    .ssr-mobile-bar{display:flex}
+    footer{padding-bottom:92px}
+  }
 `;
 
 const SSR_BEACON = `
@@ -459,7 +493,7 @@ function renderComparePage() {
     <h1>Amazon Reinstatement &amp; Account Health Service Pricing Compared</h1>
     <p class="lead">Most Amazon appeal agencies hide pricing behind sales calls or charge $2,500–$5,000 upfront. Here is how our 27-year operator-led platform compares against published competitor tiers.</p>
     <div style="overflow-x:auto;margin-bottom:24px">
-      <table>
+      <div class="table-wrap"><table>
         <thead>
           <tr>
             <th>Provider</th>
@@ -477,6 +511,20 @@ function renderComparePage() {
             <td>$199/brand ungating · $495–$995 ASIN</td>
             <td>26 Free Guides + Calculators + $49–$79 PDF Kits</td>
           </tr>
+        <tr>
+          <td><strong>ecommerceChris</strong></td>
+          <td>Ex-Amazon Investigators</td>
+          <td>$5,000 Account Reinstatement ($1,500&ndash;$3,000/mo Protection)</td>
+          <td>Custom quote (ASIN appeals)</td>
+          <td>No DIY PDF kits or $199 ungating</td>
+        </tr>
+        <tr>
+          <td><strong>AMZDUDES</strong></td>
+          <td>Account Health Agency</td>
+          <td>$2,000+ Policy/IP; $3,000&ndash;$5,000+ Section 3</td>
+          <td>~$1,000 per listing/performance case</td>
+          <td>No DIY PDF kits or flat $199 ungating</td>
+        </tr>
           <tr>
             <td>eGrowth Partners</td>
             <td>Appeal Agency</td>
@@ -513,7 +561,7 @@ function renderComparePage() {
             <td>Free audit call</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
     <div class="cta-box">
       <div style="max-width:560px">

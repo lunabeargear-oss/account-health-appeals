@@ -854,8 +854,206 @@
     .owner-only { display: none; }
     body.owner-unlocked .owner-only { display: inline-flex; }
 
-    @media (max-width: 920px) {
-      .lane-grid, .story-grid, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    /* === v2.2 Device-Specific Responsive & Typography Upgrade === */
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body { font-size: 1rem; line-height: 1.65; overflow-x: hidden; }
+    .container { width: min(1180px, 92vw); }
+
+    /* Prevent iOS Safari zoom & enforce 44px+ touch targets */
+    .search-input, .field-input, .field-select, .field-textarea {
+      font-size: 16px !important;
+      min-height: 46px;
+      padding: 12px 15px;
+    }
+    .btn { min-height: 46px; padding: 12px 22px; font-size: 0.98rem; line-height: 1.25; }
+    .btn-sm { min-height: 44px; padding: 10px 16px; font-size: 0.92rem; }
+    .tab-btn { min-height: 46px; padding: 12px 20px; font-size: 0.96rem; }
+    .filter-pill, .platform-pill { min-height: 38px; padding: 8px 14px; font-size: 0.88rem; }
+    .modal-close { width: 44px; height: 44px; font-size: 1.25rem; display: inline-flex; align-items: center; justify-content: center; }
+
+    /* Readable minimum font sizes across labels, metadata, and cards */
+    .brand-sub { font-size: 0.82rem; opacity: 0.9; }
+    .eyebrow { font-size: 0.9rem; padding: 8px 16px; }
+    .lane-tag, .card-badge, .metric-label { font-size: 0.82rem; }
+    .lane-card p, .card p, .milestone p, .footer-links { font-size: 0.96rem; line-height: 1.6; }
+    .lane-price { font-size: 0.94rem; }
+
+    /* 3-Second Urgency Triage Bar inside Hero */
+    .triage-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .triage-chip {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 13px 15px;
+      min-height: 56px;
+      text-decoration: none;
+      transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+    .triage-chip:hover {
+      background: rgba(22, 163, 165, 0.28);
+      border-color: rgba(159, 240, 232, 0.6);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .triage-chip strong { font-size: 0.96rem; color: #ffffff; }
+    .triage-chip span { font-size: 0.84rem; color: #c7ece8; }
+
+    /* Turnaround & ROI Proof Strip */
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .proof-item {
+      background: rgba(252, 250, 246, 0.94);
+      border: 1px solid var(--driftwood);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .proof-val {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--canopy);
+      line-height: 1.2;
+    }
+    .proof-lbl {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Clean Hamburger Toggle + Drawer for Mobile */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 0 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      color: #e8f7f5;
+      font-size: 1rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      text-decoration: none;
+    }
+    .mobile-drawer a:hover { background: rgba(22, 163, 165, 0.28); }
+
+    /* Sticky Bottom Thumb Bar (Mobile Only) */
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 70;
+      background: rgba(13, 59, 52, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      gap: 10px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .mobile-sticky-bar a {
+      flex: 1;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .msb-primary { background: var(--cenote-light); color: #ffffff; }
+    .msb-secondary { background: rgba(255, 255, 255, 0.14); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); }
+
+    /* === PC / LARGE DESKTOP (>= 1025px) === */
+    @media (min-width: 1025px) {
+      body { font-size: 17px; }
+      .hero { padding: 64px 0 40px; }
+      .story-copy p { max-width: 66ch; font-size: 1.04rem; line-height: 1.72; }
+      .nav-links { gap: 22px; }
+      .nav-links a { font-size: 0.96rem; padding: 6px 2px; }
+    }
+
+    /* === TABLET (641px - 1024px) — Dedicated 2-Column Layout === */
+    @media (max-width: 1024px) and (min-width: 641px) {
+      body { font-size: 16.5px; }
+      .container { width: min(94vw, 960px); }
+      .nav-links { display: none; }
+      .mobile-nav { display: none !important; }
+      .menu-toggle { display: inline-flex; }
+      .lane-grid, .grid-3, .grid-4, .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px; }
+      .grid-2, .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px; }
+      .story-grid { grid-template-columns: 1fr !important; gap: 24px; }
+      .triage-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .glass-panel { padding: 28px; }
+      .hero { padding: 40px 0 28px; }
+    }
+
+    /* === MOBILE (<= 640px) — Thumb-First Clockwork Layout === */
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .container { width: 92vw; }
+      .topbar-inner { padding: 10px 0; gap: 10px; }
+      .brand-sub { display: none; }
+      .nav-links { display: none !important; }
+      .mobile-nav { display: none !important; }
+      .menu-toggle { display: inline-flex; }
+      .nav-actions .btn-primary { display: none; }
+      .hero { padding: 24px 0 20px; }
+      .hero-panel { padding: 22px 18px; border-radius: 20px; }
+      .hero h1 { font-size: 1.85rem; line-height: 1.18; }
+      .hero p.lead { font-size: 1rem; line-height: 1.62; }
+      .hero-cta-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .hero-cta-row .btn { width: 100%; justify-content: center; }
+      .triage-bar, .proof-strip, .lane-grid, .story-grid, .grid-2, .grid-3, .grid-4, .form-grid, .result-strip {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+      }
+      .glass-panel, .intake-card, .modal-box { padding: 20px 16px; border-radius: 18px; }
+      .workspace-tabs { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .tab-btn { width: 100%; justify-content: center; }
+      .mobile-sticky-bar { display: flex; }
+      footer { padding-bottom: 96px; }
+      .toast { bottom: 78px; left: 14px; right: 14px; text-align: center; }
+    }
       .grid-2, .form-grid, .result-strip { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .mobile-nav { display: flex; }
@@ -893,19 +1091,24 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="btn btn-ghost-light btn-sm" onclick="openCartModal()">
+        <button class="btn btn-ghost-light btn-sm" onclick="openCartModal()" aria-label="Open Cart">
           Cart (<span id="cartCount">0</span>)
         </button>
         <a href="#talk-to-us" class="btn btn-primary btn-sm" onclick="switchTab('amazon')">Start Case</a>
+        <button class="menu-toggle" id="menuToggleBtn" type="button" aria-label="Toggle Menu" aria-expanded="false" onclick="toggleMobileDrawer()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
     <div class="container">
-      <nav class="mobile-nav" aria-label="Mobile Navigation">
-        <a href="#workspace" onclick="switchTab('amazon')">Amazon Help</a>
-        <a href="#workspace" onclick="switchTab('stores')">Store Design</a>
-        <a href="#workspace" onclick="switchTab('hub')">26 Guides &amp; Kits</a>
-        <a href="/blog">Blog</a>
-        <a href="/compare">Compare Pricing</a>
+      <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+        <a href="#our-story" onclick="closeMobileDrawer()">Our 27-Year Story</a>
+        <a href="#workspace" onclick="switchTab('amazon');closeMobileDrawer()">Amazon Appeals &amp; Ungating</a>
+        <a href="#workspace" onclick="switchTab('stores');closeMobileDrawer()">Store Design &amp; SEO</a>
+        <a href="#workspace" onclick="switchTab('hub');closeMobileDrawer()">26 Free Guides &amp; PDF Kits</a>
+        <a href="/blog" onclick="closeMobileDrawer()">Operator Blog</a>
+        <a href="/compare" onclick="closeMobileDrawer()">Compare Agency Pricing</a>
+        <a href="#talk-to-us" onclick="switchTab('amazon');closeMobileDrawer()">Start Free Case Review &rarr;</a>
       </nav>
     </div>
   </header>
@@ -921,9 +1124,23 @@
             No panic, no corporate runaround, and no agency bloat. With 27 combined years of hands-on marketplace experience&mdash;selling our own products, managing other brands, and growing alongside every shift across Amazon, Shopify, Squarespace, WooCommerce, eBay, and Walmart&mdash;we make e-commerce feel calm, clear, and profitable again.
           </p>
           <div class="hero-cta-row" style="margin-bottom:0;">
-            <a href="#workspace" class="btn btn-primary" onclick="switchTab('amazon')">Fix an Amazon Issue</a>
-            <a href="#workspace" class="btn btn-sand" onclick="switchTab('hub')">Browse 26 Free Guides &amp; Kits</a>
-            <a href="mailto:support@accounthealthappeals.com" class="btn btn-ghost-light">Email support@accounthealthappeals.com</a>
+            <a href="#talk-to-us" class="btn btn-primary" onclick="switchTab('amazon')">Start My Case Now</a>
+            <a href="#workspace" class="btn btn-sand" onclick="switchTab('hub')">26 Free Guides &amp; DIY Kits</a>
+            <a href="/compare" class="btn btn-ghost-light">Compare vs. $5,000 Agencies</a>
+          </div>
+          <div class="triage-bar" aria-label="Quick Issue Triage">
+            <a href="/services/amazon-section-3-reinstatement" class="triage-chip">
+              <strong>Account Suspended / Section 3</strong>
+              <span>$1,295&ndash;$2,495 &bull; Immediate Start</span>
+            </a>
+            <a href="/services/amazon-account-health-appeal" class="triage-chip">
+              <strong>IP Claim / Suppressed ASIN</strong>
+              <span>$495&ndash;$1,650 &bull; 24&ndash;72 hr Review</span>
+            </a>
+            <a href="/services/amazon-brand-ungating" class="triage-chip">
+              <strong>Brand &amp; Category Ungating</strong>
+              <span>$199/brand &bull; 24&ndash;48 hr Audit</span>
+            </a>
           </div>
         </div>
 
@@ -947,6 +1164,25 @@
             <h3>26 Free Guides &amp; Instant Playbooks</h3>
             <p>Step-by-step troubleshooting guides plus ready-to-use PDF playbooks and our vetted wholesale &amp; compliance directory.</p>
             <div class="lane-price">PDF kits from $49 &bull; Complete 3-Kit Bundle $149 &rarr;</div>
+          </div>
+        </div>
+
+        <div class="proof-strip" aria-label="Operator Benchmarks">
+          <div class="proof-item">
+            <div class="proof-val">27 Years</div>
+            <div class="proof-lbl">Combined Amazon operator experience since books</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-val">24&ndash;72 hrs</div>
+            <div class="proof-lbl">Typical ungating &amp; AHR/IP packet turnaround</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-val">50&ndash;74% Less</div>
+            <div class="proof-lbl">Transparent flat tiers vs. $2,750&ndash;$5,000 agencies</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-val">4-Step Process</div>
+            <div class="proof-lbl">Audit &rarr; Root Cause &rarr; Custom POA &rarr; Escalation</div>
           </div>
         </div>
       </div>
@@ -1884,6 +2120,26 @@
         sendSig({ event: 'engagement', path: window.location.pathname, scrollPct: maxScroll, dwellSec: Math.round((Date.now() - startTs) / 1000) });
       });
     })();
+  </script>
+
+  <div class="mobile-sticky-bar" role="region" aria-label="Quick Mobile Actions">
+    <a href="#talk-to-us" class="msb-primary" onclick="switchTab('amazon')">Start Appeal</a>
+    <a href="mailto:support@accounthealthappeals.com" class="msb-secondary">Email Support</a>
+  </div>
+  <script>
+    function toggleMobileDrawer() {
+      var drawer = document.getElementById('mobileDrawer');
+      var btn = document.getElementById('menuToggleBtn');
+      if (!drawer || !btn) return;
+      var isOpen = drawer.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+    function closeMobileDrawer() {
+      var drawer = document.getElementById('mobileDrawer');
+      var btn = document.getElementById('menuToggleBtn');
+      if (drawer) drawer.classList.remove('open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
   </script>
 </body>
 </html>

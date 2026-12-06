@@ -502,6 +502,22 @@ const SSR_STYLES = `
   .ssr-mobile-bar{background:rgba(18,38,58,.97)} .ssr-mb-p{background:#c62828}
   a:focus-visible,button:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
 
+  .tldr{background:#fff6f3;border:1px solid #e8c4b8;border-radius:16px;padding:18px 20px;margin:0 0 22px}
+  .tldr h2{margin:0 0 10px;font-size:1.2rem}
+  .tldr ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+  .blog-hero{margin:0 0 20px}
+  .blog-hero img{width:100%;height:auto;border-radius:16px;background:#F7F4EE}
+  .hub-nav{font-size:.92rem;margin:0 0 18px;line-height:1.6}
+  .start-here-index{margin:0 0 28px}
+  .start-here-index h2{margin-top:0}
+  .hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  @media(max-width:900px){.hub-grid{grid-template-columns:1fr}}
+  .hub-card{display:block;background:#fff;border:1px solid var(--border,#e3d8c6);border-radius:16px;padding:16px 16px 14px;text-decoration:none;color:inherit}
+  .hub-card:hover{border-color:var(--cenote,#0d7f5f)}
+  .hub-card h3{margin:0 0 6px;font-size:1.05rem}
+  .hub-card p{margin:0;font-size:.88rem;color:var(--muted)}
+  .hub-card img{width:100%;height:auto;max-height:150px;object-fit:contain;border-radius:12px;margin:0 0 10px;background:#F7F4EE}
+
   .pay-sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:16px}
   .pay-sheet[hidden]{display:none!important}
   .pay-sheet-backdrop{position:absolute;inset:0;background:rgba(15,39,64,.55)}
@@ -969,35 +985,120 @@ function renderComparePage() {
   });
 }
 
-function renderBlogIndex(posts) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Blog',
-    name: 'AccountHealthAppeals.com Operator Blog',
-    url: `${SITE_URL}/blog`,
-    description: 'Deep-dive playbooks on Amazon Section 3 reinstatement, Account Health Rating (AHR), 180-day IP defense, brand ungating, and e-commerce SEO.'
-  };
 
-  const bodyHtml = `
-    <div class="crumbs"><a href="/">Home</a> &rsaquo; Blog</div>
-    <span class="eyebrow">Operator Playbooks &amp; Enforcement Intelligence</span>
-    <h1>Amazon Account Health, Section 3 &amp; E-Commerce SEO Blog</h1>
-    <p class="lead">Field-tested guides written by marketplace operators with 27 combined years on Amazon—covering Section 3 appeals, video verification, 180-day IP tripwires, and transparent service comparisons.</p>
-    <div class="grid">
-      ${posts.map(p => `
+function sortBlogPosts(posts) {
+  return posts.slice().sort((a, b) => {
+    const ah = Boolean(a.featuredHub), bh = Boolean(b.featuredHub);
+    if (ah && bh) return (a.hubOrder || 99) - (b.hubOrder || 99);
+    if (ah) return -1;
+    if (bh) return 1;
+    return String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''));
+  });
+}
+
+function hubNavHtml(allPosts, currentSlug) {
+  const hubs = sortBlogPosts(allPosts).filter(p => p.featuredHub);
+  if (!hubs.length) return '';
+  return `<nav class="hub-nav" aria-label="Start here"><strong>Start here:</strong> ${hubs.map(p => p.slug === currentSlug
+    ? `<strong>${escapeHtml(p.hubLabel || p.title)}</strong>`
+    : `<a href="/blog/${encodeURIComponent(p.slug)}">${escapeHtml(p.hubLabel || p.title)}</a>`
+  ).join(' · ')}</nav>`;
+}
+
+function tldrHtml(post) {
+  const items = Array.isArray(post.tldr) ? post.tldr.slice(0, 3) : [];
+  if (items.length < 3) return '';
+  return `<aside class="tldr" aria-labelledby="tldr-h"><h2 id="tldr-h">TL;DR</h2><ul>${items.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul></aside>`;
+}
+
+function blogCtaHtml(post) {
+  const cta = post.cta || {};
+  const terms = `<p style="font-size:.85rem;margin:0"><a href="/terms#refunds" style="color:#fff">Refunds &amp; terms</a></p>`;
+  if (cta.mode === 'contact') {
+    return `
+    <div class="cta-box">
+      <div style="max-width:560px">
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#8be4e0;font-weight:700">A next step, if you want it</div>
+        <h3 style="color:#fff;font-size:1.3rem;margin:4px 0">${escapeHtml(cta.headline || 'Ask us about building your own store')}</h3>
+        <p>${escapeHtml(cta.text || '')}</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="/?reason=website#review" class="btn btn-primary">Ask about a store or other channel</a>
+        <a href="/#review" class="btn btn-ghost">Free case review</a>
+      </div>
+    </div>`;
+  }
+  const buyId = (cta.buyId && DIGITAL_PRODUCTS[cta.buyId]) ? cta.buyId
+    : (post.relatedProductId && DIGITAL_PRODUCTS[post.relatedProductId] && String(post.relatedProductId).indexOf('svc-') === 0)
+      ? post.relatedProductId
+      : 'svc-plus';
+  const prod = DIGITAL_PRODUCTS[buyId] || DIGITAL_PRODUCTS['svc-plus'];
+  const buyLabel = cta.buyLabel || `Pay for ${prod.name} — $${Math.round(prod.priceCents / 100)}`;
+  const extra = (cta.secondaryBuyId && DIGITAL_PRODUCTS[cta.secondaryBuyId])
+    ? `<button type="button" class="btn btn-ghost" data-buy="${escapeHtml(cta.secondaryBuyId)}">${escapeHtml(cta.secondaryBuyLabel || DIGITAL_PRODUCTS[cta.secondaryBuyId].name)}</button>`
+    : '';
+  const text = cta.text || (prod && prod.desc) || '';
+  const headline = cta.headline || 'Go to checkout, or start with a free review';
+  return `
+    <div class="cta-box">
+      <div style="max-width:560px">
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#8be4e0;font-weight:700">Get help now</div>
+        <h3 style="color:#fff;font-size:1.3rem;margin:4px 0">${escapeHtml(headline)}</h3>
+        <p>${escapeHtml(text)}</p>
+        ${terms}
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary" data-buy="${escapeHtml(buyId)}">${escapeHtml(buyLabel)}</button>
+        ${extra}
+        <button type="button" class="btn btn-ghost" data-open-pay>See all plans</button>
+        <a href="/#review" class="btn btn-ghost">Free case review</a>
+      </div>
+    </div>`;
+}
+
+function renderBlogIndex(posts) {
+  const ordered = sortBlogPosts(posts);
+  const hubs = ordered.filter(p => p.featuredHub);
+  const rest = ordered.filter(p => !p.featuredHub);
+  const card = (p) => `
         <article class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between">
           <div>
             <span class="eyebrow">${escapeHtml(p.category)}</span>
             <h2 style="margin-top:4px;font-size:1.22rem"><a href="/blog/${encodeURIComponent(p.slug)}" style="color:var(--canopy)">${escapeHtml(p.title)}</a></h2>
             <p style="font-size:.9rem;color:var(--muted)">${escapeHtml(p.excerpt)}</p>
           </div>
-          <div style="font-size:.82rem;color:var(--muted);border-top:1px solid #ece3d5;padding-top:10px;display:flex;justify-content:space-between">
+          <div style="font-size:.82rem;color:var(--muted);border-top:1px solid #ece3d5;padding-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
             <span>${escapeHtml(p.publishedAt)} · ${escapeHtml(p.readTime)}</span>
-            <a href="/blog/${encodeURIComponent(p.slug)}"><strong>Read Article &rarr;</strong></a>
+            <a href="/blog/${encodeURIComponent(p.slug)}"><strong>Read article &rarr;</strong></a>
           </div>
-        </article>
-      `).join('')}
-    </div>`;
+        </article>`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'AccountHealthAppeals.com Blog',
+    url: `${SITE_URL}/blog`,
+    description: 'Short, practical guides on Amazon account appeals, staying safe during a suspension, reducing losses, and diversifying beyond a single sales channel.'
+  };
+
+  const bodyHtml = `
+    <div class="crumbs"><a href="/">Home</a> &rsaquo; Blog</div>
+    <span class="eyebrow">Seller education</span>
+    <h1>A calm place to start if you are locked out</h1>
+    <p class="lead">Short reads on how an appeal works, how to avoid panic decisions, how to work issues one at a time, and how to protect the rest of your business. We never promise reinstatement. Amazon makes the final decision.</p>
+    ${hubs.length ? `
+    <section class="start-here-index" aria-labelledby="hub-h">
+      <h2 id="hub-h">Start here</h2>
+      <p>Six practical guides, in a sensible order. Each one opens with a three-point TL;DR.</p>
+      <div class="hub-grid">
+        ${hubs.map(p => `
+          <a class="hub-card" href="/blog/${encodeURIComponent(p.slug)}">
+            ${p.heroImage && p.heroImage.src ? `<img src="${escapeHtml(p.heroImage.src)}" alt="${escapeHtml(p.heroImage.alt || '')}" width="${escapeHtml(String(p.heroImage.width || 1152))}" height="${escapeHtml(String(p.heroImage.height || 864))}" loading="lazy" />` : ''}
+            <h3>${escapeHtml(p.hubLabel || p.title)}</h3>
+            <p>${escapeHtml((p.excerpt || '').slice(0, 140))}${(p.excerpt || '').length > 140 ? '…' : ''}</p>
+          </a>`).join('')}
+      </div>
+    </section>` : ''}
+    ${rest.length ? `<h2>More articles</h2><div class="grid">${rest.map(card).join('')}</div>` : ''}`;
 
   return renderLayout({
     title: 'Amazon Account Health & Section 3 Appeal Blog | AccountHealthAppeals.com',
@@ -1042,12 +1143,24 @@ function renderBlogPost(post, allPosts) {
     ]
   };
 
-  const related = allPosts.filter(p => p.slug !== post.slug).slice(0, 2);
+  const related = (post.featuredHub
+    ? sortBlogPosts(allPosts).filter(p => p.featuredHub && p.slug !== post.slug)
+    : allPosts.filter(p => p.slug !== post.slug)
+  ).slice(0, 2);
+  const serviceLink = post.relatedServiceSlug
+    ? ` · <a href="/services/${escapeHtml(post.relatedServiceSlug)}">View related service</a>`
+    : '';
+  const hero = (post.heroImage && post.heroImage.src)
+    ? `<div class="blog-hero"><img src="${escapeHtml(post.heroImage.src)}" alt="${escapeHtml(post.heroImage.alt || '')}" width="${escapeHtml(String(post.heroImage.width || 1152))}" height="${escapeHtml(String(post.heroImage.height || 864))}" /></div>`
+    : '';
   const bodyHtml = `
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; ${escapeHtml(post.category)}</div>
     <span class="eyebrow">${escapeHtml(post.category)} · ${escapeHtml(post.readTime)}</span>
     <h1>${escapeHtml(post.title)}</h1>
-    <div class="trust-bar">By <strong>${escapeHtml(post.author)}</strong> · Updated ${escapeHtml(post.updatedAt || post.publishedAt)} · Need urgent help? <a href="/services/${escapeHtml(post.relatedServiceSlug || 'amazon-section-3-reinstatement')}">View Service Details</a> or email <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a>.</div>
+    <div class="trust-bar">By <strong>${escapeHtml(post.author)}</strong> · Updated ${escapeHtml(post.updatedAt || post.publishedAt)}${serviceLink} · <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a>.</div>
+    ${hubNavHtml(allPosts, post.slug)}
+    ${tldrHtml(post)}
+    ${hero}
     <article class="card">
       <p class="lead" style="margin-bottom:18px">${escapeHtml(post.excerpt)}</p>
       ${(post.sections || []).map(sec => `
@@ -1061,19 +1174,7 @@ function renderBlogPost(post, allPosts) {
       <h2 style="margin-top:0">Frequently Asked Questions</h2>
       ${post.faqs.map(f => `<div class="faq-item"><h3>${escapeHtml(f.q)}</h3><p style="margin-bottom:0">${escapeHtml(f.a)}</p></div>`).join('')}
     </div>` : ''}
-    <div class="cta-box">
-      <div style="max-width:560px">
-        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#8be4e0;font-weight:700">Get help now</div>
-        <h3 style="color:#fff;font-size:1.3rem;margin:4px 0">Go to checkout, or start with a free review</h3>
-        <p>${escapeHtml(prod.desc)}</p>
-        <p style="font-size:.85rem;margin:0"><a href="/terms#refunds" style="color:#fff">Refunds &amp; terms</a></p>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button type="button" class="btn btn-primary" data-buy="${escapeHtml(post.relatedProductId && DIGITAL_PRODUCTS[post.relatedProductId] && DIGITAL_PRODUCTS[post.relatedProductId].id && String(post.relatedProductId).indexOf('svc-')===0 ? post.relatedProductId : 'svc-plus')}">Pay for Rescue Plus — $549</button>
-        <button type="button" class="btn btn-ghost" data-open-pay>See all plans</button>
-        <a href="/#review" class="btn btn-ghost">Free case review</a>
-      </div>
-    </div>
+    ${blogCtaHtml(post)}
     ${related.length ? `<h2>More Operator Playbooks</h2><div class="grid">${related.map(r => `<a href="/blog/${encodeURIComponent(r.slug)}" class="card" style="margin-bottom:0;display:block"><h3>${escapeHtml(r.title)}</h3><p style="font-size:.88rem;color:var(--muted);margin-bottom:8px">${escapeHtml(r.excerpt.slice(0, 120))}...</p><strong style="font-size:.85rem">Read Article &rarr;</strong></a>`).join('')}</div>` : ''}`;
 
   return renderLayout({
@@ -1670,7 +1771,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  const STATIC = { '/og-image.jpg': 'image/jpeg', '/hero-locked.webp': 'image/webp', '/hero-free.webp': 'image/webp', '/pay.js': 'text/javascript; charset=utf-8' };
+  const STATIC = { '/og-image.jpg': 'image/jpeg', '/hero-locked.webp': 'image/webp', '/hero-free.webp': 'image/webp', '/blog-eggs-basket.webp': 'image/webp', '/pay.js': 'text/javascript; charset=utf-8' };
   if (STATIC[pathname] && isRead) {
     const p = path.join(PUBLIC_DIR, pathname.slice(1));
     if (fs.existsSync(p)) {

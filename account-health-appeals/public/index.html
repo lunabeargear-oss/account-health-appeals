@@ -428,6 +428,15 @@ fieldset.q[hidden]{display:none}
   html{scroll-behavior:auto}
   .reveal{opacity:1!important;transform:none!important}
 }
+
+.start-here-home{padding:56px 0;background:var(--paper);border-top:1px solid var(--line)}
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.hub-card{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+.hub-card:hover{border-color:var(--green)}
+.hub-card h3{margin:0 0 6px;font-size:1.08rem;color:var(--navy)}
+.hub-card p{margin:0;font-size:.9rem;color:var(--muted)}
+.hub-card img{width:100%;height:auto;border-radius:12px;margin:0 0 10px;background:#F7F4EE}
+@media(max-width:900px){.hub-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -819,6 +828,30 @@ fieldset.q[hidden]{display:none}
 
 
 
+
+<section class="start-here-home reveal" id="start-here" aria-labelledby="start-here-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Seller education</div>
+      <h2 id="start-here-h">Start here</h2>
+      <p class="lead">Six short reads if you want to understand the path, stay safe, and protect the rest of your business.</p>
+    </div>
+    <div class="hub-grid">
+      <a class="hub-card" href="/blog/how-amazon-account-appeal-works-step-by-step"><h3>How an appeal works</h3><p>The process, in order, from the notice to a clear Plan of Action.</p></a>
+      <a class="hub-card" href="/blog/amazon-suspension-scams-and-panic-decisions"><h3>Don&rsquo;t get scammed or panicked</h3><p>Red flags, decisions that can make a case harder, and free first steps.</p></a>
+      <a class="hub-card" href="/blog/work-through-amazon-account-health-issues-one-by-one"><h3>Work issues one by one</h3><p>How to list what is open and answer each issue with the right evidence.</p></a>
+      <a class="hub-card" href="/blog/making-the-best-of-an-amazon-suspension"><h3>Make the best of it</h3><p>Cash flow, other channels, and using the pause without panic spending.</p></a>
+      <a class="hub-card" href="/blog/minimize-losses-during-amazon-suspension-or-funds-hold"><h3>Minimize losses while you wait</h3><p>Ads, FBA storage, suppliers, and when a same-day appeal start is worth it.</p></a>
+      <a class="hub-card" href="/blog/dont-put-all-your-eggs-in-one-basket">
+        <img src="/blog-eggs-basket.webp" alt="St. Bernard mascot sitting beside a basket of eggs" width="1152" height="864" loading="lazy" />
+        <h3>Don&rsquo;t put all your eggs in one basket</h3>
+        <p>Literally. Start a backup path so one notice cannot pause the whole business.</p>
+      </a>
+    </div>
+    <p class="next-step"><a href="/blog">See all articles &rarr;</a></p>
+  </div>
+</section>
+
 <section id="guides">
   <div class="wrap">
     <div class="sec-head">
@@ -886,13 +919,14 @@ fieldset.q[hidden]{display:none}
           <option>Funds on hold</option>
           <option>ASIN suppressed or Buy Box lost</option>
           <option>Brand or category ungating</option>
+          <option>Website or other-channel help</option>
           <option>Something else / not sure</option>
         </select></div>
       <div><label for="leadNotes">Tell us a little about it</label><textarea id="leadNotes" name="notes" placeholder="What does the notice say? When did it happen? Any appeals already sent?"></textarea></div>
       <div class="hp" aria-hidden="true"><label for="leadWeb">Website</label><input id="leadWeb" name="website" tabindex="-1" autocomplete="off" /></div>
       <button class="btn btn-urgent btn-block" type="submit" id="leadBtn">Send my case for review</button>
       <p id="formMsg" role="status" aria-live="polite"></p>
-      <p class="hint">We use your details only to answer your case. Independent consultancy, not affiliated with Amazon. No guarantee of reinstatement.</p>
+      <p class="hint">We use your details only to answer your case. Independent consultancy, not affiliated with Amazon. We never promise reinstatement.</p>
     </form>
   </div>
 </section>
@@ -968,6 +1002,16 @@ fieldset.q[hidden]{display:none}
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function $(s,r){return (r||document).querySelector(s)}
   function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},5000)}
+  (function prefillReason(){
+    var q; try{q=new URLSearchParams(location.search)}catch(e){return}
+    var reason=q.get('reason'); if(!reason)return;
+    var sel=$('#leadIssue'), notes=$('#leadNotes'); if(!sel)return;
+    var want=(reason.indexOf('website')===0)?'Website or other-channel help':reason;
+    for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===want){sel.selectedIndex=i;break}}
+    if(notes && reason.indexOf('website')===0 && notes.value.indexOf('own store')<0){
+      notes.value='I would like to ask about building my own store or another sales channel.\n'+notes.value;
+    }
+  })();
   /* checkout is handled by /pay.js (data-buy and the Get help now plan picker) */
   /* plans */
   var PLANS={

@@ -3,6 +3,9 @@ const fs = require('fs');
 const path = require('path');
 const seoEngine = require('./seo-engine');
 
+const zlib = require('zlib');
+const pages = require('./pages');
+const crypto = require('crypto');
 const PORT = Number(process.env.PORT) || 3000;
 const SITE_URL = (process.env.SITE_URL || 'https://accounthealthappeals.com').replace(/\/$/, '');
 const CANONICAL_HOST = new URL(SITE_URL).host;
@@ -59,32 +62,68 @@ const DIGITAL_PRODUCTS = {
     desc: 'Invoice compliance audit, LOA structure, and Seller Central ungating packet (24-48 hr turnaround).',
     files: ['Brand_Ungating_Verification_Pack.pdf']
   },
-  'svc-asin': {
-    id: 'svc-asin',
-    name: 'ASIN Suppression & Buy Box Recovery (Start Deposit)',
-    priceCents: 49500,
+  'svc-starter': {
+    id: 'svc-starter',
+    name: 'Rescue Starter: Custom Plan of Action (1 revision)',
+    priceCents: 24900,
     mode: 'payment',
     billing: 'One-time',
-    desc: 'Root-cause catalog audit, compliance documentation review, and custom reinstatement submission.',
+    desc: 'Root-cause review of your notice, an operator-written Plan of Action, evidence checklist, one revision after Amazon replies, plus our POA Kit PDF.',
     files: ['Amazon_Reinstatement_POA_Kit.pdf']
   },
-  'svc-ahr': {
-    id: 'svc-ahr',
-    name: 'Account Health & 180-Day IP Defense (Start Deposit)',
-    priceCents: 75000,
+  'svc-plus': {
+    id: 'svc-plus',
+    name: 'Rescue Plus: Plan of Action + 365-Day Invoice Audit (3 revision rounds)',
+    priceCents: 54900,
     mode: 'payment',
     billing: 'One-time',
-    desc: 'Chain-of-custody invoice audit, AHR violation defense, and custom Plan of Action (24-72 hr review).',
+    desc: 'Everything in Starter, plus a 365-day invoice and supply-chain audit, up to 3 rounds of revisions as Amazon responds, and 30 days of support.',
     files: ['Amazon_Reinstatement_POA_Kit.pdf']
   },
   'svc-section3': {
     id: 'svc-section3',
-    name: 'Section 3 Reinstatement — Immediate Start Retainer',
-    priceCents: 129500,
+    name: 'Full Rescue: Section 3 / Complex Case (60-day support)',
+    priceCents: 99900,
     mode: 'payment',
     billing: 'One-time',
-    desc: 'Priority same-day intake, full supply-chain & video verification prep, and custom Section 3 appeal.',
+    desc: 'Everything in Plus, plus video-verification prep, related-account and funds-hold handling, revisions through Amazon review cycles and 60 days of support.',
     files: ['Amazon_Reinstatement_POA_Kit.pdf']
+  },
+  'svc-expedited': {
+    id: 'svc-expedited',
+    name: 'Emergency Rescue: Full Rescue with Same-Day Start + 24-Hr Priority',
+    priceCents: 129900,
+    mode: 'payment',
+    billing: 'One-time',
+    desc: 'Everything in Full Rescue, with a same-day start and a 24-hour priority first draft of your Plan of Action.',
+    files: ['Amazon_Reinstatement_POA_Kit.pdf']
+  },
+  'svc-asin': {
+    id: 'svc-asin',
+    name: 'ASIN Suppression & Buy Box Recovery',
+    priceCents: 29900,
+    mode: 'payment',
+    billing: 'One-time',
+    desc: 'Root-cause catalog audit, documentation review and a custom fix-and-appeal submission for suppressed or removed ASINs.',
+    files: ['Amazon_Reinstatement_POA_Kit.pdf']
+  },
+  'svc-ahr': {
+    id: 'svc-ahr',
+    name: 'Account Health & 180-Day IP Defense',
+    priceCents: 54900,
+    mode: 'payment',
+    billing: 'One-time',
+    desc: 'Chain-of-custody invoice audit, Account Health violation defense and a custom Plan of Action for IP and authenticity complaints.',
+    files: ['Amazon_Reinstatement_POA_Kit.pdf']
+  },
+  'svc-store-build': {
+    id: 'svc-store-build',
+    name: 'Store Design & Conversion Build (Shopify / Squarespace / Custom)',
+    priceCents: 195000,
+    mode: 'payment',
+    billing: 'One-time',
+    desc: 'Storefront design, technical SEO schema, mobile UX and express checkout setup.',
+    files: ['Store_SEO_Launch_Blueprint.pdf']
   },
   'prod-bundle-all': {
     id: 'prod-bundle-all',
@@ -118,12 +157,12 @@ const SERVICE_PAGES = {
   'amazon-section-3-reinstatement': {
     slug: 'amazon-section-3-reinstatement',
     title: 'Amazon Section 3 Reinstatement & Video Verification Appeal Service',
-    metaDescription: 'Suspended under Amazon BSA Section 3? Get an operator-led root-cause audit, 365-day invoice chain-of-custody review, custom Plan of Action, and video verification prep ($1,295–$2,495).',
-    eyebrow: 'Amazon Section 3 Specialists • Transparent Pricing ($1,295–$2,495)',
-    priceRange: '$1,295 – $2,495',
+    metaDescription: 'Suspended under Amazon BSA Section 3? Get an operator-led root-cause audit, 365-day invoice chain-of-custody review, custom Plan of Action, and video verification prep ($549–$1,299).',
+    eyebrow: 'Amazon Section 3 Specialists • Transparent Pricing ($549–$1,299)',
+    priceRange: '$249 – $1,299',
     turnaround: '24–72 Hours',
     relatedProductId: 'prod-poa',
-    summary: 'Calm, forensic Section 3 reinstatement led by veteran Amazon operators with 27 combined years on the platform—built to beat bloated $3,000–$5,000 agency retainers.',
+    summary: 'Calm, forensic Section 3 reinstatement led by veteran Amazon operators with 27 combined years on the platform—with the price of every tier shown up front.',
     deliverables: [
       'Line-by-line Performance Notification & Account Health forensic root-cause audit (identifying which of the 6 Section 3 triggers fired)',
       'Complete 365-day supplier invoice, bank statement, EIN, and utility-bill character-match verification before anything is uploaded',
@@ -132,16 +171,16 @@ const SERVICE_PAGES = {
       'Follow-up response handling through Amazon review cycles—no generic templates, no hidden hourly billing'
     ],
     faqs: [
-      { q: 'How does your pricing compare to eGrowth Partners or Amazon law firms?', a: 'Traditional agencies publish $2,750 (standard) to $5,000 (expedited) for account reinstatement. Our operator-led Section 3 cases are transparently priced at $1,295–$2,495 with zero agency bloat, and DIY sellers can start with our $69 POA Kit.' },
+      { q: 'How does your pricing compare to eGrowth Partners or Amazon law firms?', a: 'Published prices for account reinstatement range from about $250 for a document-only service to $2,750–$5,000 at some agencies. Our operator-led plans start at $249 (Starter), $549 (Plus) and $999 (Full Rescue), with an Emergency tier at $1,299, and DIY sellers can start with our $69 POA Kit. No provider can guarantee reinstatement.' },
       { q: 'Can you help if my funds are frozen after a Section 3 deactivation?', a: 'Yes. We align your identity, banking, and supply-chain documentation for both primary reinstatement and the 90-day funds disbursement verification interview.' }
     ]
   },
   'amazon-account-health-appeal': {
     slug: 'amazon-account-health-appeal',
     title: 'Amazon Account Health Appeal & 180-Day IP Violation Defense',
-    metaDescription: 'Protect your Amazon Account Health Rating (AHR) and clear IP, trademark, authenticity, and policy violations before hitting Amazon’s 180-day 3-strike deactivation tripwire ($750–$1,650).',
-    eyebrow: 'Account Health Rating (AHR) & IP Defense • $750–$1,650',
-    priceRange: '$750 – $1,650',
+    metaDescription: 'Protect your Amazon Account Health Rating (AHR) and clear IP, trademark, authenticity, and policy violations before hitting Amazon’s 180-day 3-strike deactivation tripwire ($549–$999).',
+    eyebrow: 'Account Health Rating (AHR) & IP Defense • $549–$999',
+    priceRange: '$549 – $999',
     turnaround: '24–48 Hours',
     relatedProductId: 'prod-poa',
     summary: 'Proactive and emergency violation removal for Intellectual Property complaints, Suspected IP bots, Used Sold as New, and Product Condition defects—protecting your AHR before suspension strikes.',
@@ -179,9 +218,9 @@ const SERVICE_PAGES = {
   'amazon-asin-suppression-recovery': {
     slug: 'amazon-asin-suppression-recovery',
     title: 'Amazon ASIN Suppression, Buy Box Loss & Flat-File Recovery',
-    metaDescription: 'Fix suppressed Amazon listings, High Pricing Errors, lost Featured Offer (Buy Box), and broken parent-child variations with operator-led flat-file & COSMO/Rufus catalog recovery ($495–$995).',
-    eyebrow: 'ASIN & Buy Box Recovery • $495–$995',
-    priceRange: '$495 – $995',
+    metaDescription: 'Fix suppressed Amazon listings, High Pricing Errors, lost Featured Offer (Buy Box), and broken parent-child variations with operator-led flat-file & COSMO/Rufus catalog recovery ($299–$549).',
+    eyebrow: 'ASIN & Buy Box Recovery • $299–$549',
+    priceRange: '$299 – $549',
     turnaround: '24–72 Hours',
     relatedProductId: 'prod-seo',
     summary: 'Get suppressed revenue-producing ASINs back live and restore Buy Box eligibility using clean Category Listings Report diagnostics, full-update flat files, and COSMO/Rufus semantic alignment.',
@@ -224,6 +263,104 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+
+
+const ALERT_TO = process.env.ALERT_TO_EMAIL || 'lunabeargear@gmail.com';
+const RESEND_KEY = process.env.RESEND_API_KEY || '';
+const RESEND_FROM = process.env.RESEND_FROM || 'AccountHealthAppeals <onboarding@resend.dev>';
+function oneLine(v, n) { return String(v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, n); }
+async function sendLeadAlert(lead) {
+  if (!RESEND_KEY) return;
+  try {
+    const text = [
+      'New AccountHealthAppeals.com lead',
+      '',
+      'Name: ' + oneLine(lead.name, 120),
+      'Email: ' + oneLine(lead.email, 160),
+      'Type: ' + oneLine(lead.tag, 20),
+      'Issue: ' + oneLine(lead.pillar, 160),
+      'Case: ' + oneLine(lead.detail, 200),
+      'Received: ' + lead.createdAt,
+      '',
+      'Notes:',
+      String(lead.notes || '').slice(0, 3000),
+      '',
+      'Reply directly to this email to answer the seller.'
+    ].join('\n');
+    const tag = lead.tag === 'partner' ? 'PARTNER' : (lead.tag === 'decoder' ? 'DECODER' : 'CASE');
+    const payload = { from: RESEND_FROM, to: [ALERT_TO], subject: '[' + tag + '] ' + oneLine(lead.pillar, 70) + ' - ' + oneLine(lead.name, 60) + ' (reply within 1 hour, 8 AM-8 PM ET)', text };
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email || '')) payload.reply_to = lead.email;
+    await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + RESEND_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  } catch (e) { /* alert is best-effort; the lead is already saved */ }
+}
+const ADMIN_KEY = process.env.OWNER_ADMIN_KEY || '';
+function isAdmin(req) {
+  if (!ADMIN_KEY) return false;
+  const got = String(req.headers['x-admin-key'] || '');
+  const a = Buffer.from(got), b = Buffer.from(ADMIN_KEY);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+function denyAdmin(res) {
+  res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  return res.end(JSON.stringify({ error: 'Owner key required.' }));
+}
+const paidSessions = new Set();
+async function isPaidSession(sessionId) {
+  if (!STRIPE_KEY || !sessionId || !/^cs_[A-Za-z0-9_]+$/.test(sessionId)) return false;
+  if (paidSessions.has(sessionId)) return true;
+  try {
+    const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, { headers: { Authorization: `Bearer ${STRIPE_KEY}` } });
+    const d = await r.json();
+    if (r.ok && (d.payment_status === 'paid' || d.status === 'complete')) { paidSessions.add(sessionId); return true; }
+  } catch {}
+  return false;
+}
+const rateBuckets = new Map();
+function rateLimited(req, key, max, windowMs) {
+  const ip = String(req.headers['cf-connecting-ip'] || req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  const k = key + ':' + ip, now = Date.now();
+  const arr = (rateBuckets.get(k) || []).filter(t => now - t < windowMs);
+  arr.push(now); rateBuckets.set(k, arr);
+  if (rateBuckets.size > 5000) rateBuckets.clear();
+  return arr.length > max;
+}
+const COMPRESSIBLE = /^(text\/|application\/(json|xml|javascript|ld\+json|rss\+xml)|image\/svg\+xml)/;
+function enhanceResponse(req, res) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  const ae = String(req.headers['accept-encoding'] || '');
+  if (!/\bgzip\b/.test(ae) || req.method === 'HEAD') return;
+  const origWriteHead = res.writeHead.bind(res), origEnd = res.end.bind(res), origWrite = res.write.bind(res);
+  let pending = null, flushed = false;
+  res.writeHead = function (code, a, b) {
+    const headers = (typeof a === 'object' && a) || b || {};
+    pending = { code, headers };
+    return res;
+  };
+  const flush = () => { if (pending && !flushed) { flushed = true; origWriteHead(pending.code, pending.headers); } else if (!pending && !flushed) { flushed = true; } };
+  res.write = function (chunk, enc, cb) { flush(); return origWrite(chunk, enc, cb); };
+  res.end = function (chunk, enc, cb) {
+    if (flushed || !pending || chunk == null || typeof chunk === 'function') { flush(); return origEnd(chunk, enc, cb); }
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk), typeof enc === 'string' ? enc : 'utf8');
+    const ct = String(pending.headers['Content-Type'] || pending.headers['content-type'] || res.getHeader('content-type') || '');
+    flushed = true;
+    if (buf.length > 800 && COMPRESSIBLE.test(ct) && !res.getHeader('content-encoding')) {
+      const gz = zlib.gzipSync(buf, { level: 6 });
+      res.setHeader('Content-Encoding', 'gzip');
+      res.setHeader('Vary', 'Accept-Encoding');
+      res.setHeader('Content-Length', gz.length);
+      origWriteHead(pending.code, pending.headers);
+      return origEnd(gz);
+    }
+    origWriteHead(pending.code, pending.headers);
+    return origEnd(buf);
+  };
+}
+const NOT_FOUND_HTML = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | AccountHealthAppeals.com</title><style>body{font-family:system-ui,sans-serif;background:#0d3d38;color:#fff;margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}a{color:#9ff0e8}img{width:140px;height:auto}</style></head><body><main><img src="/mascot-stbernard.png" alt="Rescue St. Bernard mascot" width="140" height="207"><h1>Oops &mdash; our rescue pup couldn&rsquo;t find that page.</h1><p>Let&rsquo;s get you back on the trail.</p><p><a href="/">Home</a> &middot; <a href="/compare">Compare pricing</a> &middot; <a href="/blog">Blog</a></p></main></body></html>`;
+
 function sendJson(res, status, payload) {
   const body = JSON.stringify(payload);
   res.writeHead(status, {
@@ -259,7 +396,7 @@ const SSR_STYLES = `
   :root { --canopy:#0d3b34; --cenote:#0f8b8d; --sand:#faf7f1; --sand2:#f2ebe0; --ink:#17302c; --muted:#4b6460; --border:#d9ccb8; }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0e4a47;color:var(--ink);line-height:1.68;min-height:100vh;display:flex;flex-direction:column;position:relative;isolation:isolate}
-  .tulum-bg{position:fixed;inset:0;z-index:0;background:url('/tulum-bg.jpg') center 40%/cover no-repeat;transform:scale(1.01)}
+  .tulum-bg{position:fixed;inset:0;z-index:0;background:url('/tulum-bg.jpg') center 40%/cover no-repeat;background-image:image-set(url('/tulum-bg.webp') type('image/webp'),url('/tulum-bg.jpg') type('image/jpeg'));transform:scale(1.01)}
   .tulum-veil{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(9,42,39,.72) 0%,rgba(242,247,245,.90) 32%,rgba(250,247,241,.95) 100%);pointer-events:none}
   header,main,footer{position:relative;z-index:2}
   a{color:var(--cenote);text-decoration:none} a:hover{text-decoration:underline}
@@ -333,6 +470,27 @@ const SSR_STYLES = `
     .ssr-mobile-bar{display:flex}
     footer{padding-bottom:92px}
   }
+
+  /* v3 redesign overrides: cream + navy + rescue-green; red reserved for urgency */
+  :root{--canopy:#12263a;--cenote:#0d7f5f;--sand:#fbf6ee;--sand2:#f3eadb;--ink:#1b2a36;--muted:#53626e;--border:#e3d8c6;--urgent:#c62828}
+  body{background:#fbf6ee;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  .tulum-bg,.tulum-veil{display:none}
+  h1,h2,h3{font-family:ui-serif,Georgia,'Iowan Old Style',serif;letter-spacing:-.01em}
+  header{background:#12263a}
+  .brand{display:inline-flex;align-items:center;gap:10px}
+  .brand img{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:cover;object-position:50% 20%}
+  .nav-links a{color:#e7eef5}
+  .nav-cta{background:#c62828;color:#fff!important}
+  .eyebrow{color:#0d7f5f;background:#e3f4ec}
+  .trust-bar{background:#e3f4ec;border-color:#bfe3d1;color:#12263a}
+  .cta-box{background:linear-gradient(135deg,#12263a,#1c3a55)}
+  .btn-primary{background:#0d7f5f} .btn-primary:hover{background:#0a664c}
+  th{background:#12263a} footer{background:#12263a}
+  .highlight-row td{background:#e3f4ec!important}
+  .step-num{background:#12263a}
+  .ssr-mobile-bar{background:rgba(18,38,58,.97)} .ssr-mb-p{background:#c62828}
+  a:focus-visible,button:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
+
 `;
 
 const SSR_BEACON = `
@@ -361,7 +519,14 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogT
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:type" content="${ogType}" />
   <meta property="og:url" content="${canonicalUrl}" />
-  <meta property="og:image" content="${SITE_URL}/tulum-bg.jpg" />
+  <meta property="og:image" content="${SITE_URL}/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Rescue St. Bernard mascot: Amazon account suspended? Get a calm, clear plan to appeal." />
+  <meta property="og:locale" content="en_US" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#12263a" />
+  <meta name="twitter:image" content="${SITE_URL}/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
@@ -374,25 +539,29 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogT
   <div class="tulum-veil" aria-hidden="true"></div>
   <header>
     <div class="wrap nav">
-      <a href="/" class="brand">AccountHealthAppeals.com</a>
+      <a href="/" class="brand"><img src="/mascot-stbernard.png" alt="" width="34" height="34" />AccountHealthAppeals.com</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/services/amazon-section-3-reinstatement">Section 3</a>
         <a href="/services/amazon-account-health-appeal">Account Health</a>
         <a href="/services/amazon-brand-ungating">Ungating</a>
+        <a href="/decoder">Free Decoder</a>
         <a href="/blog">Blog</a>
         <a href="/compare">Compare</a>
-        <a href="/#workspace" class="nav-cta">Start Case</a>
+        <a href="/#review" class="nav-cta">Free case review</a>
       </nav>
     </div>
   </header>
   <main><div class="wrap">${bodyHtml}</div></main>
   <footer>
     <div class="wrap footer-flex">
-      <div><strong>AccountHealthAppeals.com (E-commerce Solutions)</strong> · 27 Combined Years on Amazon · Email: <a href="mailto:support@accounthealthappeals.com">support@accounthealthappeals.com</a><br/>Independent E-Commerce Consultants · Not affiliated with Amazon.com, Inc.</div>
+      <div><strong>AccountHealthAppeals.com (E-commerce Solutions)</strong> · 27 Combined Years on Amazon · Email: <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a><br/>Independent E-Commerce Consultants · Not affiliated with Amazon.com, Inc.</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap">
         <a href="/">Home</a>
         <a href="/blog">Blog</a>
         <a href="/compare">Compare</a>
+        <a href="/decoder">Notice Decoder</a>
+        <a href="/partners">Partners</a>
+        <a href="/terms">Terms</a>
         <a href="/sitemap.xml">Sitemap</a>
         <a href="/llms.txt">LLMs.txt</a>
       </div>
@@ -403,7 +572,30 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogT
 </html>`;
 }
 
-function renderDownloadsPage(itemIds, verifiedMode) {
+
+function renderTermsPage() {
+  const bodyHtml = `
+    <div class="crumbs"><a href="/">Home</a> &rsaquo; Terms &amp; Disclaimers</div>
+    <h1>Terms, Refund Policy &amp; Disclaimers</h1>
+    <div class="card">
+      <p><strong>No platform affiliation:</strong> AccountHealthAppeals.com is an independent e-commerce consultancy. We are not affiliated with, endorsed by or connected to Amazon.com, Inc., Shopify Inc., Squarespace, Inc., eBay Inc. or Walmart Inc.</p>
+      <p><strong>No guaranteed outcomes, not legal advice:</strong> Marketplace approvals, rankings and reinstatements depend on third-party platform reviews and genuine documentation. Our services are operational and educational, not legal representation.</p>
+      <p><strong>Digital products:</strong> Instant-download PDF playbooks are final once downloaded, except for verified duplicate billing or technical non-delivery. Subscriptions renew monthly until canceled; email help@accounthealthappeals.com to cancel.</p>
+      <p><strong>Service questions and refunds:</strong> Email help@accounthealthappeals.com before you buy if you are unsure which plan fits. We handle service refund requests case by case, in good faith.</p>
+      <p><strong>Your documents:</strong> Verification documents you share for a case are used only for that case and are deleted within 30 days of case closure, or sooner on request. Never send your Amazon password.</p>
+      <p><strong>Contact:</strong> <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a></p>
+    </div>`;
+  return renderLayout({
+    title: 'Terms, Refunds & Disclaimers | AccountHealthAppeals.com',
+    description: 'Terms, refund policy and disclaimers for AccountHealthAppeals.com. Independent consultancy, not affiliated with Amazon, no guarantee of reinstatement.',
+    canonicalPath: '/terms',
+    jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Terms & Disclaimers', url: `${SITE_URL}/terms` },
+    bodyHtml,
+    ogType: 'website'
+  });
+}
+
+function renderDownloadsPage(itemIds, verifiedMode, sessionId) {
   const uniqueFiles = [];
   itemIds.forEach(id => {
     const prod = DIGITAL_PRODUCTS[id];
@@ -417,9 +609,9 @@ function renderDownloadsPage(itemIds, verifiedMode) {
 
   const bodyHtml = `
     <div class="card">
-      <span class="eyebrow">${verifiedMode === 'stripe' ? 'Payment Verified · Instant Access' : 'Instant Playbook Access · Support via support@accounthealthappeals.com'}</span>
-      <h1>Your Digital Kits Are Ready</h1>
-      <p class="lead">Download your PDF playbooks below for immediate use across your Seller Central and storefront workflows.</p>
+      <span class="eyebrow">${verifiedMode === 'stripe' ? 'Payment Verified · Instant Access' : 'Instant Playbook Access · Support via help@accounthealthappeals.com'}</span>
+      <h1>Thank you. Your downloads are ready</h1>
+      <p class="lead">Download your PDF playbooks below. If you bought a rescue service, please email your suspension notice to <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a> (never include passwords) so we can start your case.</p>
       <div style="display:grid;gap:12px">
         ${list.map(f => `
           <div style="padding:16px;border:1px solid var(--border);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fcfaf6">
@@ -427,7 +619,7 @@ function renderDownloadsPage(itemIds, verifiedMode) {
               <strong>${escapeHtml(f.replace(/_/g, ' ').replace('.pdf', ''))}</strong>
               <div style="font-size:.82rem;color:var(--muted)">PDF Playbook · Instant Download</div>
             </div>
-            <a href="/api/download/${encodeURIComponent(f)}" class="btn btn-primary">Download PDF</a>
+            <a href="/api/download/${encodeURIComponent(f)}${sessionId ? '?session_id=' + encodeURIComponent(sessionId) : ''}" class="btn btn-primary" rel="nofollow">Download PDF</a>
           </div>
         `).join('')}
       </div>
@@ -453,7 +645,7 @@ function renderServicePage(svc, allGuides) {
         '@type': 'Service',
         name: svc.title,
         description: svc.metaDescription,
-        provider: { '@type': 'ProfessionalService', name: 'AccountHealthAppeals.com — E-commerce Solutions', url: SITE_URL, email: 'support@accounthealthappeals.com' },
+        provider: { '@type': 'ProfessionalService', name: 'AccountHealthAppeals.com — E-commerce Solutions', url: SITE_URL, email: 'help@accounthealthappeals.com' },
         areaServed: 'US'
       },
       {
@@ -479,7 +671,7 @@ function renderServicePage(svc, allGuides) {
     <span class="eyebrow">${escapeHtml(svc.eyebrow)}</span>
     <h1>${escapeHtml(svc.title)}</h1>
     <p class="lead">${escapeHtml(svc.summary)}</p>
-    <div class="trust-bar"><strong>27 Combined Years on Amazon:</strong> We started selling books when Amazon first began. Direct operator-led execution with Lee Garr &amp; Team — Email <a href="mailto:support@accounthealthappeals.com"><strong>support@accounthealthappeals.com</strong></a> · Typical Turnaround: <strong>${escapeHtml(svc.turnaround)}</strong>.</div>
+    <div class="trust-bar"><strong>27 Combined Years on Amazon:</strong> Direct operator-led execution with Lee Garr &amp; Team — Email <a href="mailto:help@accounthealthappeals.com"><strong>help@accounthealthappeals.com</strong></a> · Typical Turnaround: <strong>${escapeHtml(svc.turnaround)}</strong>.</div>
     <div class="card">
       <h2 style="margin-top:0">What’s Included (${escapeHtml(svc.priceRange)})</h2>
       <ol class="steps">
@@ -493,8 +685,8 @@ function renderServicePage(svc, allGuides) {
         <p>${escapeHtml(prod.desc)}</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="/#workspace" class="btn btn-primary">Start Specialist Case</a>
-        <a href="mailto:support@accounthealthappeals.com" class="btn btn-ghost">Email support@accounthealthappeals.com</a>
+        <a href="/#pricing" class="btn btn-primary">Free case review</a>
+        <a href="mailto:help@accounthealthappeals.com" class="btn btn-ghost">Email help@accounthealthappeals.com</a>
       </div>
     </div>
     <div class="card">
@@ -528,7 +720,7 @@ function renderComparePage() {
     <div class="crumbs"><a href="/">Home</a> &rsaquo; Compare Services</div>
     <span class="eyebrow">2026–2027 Transparent Industry Benchmark</span>
     <h1>Amazon Reinstatement &amp; Account Health Service Pricing Compared</h1>
-    <p class="lead">Most Amazon appeal agencies hide pricing behind sales calls or charge $2,500–$5,000 upfront. Here is how our 27-year operator-led platform compares against published competitor tiers.</p>
+    <p class="lead">Prices for Amazon appeal help range from roughly $250 for a written Plan of Action to $5,000 for expedited agency work, and many providers hide pricing behind a sales call. Here is how we compare against publicly published tiers. Providers change prices often, so confirm on their sites. We are not affiliated with any provider listed, or with Amazon.</p>
     <div style="overflow-x:auto;margin-bottom:24px">
       <div class="table-wrap"><table>
         <thead>
@@ -543,11 +735,39 @@ function renderComparePage() {
         <tbody>
           <tr class="highlight-row">
             <td><strong>AccountHealthAppeals.com</strong></td>
-            <td>Operator-Led (27 yrs on Amazon)</td>
-            <td>$1,295 – $2,495 (transparent)</td>
-            <td>$199/brand ungating · $495–$995 ASIN</td>
+            <td>Operator-led (27 yrs on Amazon combined; 43 yrs eBay combined)</td>
+            <td>$249 Starter · $549 Plus · $999 Full · $1,299 Emergency</td>
+            <td>$199/brand ungating · $299–$549 ASIN</td>
             <td>26 Free Guides + Calculators + $49–$79 PDF Kits</td>
           </tr>
+        <tr>
+          <td>Exclusiva Inc</td>
+          <td>Document service</td>
+          <td>$249 account appeal / $499 appeal + escalation plan</td>
+          <td>$99 listing appeal</td>
+          <td>None published</td>
+        </tr>
+        <tr>
+          <td>ListingAudit</td>
+          <td>Human-reviewed POA</td>
+          <td>$499 (up to 3 response rounds)</td>
+          <td>Not published</td>
+          <td>None published</td>
+        </tr>
+        <tr>
+          <td>Seller Pickle</td>
+          <td>Reinstatement service</td>
+          <td>$599 (support to final decision)</td>
+          <td>Not published</td>
+          <td>None published</td>
+        </tr>
+        <tr>
+          <td>Motion Trust Digital</td>
+          <td>Agency</td>
+          <td>From $1,499 (complex from $2,999)</td>
+          <td>Listing recovery from $499</td>
+          <td>Guides</td>
+        </tr>
         <tr>
           <td><strong>ecommerceChris</strong></td>
           <td>Ex-Amazon Investigators</td>
@@ -600,13 +820,14 @@ function renderComparePage() {
         </tbody>
       </table></div>
     </div>
+    <p style="font-size:.88rem;color:var(--muted);margin:-8px 0 22px">Honest take: nobody can guarantee reinstatement, because Amazon decides. Lower-priced services are a fair fit for simple cases. Choose us when you want a named operator, a custom Plan of Action built from your own documents, and revision support. Published prices checked Dec 2026; they may have changed.</p>
     <div class="cta-box">
       <div style="max-width:560px">
         <h3 style="color:#fff;font-size:1.3rem;margin-bottom:6px">Ready for calm, direct help from real Amazon operators?</h3>
         <p>Start with our free calculators, grab a $49–$79 DIY kit, or talk directly with Lee Garr &amp; Team.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="/#workspace" class="btn btn-primary">Open Interactive Triage</a>
+        <a href="/#pricing" class="btn btn-primary">See Prices &amp; Start</a>
         <a href="/blog/amazon-reinstatement-service-pricing-comparison-2026" class="btn btn-ghost">Read Full Breakdown</a>
       </div>
     </div>`;
@@ -698,7 +919,7 @@ function renderBlogPost(post, allPosts) {
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Blog</a> &rsaquo; ${escapeHtml(post.category)}</div>
     <span class="eyebrow">${escapeHtml(post.category)} · ${escapeHtml(post.readTime)}</span>
     <h1>${escapeHtml(post.title)}</h1>
-    <div class="trust-bar">By <strong>${escapeHtml(post.author)}</strong> · Updated ${escapeHtml(post.updatedAt || post.publishedAt)} · Need urgent help? <a href="/services/${escapeHtml(post.relatedServiceSlug || 'amazon-section-3-reinstatement')}">View Service Details</a> or email <a href="mailto:support@accounthealthappeals.com">support@accounthealthappeals.com</a>.</div>
+    <div class="trust-bar">By <strong>${escapeHtml(post.author)}</strong> · Updated ${escapeHtml(post.updatedAt || post.publishedAt)} · Need urgent help? <a href="/services/${escapeHtml(post.relatedServiceSlug || 'amazon-section-3-reinstatement')}">View Service Details</a> or email <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a>.</div>
     <article class="card">
       <p class="lead" style="margin-bottom:18px">${escapeHtml(post.excerpt)}</p>
       ${(post.sections || []).map(sec => `
@@ -719,8 +940,8 @@ function renderBlogPost(post, allPosts) {
         <p>${escapeHtml(prod.desc)}</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="/services/${escapeHtml(post.relatedServiceSlug || 'amazon-section-3-reinstatement')}" class="btn btn-primary">Hire Specialist</a>
-        <a href="/#workspace" class="btn btn-ghost">Get DIY Kit</a>
+        <a href="/services/${escapeHtml(post.relatedServiceSlug || 'amazon-section-3-reinstatement')}" class="btn btn-primary">Get Help With Your Case</a>
+        <a href="/#pricing" class="btn btn-ghost">Get DIY Kit</a>
       </div>
     </div>
     ${related.length ? `<h2>More Operator Playbooks</h2><div class="grid">${related.map(r => `<a href="/blog/${encodeURIComponent(r.slug)}" class="card" style="margin-bottom:0;display:block"><h3>${escapeHtml(r.title)}</h3><p style="font-size:.88rem;color:var(--muted);margin-bottom:8px">${escapeHtml(r.excerpt.slice(0, 120))}...</p><strong style="font-size:.85rem">Read Article &rarr;</strong></a>`).join('')}</div>` : ''}`;
@@ -756,7 +977,7 @@ function renderGuidePage(guide, allGuides) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: guide.category, item: `${SITE_URL}/#workspace` },
+          { '@type': 'ListItem', position: 2, name: guide.category, item: `${SITE_URL}/#pricing` },
           { '@type': 'ListItem', position: 3, name: guide.title, item: `${SITE_URL}${canonicalPath}` }
         ]
       }
@@ -764,7 +985,7 @@ function renderGuidePage(guide, allGuides) {
   };
 
   const bodyHtml = `
-    <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/#workspace">Seller Guides</a> &rsaquo; ${escapeHtml(guide.category)}</div>
+    <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/#pricing">Seller Guides</a> &rsaquo; ${escapeHtml(guide.category)}</div>
     <span class="eyebrow">${escapeHtml(guide.category)}</span>
     <h1>${escapeHtml(guide.title)}</h1>
     <p class="lead">${escapeHtml(guide.summary)}</p>
@@ -783,7 +1004,7 @@ function renderGuidePage(guide, allGuides) {
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button id="buyNowBtn" type="button" class="btn btn-primary">Buy Digital Kit</button>
-        <a href="/#workspace" class="btn btn-ghost">Hire Specialist</a>
+        <a href="/#pricing" class="btn btn-ghost">Get Help With Your Case</a>
       </div>
     </section>
     ${related.length ? `
@@ -872,6 +1093,7 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
 
+  enhanceResponse(req, res);
   const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = urlObj.pathname;
 
@@ -934,6 +1156,8 @@ const server = http.createServer(async (req, res) => {
       '## Commercial Service Pages',
       ...Object.values(SERVICE_PAGES).map(s => `- [${s.title}](${SITE_URL}/services/${s.slug}): ${s.priceRange} (${s.turnaround})`),
       `- [Transparent Competitor Pricing Comparison](${SITE_URL}/compare)`,
+      `- [Free Amazon Suspension Notice Decoder](${SITE_URL}/decoder): paste a notice, get a plain-English explanation and next steps`,
+      `- [Partner Referral Program](${SITE_URL}/partners)`,
       '',
       '## Featured Operator Blog Articles',
       ...posts.map(p => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.excerpt}`),
@@ -952,6 +1176,9 @@ const server = http.createServer(async (req, res) => {
     const urls = [
       `<url><loc>${SITE_URL}/</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>`,
       `<url><loc>${SITE_URL}/compare</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>`,
+      `<url><loc>${SITE_URL}/decoder</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>`,
+      `<url><loc>${SITE_URL}/partners</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
+      `<url><loc>${SITE_URL}/terms</loc><lastmod>${today}</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>`,
       `<url><loc>${SITE_URL}/blog</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`,
       ...Object.keys(SERVICE_PAGES).map(s => `<url><loc>${SITE_URL}/services/${s}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>`),
       ...posts.map(p => `<url><loc>${SITE_URL}/blog/${encodeURIComponent(p.slug)}</loc><lastmod>${p.updatedAt || today}</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>`),
@@ -976,6 +1203,21 @@ const server = http.createServer(async (req, res) => {
     return res.end(rss);
   }
 
+  if (pathname === '/decoder' && req.method === 'GET') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+    return res.end(pages.renderDecoderPage({ renderLayout, SITE_URL }));
+  }
+
+  if (pathname === '/partners' && req.method === 'GET') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+    return res.end(pages.renderPartnersPage({ renderLayout, SITE_URL }));
+  }
+
+  if (pathname === '/terms' && req.method === 'GET') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+    return res.end(renderTermsPage());
+  }
+
   if (pathname === '/compare' && req.method === 'GET') {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
     return res.end(renderComparePage());
@@ -985,8 +1227,8 @@ const server = http.createServer(async (req, res) => {
     const slug = decodeURIComponent(pathname.replace(/^\/services\//, '').replace(/\/$/, ''));
     const svc = SERVICE_PAGES[slug];
     if (!svc) {
-      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end('<h1>Service not found</h1><p><a href="/">Return to AccountHealthAppeals.com</a></p>');
+      res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' });
+      return res.end(NOT_FOUND_HTML);
     }
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
     return res.end(renderServicePage(svc, readJson(GUIDES_FILE, [])));
@@ -1042,6 +1284,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/blog' && req.method === 'POST') {
+    if (!isAdmin(req)) return denyAdmin(res);
     try {
       const body = await parseBody(req);
       const title = String(body.title || '').trim();
@@ -1078,7 +1321,18 @@ const server = http.createServer(async (req, res) => {
     const itemIds = itemsParam.split(',').map(s => s.trim()).filter(Boolean);
     const sessionId = urlObj.searchParams.get('session_id') || '';
     let verifiedMode = 'preview';
-    if (STRIPE_KEY && sessionId) {
+    if (STRIPE_KEY && !(await isPaidSession(sessionId))) {
+      res.writeHead(402, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' });
+      return res.end(renderLayout({
+        title: 'Payment needed | AccountHealthAppeals.com',
+        description: 'Downloads unlock after checkout.',
+        canonicalPath: '/downloads',
+        jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Downloads' },
+        bodyHtml: '<div class="card"><h1>Downloads unlock after checkout</h1><p class="lead">We could not verify a completed payment for this link. If you just paid, wait a few seconds and refresh. Otherwise head back to the <a href="/#pricing">kits</a> or email <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a> and we will sort it out.</p></div>',
+        ogType: 'website'
+      }));
+    }
+    if (false) {
       try {
         const sResp = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
           headers: { Authorization: `Bearer ${STRIPE_KEY}` }
@@ -1090,10 +1344,14 @@ const server = http.createServer(async (req, res) => {
       } catch {}
     }
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow' });
-    return res.end(renderDownloadsPage(itemIds, verifiedMode));
+    return res.end(renderDownloadsPage(itemIds, STRIPE_KEY ? 'stripe' : verifiedMode, sessionId));
   }
 
   if (pathname.startsWith('/api/download/') && req.method === 'GET') {
+    if (STRIPE_KEY && !(await isPaidSession(urlObj.searchParams.get('session_id') || ''))) {
+      res.writeHead(402, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end('Payment required. Downloads unlock after checkout.');
+    }
     const filename = path.basename(decodeURIComponent(pathname.replace(/^\/api\/download\//, '')));
     if (!ALLOWED_PDFS.has(filename)) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -1116,6 +1374,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/guides' && req.method === 'POST') {
+    if (!isAdmin(req)) return denyAdmin(res);
     try {
       const body = await parseBody(req);
       const title = String(body.title || '').trim();
@@ -1149,10 +1408,12 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/leads' && req.method === 'GET') {
+    if (!isAdmin(req)) return denyAdmin(res);
     return sendJson(res, 200, { leads: readJson(LEADS_FILE, []) });
   }
 
   if ((pathname === '/api/leads' || pathname === '/api/intake') && req.method === 'POST') {
+    if (rateLimited(req, 'lead', 8, 3600000)) return sendJson(res, 429, { error: 'Too many requests. Please try again later.' });
     try {
       const body = await parseBody(req);
       const leads = readJson(LEADS_FILE, []);
@@ -1170,19 +1431,24 @@ const server = http.createServer(async (req, res) => {
         title: String(body.title || detail || 'New Lead'),
         detail,
         notes,
+        tag: body.type === 'partner' ? 'partner' : (body.source === 'decoder' ? 'decoder' : 'case'),
         status: String(body.status || 'New'),
         createdAt: new Date().toISOString(),
         time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
       };
+      if (String(body.website || '').trim()) return sendJson(res, 201, { status: 'success' });
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return sendJson(res, 400, { error: 'A valid email is required.' });
       leads.unshift(lead);
       writeJson(LEADS_FILE, leads);
-      return sendJson(res, 201, { status: 'success', caseId: lead.id, lead });
+      sendLeadAlert(lead);
+      return sendJson(res, 201, { status: 'success', caseId: lead.id });
     } catch (err) {
       return sendJson(res, 400, { error: err.message });
     }
   }
 
   if (pathname.startsWith('/api/leads/') && req.method === 'DELETE') {
+    if (!isAdmin(req)) return denyAdmin(res);
     const id = decodeURIComponent(pathname.replace(/^\/api\/leads\//, ''));
     const leads = readJson(LEADS_FILE, []).filter(l => l.id !== id);
     writeJson(LEADS_FILE, leads);
@@ -1222,6 +1488,26 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  const STATIC = { '/og-image.jpg': 'image/jpeg', '/hero-locked.webp': 'image/webp', '/hero-free.webp': 'image/webp' };
+  if (STATIC[pathname] && (req.method === 'GET' || req.method === 'HEAD')) {
+    const p = path.join(PUBLIC_DIR, pathname.slice(1));
+    if (fs.existsSync(p)) {
+      res.writeHead(200, { 'Content-Type': STATIC[pathname], 'Cache-Control': 'public, max-age=2592000, immutable' });
+      return res.end(req.method === 'HEAD' ? undefined : fs.readFileSync(p));
+    }
+  }
+
+  if (pathname === '/mascot-stbernard.png' && (req.method === 'GET' || req.method === 'HEAD')) {
+    const imgPath = path.join(PUBLIC_DIR, 'mascot-stbernard.png');
+    if (fs.existsSync(imgPath)) {
+      res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=604800' });
+      if (req.method === 'HEAD') return res.end();
+      return fs.createReadStream(imgPath).pipe(res);
+    }
+    res.writeHead(404);
+    return res.end('Not found');
+  }
+
   if (pathname === '/tulum-bg.jpg' && (req.method === 'GET' || req.method === 'HEAD')) {
     const imgPath = path.join(PUBLIC_DIR, 'tulum-bg.jpg');
     if (fs.existsSync(imgPath)) {
@@ -1246,8 +1532,8 @@ const server = http.createServer(async (req, res) => {
     return res.end(fs.readFileSync(indexFile, 'utf8'));
   }
 
-  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-  res.end('Not Found');
+  res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' });
+  res.end(req.method === 'HEAD' ? undefined : NOT_FOUND_HTML);
 });
 
 server.listen(PORT, () => {

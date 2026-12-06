@@ -331,8 +331,17 @@ function enhanceResponse(req, res) {
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Strict-Transport-Security', 'max-age=31536000');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  if (req.method === 'HEAD') {
+    const origEnd = res.end.bind(res);
+    res.end = function (chunk, enc, cb) {
+      if (typeof chunk === 'function') return origEnd(chunk);
+      if (typeof enc === 'function') return origEnd(undefined, enc);
+      return origEnd(undefined, enc, cb);
+    };
+    return;
+  }
   const ae = String(req.headers['accept-encoding'] || '');
-  if (!/\bgzip\b/.test(ae) || req.method === 'HEAD') return;
+  if (!/\bgzip\b/.test(ae)) return;
   const origWriteHead = res.writeHead.bind(res), origEnd = res.end.bind(res), origWrite = res.write.bind(res);
   let pending = null, flushed = false;
   res.writeHead = function (code, a, b) {
@@ -359,7 +368,7 @@ function enhanceResponse(req, res) {
     return origEnd(buf);
   };
 }
-const NOT_FOUND_HTML = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | AccountHealthAppeals.com</title><style>body{font-family:system-ui,sans-serif;background:#0d3d38;color:#fff;margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}a{color:#9ff0e8}img{width:140px;height:auto}</style></head><body><main><img src="/mascot-stbernard.png" alt="Rescue St. Bernard mascot" width="140" height="207"><h1>Oops &mdash; our rescue pup couldn&rsquo;t find that page.</h1><p>Let&rsquo;s get you back on the trail.</p><p><a href="/">Home</a> &middot; <a href="/compare">Compare pricing</a> &middot; <a href="/blog">Blog</a></p></main></body></html>`;
+const NOT_FOUND_HTML = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | AccountHealthAppeals.com</title><style>body{font-family:system-ui,sans-serif;background:#0d3d38;color:#fff;margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}a{color:#9ff0e8}img{width:140px;height:auto}</style></head><body><main><img src="/mascot-stbernard.png" alt="Rescue St. Bernard mascot" width="140" height="207"><h1>Oops &mdash; our rescue pup couldn&rsquo;t find that page.</h1><p>Let&rsquo;s get you back on the trail.</p><p><a href="/">Home</a> &middot; <a href="/decoder">Notice Decoder</a> &middot; <a href="/checklist">Checklist</a> &middot; <a href="/compare">Compare pricing</a></p></main></body></html>`;
 
 function sendJson(res, status, payload) {
   const body = JSON.stringify(payload);
@@ -539,12 +548,13 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogT
   <div class="tulum-veil" aria-hidden="true"></div>
   <header>
     <div class="wrap nav">
-      <a href="/" class="brand"><img src="/mascot-stbernard.png" alt="" width="34" height="34" />AccountHealthAppeals.com</a>
+      <a href="/" class="brand"><img src="/mascot-stbernard.png" alt="AccountHealthAppeals St. Bernard mascot" width="34" height="34" />AccountHealthAppeals.com</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/services/amazon-section-3-reinstatement">Section 3</a>
         <a href="/services/amazon-account-health-appeal">Account Health</a>
         <a href="/services/amazon-brand-ungating">Ungating</a>
         <a href="/decoder">Free Decoder</a>
+        <a href="/checklist">Checklist</a>
         <a href="/blog">Blog</a>
         <a href="/compare">Compare</a>
         <a href="/#review" class="nav-cta">Free case review</a>
@@ -560,6 +570,7 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogT
         <a href="/blog">Blog</a>
         <a href="/compare">Compare</a>
         <a href="/decoder">Notice Decoder</a>
+        <a href="/checklist">Checklist</a>
         <a href="/partners">Partners</a>
         <a href="/terms">Terms</a>
         <a href="/sitemap.xml">Sitemap</a>
@@ -834,7 +845,7 @@ function renderComparePage() {
 
   return renderLayout({
     title: 'Amazon Reinstatement Service Pricing Comparison (2026–2027) | AccountHealthAppeals.com',
-    description: 'Compare published Amazon suspension appeal pricing across AccountHealthAppeals.com, eGrowth Partners, Riverbend Consulting, AMZ Sellers Attorney, and My Amazon Guy.',
+    description: 'Compare published Amazon suspension appeal pricing across AccountHealthAppeals.com, Exclusiva, ListingAudit, Seller Pickle and Motion Trust Digital.',
     canonicalPath: '/compare',
     jsonLd,
     bodyHtml
@@ -1084,6 +1095,11 @@ const server = http.createServer(async (req, res) => {
   const hostHeader = (req.headers.host || '').toLowerCase();
   // 301 canonical host redirect for www or singular domain in production
   const cleanHost = hostHeader.split(':')[0];
+  const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
+  if (proto === 'http' && /accounthealthappeals?\.com$/.test(cleanHost)) {
+    res.writeHead(301, { Location: `https://accounthealthappeals.com${req.url}` });
+    return res.end();
+  }
   if (
     cleanHost === 'www.accounthealthappeals.com' ||
     cleanHost === 'accounthealthappeal.com' ||
@@ -1095,9 +1111,22 @@ const server = http.createServer(async (req, res) => {
 
   enhanceResponse(req, res);
   const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
-  const pathname = urlObj.pathname;
+  const pathnameRaw = urlObj.pathname;
+  if (pathnameRaw.length > 1 && pathnameRaw.endsWith('/')) {
+    res.writeHead(301, { Location: `${SITE_URL}${pathnameRaw.replace(/\/+$/, '')}${urlObj.search}` });
+    return res.end();
+  }
+  const pathname = pathnameRaw;
+  const lowerPath = pathname.toLowerCase();
+  const KNOWN_LOWER = new Set(['/decoder','/partners','/terms','/compare','/blog','/checklist','/sitemap.xml','/robots.txt','/llms.txt','/rss.xml']);
+  const serviceSlug = pathname.startsWith('/services/') ? pathname.slice(10).toLowerCase() : '';
+  if (pathname !== lowerPath && (KNOWN_LOWER.has(lowerPath) || (serviceSlug && SERVICE_PAGES[serviceSlug]))) {
+    res.writeHead(301, { Location: `${SITE_URL}${serviceSlug ? '/services/' + serviceSlug : lowerPath}${urlObj.search}` });
+    return res.end();
+  }
+  const isRead = req.method === 'GET' || req.method === 'HEAD';
 
-  if (pathname === '/api/payment-methods' && req.method === 'GET') {
+  if (pathname === '/api/payment-methods' && isRead) {
     return sendJson(res, 200, {
       stripeConfigured: Boolean(STRIPE_KEY),
       paypalConfigured: Boolean(PAYPAL_ME_URL),
@@ -1106,7 +1135,7 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  if ((pathname === '/api/health' || pathname === '/health') && (req.method === 'GET' || req.method === 'HEAD')) {
+  if ((pathname === '/api/health' || pathname === '/health') && isRead) {
     if (req.method === 'HEAD') {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end();
@@ -1124,7 +1153,7 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
-  if (pathname === '/robots.txt' && req.method === 'GET') {
+  if (pathname === '/robots.txt' && isRead) {
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
     return res.end([
       'User-agent: *',
@@ -1146,7 +1175,7 @@ const server = http.createServer(async (req, res) => {
     ].join('\n') + '\n');
   }
 
-  if (pathname === '/llms.txt' && req.method === 'GET') {
+  if (pathname === '/llms.txt' && isRead) {
     const guides = readJson(GUIDES_FILE, []);
     const posts = readJson(BLOG_FILE, []);
     const lines = [
@@ -1158,6 +1187,7 @@ const server = http.createServer(async (req, res) => {
       `- [Transparent Competitor Pricing Comparison](${SITE_URL}/compare)`,
       `- [Free Amazon Suspension Notice Decoder](${SITE_URL}/decoder): paste a notice, get a plain-English explanation and next steps`,
       `- [Partner Referral Program](${SITE_URL}/partners)`,
+      `- [Free Amazon suspension first-aid checklist](${SITE_URL}/checklist)`,
       '',
       '## Featured Operator Blog Articles',
       ...posts.map(p => `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.excerpt}`),
@@ -1169,7 +1199,7 @@ const server = http.createServer(async (req, res) => {
     return res.end(lines.join('\n') + '\n');
   }
 
-  if (pathname === '/sitemap.xml' && req.method === 'GET') {
+  if (pathname === '/sitemap.xml' && isRead) {
     const guides = readJson(GUIDES_FILE, []);
     const posts = readJson(BLOG_FILE, []);
     const today = new Date().toISOString().slice(0, 10);
@@ -1178,6 +1208,7 @@ const server = http.createServer(async (req, res) => {
       `<url><loc>${SITE_URL}/compare</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>`,
       `<url><loc>${SITE_URL}/decoder</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>`,
       `<url><loc>${SITE_URL}/partners</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
+      `<url><loc>${SITE_URL}/checklist</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`,
       `<url><loc>${SITE_URL}/terms</loc><lastmod>${today}</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>`,
       `<url><loc>${SITE_URL}/blog</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`,
       ...Object.keys(SERVICE_PAGES).map(s => `<url><loc>${SITE_URL}/services/${s}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>`),
@@ -1189,7 +1220,7 @@ const server = http.createServer(async (req, res) => {
     return res.end(xml);
   }
 
-  if (pathname === '/rss.xml' && req.method === 'GET') {
+  if (pathname === '/rss.xml' && isRead) {
     const posts = readJson(BLOG_FILE, []);
     const items = posts.map(p => `
       <item>
@@ -1203,27 +1234,32 @@ const server = http.createServer(async (req, res) => {
     return res.end(rss);
   }
 
-  if (pathname === '/decoder' && req.method === 'GET') {
+  if (pathname === '/decoder' && isRead) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
     return res.end(pages.renderDecoderPage({ renderLayout, SITE_URL }));
   }
 
-  if (pathname === '/partners' && req.method === 'GET') {
+  if (pathname === '/partners' && isRead) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
     return res.end(pages.renderPartnersPage({ renderLayout, SITE_URL }));
   }
 
-  if (pathname === '/terms' && req.method === 'GET') {
+  if (pathname === '/checklist' && isRead) {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+    return res.end(pages.renderChecklistPage({ renderLayout, SITE_URL }));
+  }
+
+  if (pathname === '/terms' && isRead) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
     return res.end(renderTermsPage());
   }
 
-  if (pathname === '/compare' && req.method === 'GET') {
+  if (pathname === '/compare' && isRead) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
     return res.end(renderComparePage());
   }
 
-  if (pathname.startsWith('/services/') && req.method === 'GET') {
+  if (pathname.startsWith('/services/') && isRead) {
     const slug = decodeURIComponent(pathname.replace(/^\/services\//, '').replace(/\/$/, ''));
     const svc = SERVICE_PAGES[slug];
     if (!svc) {
@@ -1234,12 +1270,12 @@ const server = http.createServer(async (req, res) => {
     return res.end(renderServicePage(svc, readJson(GUIDES_FILE, [])));
   }
 
-  if ((pathname === '/blog' || pathname === '/blog/') && req.method === 'GET') {
+  if ((pathname === '/blog' || pathname === '/blog/') && isRead) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
     return res.end(renderBlogIndex(readJson(BLOG_FILE, [])));
   }
 
-  if (pathname.startsWith('/blog/') && req.method === 'GET') {
+  if (pathname.startsWith('/blog/') && isRead) {
     const slug = decodeURIComponent(pathname.replace(/^\/blog\//, '').replace(/\/$/, ''));
     const posts = readJson(BLOG_FILE, []);
     const post = posts.find(p => p.slug === slug);
@@ -1251,7 +1287,7 @@ const server = http.createServer(async (req, res) => {
     return res.end(renderBlogPost(post, posts));
   }
 
-  if (pathname.startsWith('/guides/') && req.method === 'GET') {
+  if (pathname.startsWith('/guides/') && isRead) {
     const slug = decodeURIComponent(pathname.replace(/^\/guides\//, '').replace(/\/$/, ''));
     const guides = readJson(GUIDES_FILE, []);
     const guide = guides.find(g => g.slug === slug);
@@ -1273,13 +1309,13 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  if (pathname === '/api/seo/scorecard' && req.method === 'GET') {
+  if (pathname === '/api/seo/scorecard' && isRead) {
     const guides = readJson(GUIDES_FILE, []);
     const posts = readJson(BLOG_FILE, []);
     return sendJson(res, 200, seoEngine.getScorecard(guides, posts, Object.keys(SERVICE_PAGES)));
   }
 
-  if (pathname === '/api/blog' && req.method === 'GET') {
+  if (pathname === '/api/blog' && isRead) {
     return sendJson(res, 200, { posts: readJson(BLOG_FILE, []) });
   }
 
@@ -1316,7 +1352,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  if (pathname === '/downloads' && req.method === 'GET') {
+  if (pathname === '/downloads' && isRead) {
     const itemsParam = urlObj.searchParams.get('items') || '';
     const itemIds = itemsParam.split(',').map(s => s.trim()).filter(Boolean);
     const sessionId = urlObj.searchParams.get('session_id') || '';
@@ -1347,7 +1383,7 @@ const server = http.createServer(async (req, res) => {
     return res.end(renderDownloadsPage(itemIds, STRIPE_KEY ? 'stripe' : verifiedMode, sessionId));
   }
 
-  if (pathname.startsWith('/api/download/') && req.method === 'GET') {
+  if (pathname.startsWith('/api/download/') && isRead) {
     if (STRIPE_KEY && !(await isPaidSession(urlObj.searchParams.get('session_id') || ''))) {
       res.writeHead(402, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end('Payment required. Downloads unlock after checkout.');
@@ -1369,7 +1405,7 @@ const server = http.createServer(async (req, res) => {
     return fs.createReadStream(fullPath).pipe(res);
   }
 
-  if (pathname === '/api/guides' && req.method === 'GET') {
+  if (pathname === '/api/guides' && isRead) {
     return sendJson(res, 200, { guides: readJson(GUIDES_FILE, []) });
   }
 
@@ -1407,7 +1443,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  if (pathname === '/api/leads' && req.method === 'GET') {
+  if (pathname === '/api/leads' && isRead) {
     if (!isAdmin(req)) return denyAdmin(res);
     return sendJson(res, 200, { leads: readJson(LEADS_FILE, []) });
   }
@@ -1489,7 +1525,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   const STATIC = { '/og-image.jpg': 'image/jpeg', '/hero-locked.webp': 'image/webp', '/hero-free.webp': 'image/webp' };
-  if (STATIC[pathname] && (req.method === 'GET' || req.method === 'HEAD')) {
+  if (STATIC[pathname] && isRead) {
     const p = path.join(PUBLIC_DIR, pathname.slice(1));
     if (fs.existsSync(p)) {
       res.writeHead(200, { 'Content-Type': STATIC[pathname], 'Cache-Control': 'public, max-age=2592000, immutable' });
@@ -1497,7 +1533,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  if (pathname === '/mascot-stbernard.png' && (req.method === 'GET' || req.method === 'HEAD')) {
+  if (pathname === '/mascot-stbernard.png' && isRead) {
     const imgPath = path.join(PUBLIC_DIR, 'mascot-stbernard.png');
     if (fs.existsSync(imgPath)) {
       res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=604800' });
@@ -1508,7 +1544,7 @@ const server = http.createServer(async (req, res) => {
     return res.end('Not found');
   }
 
-  if (pathname === '/tulum-bg.jpg' && (req.method === 'GET' || req.method === 'HEAD')) {
+  if (pathname === '/tulum-bg.jpg' && isRead) {
     const imgPath = path.join(PUBLIC_DIR, 'tulum-bg.jpg');
     if (fs.existsSync(imgPath)) {
       res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=604800' });
@@ -1519,7 +1555,7 @@ const server = http.createServer(async (req, res) => {
     return res.end('Not found');
   }
 
-  if ((pathname === '/favicon.svg' || pathname === '/favicon.ico') && (req.method === 'GET' || req.method === 'HEAD')) {
+  if ((pathname === '/favicon.svg' || pathname === '/favicon.ico') && isRead) {
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#19b3b1"/><stop offset="100%" stop-color="#0d5c54"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><path d="M12 42c6-4 12-4 18 0s12 4 18 0 6-3 8-2" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M32 32c0-10 8-17 18-18-1 10-8 18-18 18z" fill="#fff" opacity=".95"/><path d="M32 32c0-8-6-13-14-14 1 8 6 14 14 14z" fill="#d7fbf7" opacity=".9"/></svg>';
     res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=604800' });
     return res.end(req.method === 'HEAD' ? '' : svg);

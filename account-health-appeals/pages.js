@@ -308,4 +308,75 @@ function renderPartnersPage({ renderLayout, SITE_URL }) {
   });
 }
 
-module.exports = { renderDecoderPage, renderPartnersPage, RULES };
+
+
+function renderChecklistPage({ renderLayout, SITE_URL }) {
+  const faq = [
+    ['Is the checklist really free?', 'Yes. You can read and print it with no signup. The optional form is only if you want a person to look at your notice.'],
+    ['Is this legal advice?', 'No. It is a practical first-aid list from experienced sellers, not legal advice, and nobody can guarantee reinstatement.'],
+    ['Should I wait to send an appeal until I have everything?', 'Gather what you can, but do not miss a deadline in your notice. If a document is still coming, say so plainly in the Plan of Action and send it when you have it.']
+  ];
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', name: 'Free Amazon Suspension First-Aid Checklist', url: `${SITE_URL}/checklist`, description: 'A free checklist of what to gather and what not to do after an Amazon seller notice or account suspension.' },
+      { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` }, { '@type': 'ListItem', position: 2, name: 'First-aid checklist', item: `${SITE_URL}/checklist` }] }
+    ]
+  };
+  const body = `${CSS}
+    <div class="crumbs"><a href="/">Home</a> &rsaquo; First-aid checklist</div>
+    <span class="eyebrow">Free resource</span>
+    <h1>Amazon suspension first-aid checklist</h1>
+    <p class="lead">A calm list of what to gather and what not to do after a notice. Use it on your own, or send the notice to us for a free case review. This is not legal advice, and nobody can guarantee reinstatement.</p>
+    <p class="reply" role="note">Real human reply within 1 hour, every day 8 AM&ndash;8 PM ET</p>
+    <h2>What to gather</h2>
+    <div class="dec-list">
+      <article><h3>The exact notice</h3><p>Copy the email or Account Health text, including any deadline, case ID and the ASINs or policies named.</p></article>
+      <article><h3>365 days of invoices</h3><p>Supplier invoices that show your business name, the supplier, the items and the quantities, especially for flagged ASINs.</p></article>
+      <article><h3>Identity and bank documents</h3><p>If the notice mentions verification or held funds, gather a government ID, business documents and a recent bank statement that match.</p></article>
+      <article><h3>Earlier appeals</h3><p>Save any Plan of Action or case you already submitted, and Amazon&rsquo;s replies, so the next appeal can build on them.</p></article>
+    </div>
+    <h2>What NOT to do</h2>
+    <div class="dec-avoid" style="margin-top:10px">
+      <ul>
+        <li>Do not open multiple cases for the same issue.</li>
+        <li>Do not submit a generic copy-and-paste appeal.</li>
+        <li>Do not edit, invent or backdate documents.</li>
+        <li>Do not create a new account to sell around a suspension.</li>
+        <li>Do not ignore a deadline in the notice.</li>
+      </ul>
+    </div>
+    <p style="margin-top:16px">If you are not sure what the notice is saying, <a href="/decoder">open the free Notice Decoder</a> and paste the text. It runs in your browser.</p>
+    <form class="form-card" id="cForm" novalidate aria-labelledby="cfh">
+      <h2 id="cfh" style="margin:0">Want a person to look at it? Free case review</h2>
+      <p class="reply" role="note">Real human reply within 1 hour, every day 8 AM&ndash;8 PM ET</p>
+      <div><label for="cn">Your name</label><input id="cn" autocomplete="name" required></div>
+      <div><label for="ce">Email</label><input id="ce" type="email" autocomplete="email" required></div>
+      <div><label for="cnotes">Your notice and details (optional)</label><textarea id="cnotes" placeholder="Paste the notice or tell us what happened."></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="cw">Website</label><input id="cw" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-green2" type="submit" id="cbtn">Send my case for review</button>
+      <p class="fmsg" id="cmsg" role="status" aria-live="polite"></p>
+      <p class="dec-warn">Independent consultancy, not affiliated with Amazon. No guarantee of reinstatement. Not legal advice.</p>
+    </form>
+    <h2>Checklist FAQ</h2>
+    ${faq.map(([q, a]) => `<div class="faq-item"><h3>${q}</h3><p>${a}</p></div>`).join('')}
+    <script>
+    (function(){
+    ${LEAD_JS}
+    var $=function(s){return document.querySelector(s)};
+    $('#cForm').addEventListener('submit',function(e){e.preventDefault();
+      sendLead(this,{name:$('#cn').value.trim(),email:$('#ce').value.trim(),pillar:'Checklist / free review',detail:'Checklist',notes:$('#cnotes').value.trim(),website:$('#cw').value,source:'checklist'},$('#cmsg'),$('#cbtn'),'Send my case for review')});
+    })();
+    </script>`;
+  return renderLayout({
+    title: 'Free Amazon Suspension First-Aid Checklist | AccountHealthAppeals',
+    description: 'A free checklist of what to gather and what not to do after an Amazon seller suspension or policy notice. No signup required.',
+    canonicalPath: '/checklist',
+    jsonLd,
+    bodyHtml: body,
+    ogType: 'website'
+  });
+}
+
+module.exports = { renderDecoderPage, renderPartnersPage, renderChecklistPage, RULES };

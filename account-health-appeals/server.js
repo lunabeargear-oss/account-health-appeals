@@ -68,34 +68,34 @@ const DIGITAL_PRODUCTS = {
     priceCents: 24900,
     mode: 'payment',
     billing: 'One-time',
-    desc: 'Root-cause review of your notice, an operator-written Plan of Action, evidence checklist, one revision after Amazon replies, plus our POA Kit PDF.',
+    desc: 'Root-cause review of your notice, an operator-written Plan of Action, evidence checklist, one Revision Round after Amazon replies, 30 days of follow-up help, plus our POA Kit PDF. First draft typically within 24–48 hours after Intake Confirmation.',
     files: ['Amazon_Reinstatement_POA_Kit.pdf']
   },
   'svc-plus': {
     id: 'svc-plus',
-    name: 'Rescue Plus: Plan of Action + 365-Day Invoice Audit (3 revision rounds)',
+    name: 'Rescue Plus: Plan of Action + 365-Day Invoice Audit',
     priceCents: 54900,
     mode: 'payment',
     billing: 'One-time',
-    desc: 'Everything in Starter, plus a 365-day invoice and supply-chain audit, up to 3 rounds of revisions as Amazon responds, and 30 days of support.',
+    desc: 'Everything in Starter, plus a 365-day invoice and supply-chain audit, one Revision Round after Amazon replies, and 30 days of follow-up help. First draft typically within 24–48 hours after Intake Confirmation.',
     files: ['Amazon_Reinstatement_POA_Kit.pdf']
   },
   'svc-section3': {
     id: 'svc-section3',
-    name: 'Full Rescue: Section 3 / Complex Case (60-day support)',
+    name: 'Full Rescue: Section 3 / Complex Case',
     priceCents: 99900,
     mode: 'payment',
     billing: 'One-time',
-    desc: 'Everything in Plus, plus video-verification prep, related-account and funds-hold handling, revisions through Amazon review cycles and 60 days of support.',
+    desc: 'Everything in Plus, plus video-verification prep, related-account and funds-hold handling, one Revision Round, and 30 days of follow-up help. First draft typically within 24–48 hours after Intake Confirmation.',
     files: ['Amazon_Reinstatement_POA_Kit.pdf']
   },
   'svc-expedited': {
     id: 'svc-expedited',
-    name: 'Emergency Rescue: Full Rescue with Same-Day Start + 24-Hr Priority',
+    name: 'Emergency Rescue: Full Rescue with Same-Day Start',
     priceCents: 129900,
     mode: 'payment',
     billing: 'One-time',
-    desc: 'Everything in Full Rescue, with a same-day start and a 24-hour priority first draft of your Plan of Action.',
+    desc: 'Everything in Full Rescue, with a same-day start and a first draft typically the same day, two Revision Rounds, and 30 days of follow-up help.',
     files: ['Amazon_Reinstatement_POA_Kit.pdf']
   },
   'svc-asin': {
@@ -157,10 +157,10 @@ const SERVICE_PAGES = {
   'amazon-section-3-reinstatement': {
     slug: 'amazon-section-3-reinstatement',
     title: 'Amazon Section 3 Reinstatement & Video Verification Appeal Service',
-    metaDescription: 'Suspended under Amazon BSA Section 3? Get an operator-led root-cause audit, 365-day invoice chain-of-custody review, custom Plan of Action, and video verification prep ($549–$1,299).',
-    eyebrow: 'Amazon Section 3 Specialists • Transparent Pricing ($549–$1,299)',
+    metaDescription: 'Suspended under Amazon BSA Section 3? Get an operator-led root-cause audit, 365-day invoice chain-of-custody review, custom Plan of Action, and video verification prep. Plans: $249, $549, $999, and Emergency $1,299.',
+    eyebrow: 'Amazon Section 3 Specialists • Plans $249, $549, $999, and Emergency $1,299',
     priceRange: '$249 – $1,299',
-    turnaround: '24–72 Hours',
+    turnaround: 'Typically 24–48 hours for the first draft',
     relatedProductId: 'prod-poa',
     summary: 'Calm, forensic Section 3 reinstatement led by veteran Amazon operators with 27 combined years on the platform—with the price of every tier shown up front.',
     deliverables: [
@@ -178,10 +178,10 @@ const SERVICE_PAGES = {
   'amazon-account-health-appeal': {
     slug: 'amazon-account-health-appeal',
     title: 'Amazon Account Health Appeal & 180-Day IP Violation Defense',
-    metaDescription: 'Protect your Amazon Account Health Rating (AHR) and clear IP, trademark, authenticity, and policy violations before hitting Amazon’s 180-day 3-strike deactivation tripwire ($549–$999).',
-    eyebrow: 'Account Health Rating (AHR) & IP Defense • $549–$999',
-    priceRange: '$549 – $999',
-    turnaround: '24–48 Hours',
+    metaDescription: 'Protect your Amazon Account Health Rating (AHR) and clear IP, trademark, authenticity, and policy violations before hitting Amazon’s 180-day 3-strike deactivation tripwire. Account Health & IP is $549; rescue plans are $249, $549, $999, and Emergency $1,299.',
+    eyebrow: 'Account Health Rating (AHR) & IP Defense • $549',
+    priceRange: '$549',
+    turnaround: 'Typically 24–48 hours for the first draft',
     relatedProductId: 'prod-poa',
     summary: 'Proactive and emergency violation removal for Intellectual Property complaints, Suspected IP bots, Used Sold as New, and Product Condition defects—protecting your AHR before suspension strikes.',
     deliverables: [
@@ -201,7 +201,7 @@ const SERVICE_PAGES = {
     metaDescription: 'Get approved to sell gated brands and restricted categories on Amazon (Apparel, Toys, Grocery, Topicals) with vetted distributor invoice audits and Error 5665/5461 fixes ($199/brand or $499/3-pack).',
     eyebrow: 'Brand & Category Ungating • $199/Brand ($499 / 3-Pack)',
     priceRange: '$199 / brand ($499 for 3)',
-    turnaround: '24–48 Hours',
+    turnaround: 'Typically 24–48 hours for the first draft',
     relatedProductId: 'prod-ungate',
     summary: 'Stop burning distributor invoices on auto-rejections. We audit your supplier chain, invoice formatting, quantity thresholds, and Seller Central entity alignment before submission.',
     deliverables: [
@@ -221,7 +221,7 @@ const SERVICE_PAGES = {
     metaDescription: 'Fix suppressed Amazon listings, High Pricing Errors, lost Featured Offer (Buy Box), and broken parent-child variations with operator-led flat-file & COSMO/Rufus catalog recovery ($299–$549).',
     eyebrow: 'ASIN & Buy Box Recovery • $299–$549',
     priceRange: '$299 – $549',
-    turnaround: '24–72 Hours',
+    turnaround: 'Typically 24–48 hours for the first draft',
     relatedProductId: 'prod-seo',
     summary: 'Get suppressed revenue-producing ASINs back live and restore Buy Box eligibility using clean Category Listings Report diagnostics, full-update flat files, and COSMO/Rufus semantic alignment.',
     deliverables: [
@@ -281,14 +281,16 @@ async function sendLeadAlert(lead) {
       'Issue: ' + oneLine(lead.pillar, 160),
       'Case: ' + oneLine(lead.detail, 200),
       'Received: ' + lead.createdAt,
+      'Source: ' + oneLine(lead.source || lead.page || 'website', 200),
+      'Phone: ' + oneLine(lead.phone, 40),
       '',
       'Notes:',
       String(lead.notes || '').slice(0, 3000),
       '',
-      'Reply directly to this email to answer the seller.'
+      'This email is the durable lead record. Reply directly to answer the seller.'
     ].join('\n');
     const tag = lead.tag === 'partner' ? 'PARTNER' : (lead.tag === 'decoder' ? 'DECODER' : 'CASE');
-    const payload = { from: RESEND_FROM, to: [ALERT_TO], subject: '[' + tag + '] ' + oneLine(lead.pillar, 70) + ' - ' + oneLine(lead.name, 60) + ' (reply within 1 hour, 8 AM-8 PM ET)', text };
+    const payload = { from: RESEND_FROM, to: [ALERT_TO], subject: '[' + tag + '] ' + oneLine(lead.pillar, 70) + ' - ' + oneLine(lead.name, 60) + ' (reply same business day, usually within a few hours, 8 AM-8 PM ET)', text };
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email || '')) payload.reply_to = lead.email;
     await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + RESEND_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
   } catch (e) { /* alert is best-effort; the lead is already saved */ }
@@ -500,6 +502,23 @@ const SSR_STYLES = `
   .ssr-mobile-bar{background:rgba(18,38,58,.97)} .ssr-mb-p{background:#c62828}
   a:focus-visible,button:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
 
+  .pay-sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:16px}
+  .pay-sheet[hidden]{display:none!important}
+  .pay-sheet-backdrop{position:absolute;inset:0;background:rgba(15,39,64,.55)}
+  .pay-sheet-card{position:relative;background:#fff;color:#1a1a1a;border-radius:20px 20px 12px 12px;padding:22px 20px 18px;width:min(520px,100%);max-height:min(88vh,720px);overflow:auto;box-shadow:0 20px 50px rgba(15,39,64,.28);z-index:1}
+  .pay-sheet-close{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:1.6rem;line-height:1;cursor:pointer;color:#5c6570}
+  .pay-rows{display:grid;gap:8px;margin:14px 0}
+  .pay-rows .btn{width:100%}
+  .pay-rows .btn.preselect{box-shadow:0 0 0 3px #c4472c}
+  .pay-note{font-size:.88rem;margin:8px 0 0;text-align:center}
+  .ssr-sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:12px;align-items:center;justify-content:center;padding:10px 16px 14px;background:rgba(15,39,64,.96)}
+  .ssr-sticky .quiet{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px;font-size:.9rem}
+  .btn-urgent{background:#c4472c;color:#fff}
+  .btn-urgent:hover{background:#a83822}
+  .burn-box{border:1px solid #e8c4b8;background:#fff6f3;border-radius:14px;padding:18px 20px;margin:0 0 22px}
+  .burn-box h2{margin:0 0 8px;color:#8a2b1a}
+  @media(max-width:980px){.ssr-sticky{display:flex}}
+
 `;
 
 const SSR_BEACON = `
@@ -512,6 +531,61 @@ const SSR_BEACON = `
   addEventListener('pagehide',function(){send({event:'engagement',path:location.pathname,scrollPct:m,dwellSec:Math.round((Date.now()-s)/1000)});});
 })();
 </script>`;
+
+
+function paySheetHtml(paypalMeUrl) {
+  const paypal = paypalMeUrl
+    ? `<p class="pay-note"><a href="${escapeHtml(paypalMeUrl)}" rel="noopener noreferrer">Pay with PayPal.me instead</a></p>`
+    : '';
+  return `
+<div id="paySheet" class="pay-sheet" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="paySheetTitle">
+  <div class="pay-sheet-backdrop" data-close-pay tabindex="-1"></div>
+  <div class="pay-sheet-card">
+    <button type="button" class="pay-sheet-close" data-close-pay aria-label="Close">&times;</button>
+    <h2 id="paySheetTitle">Get help now</h2>
+    <p>Pick a plan and go to secure checkout. Usually 1 or 2 taps.</p>
+    <div class="pay-rows">
+      <button type="button" class="btn btn-urgent" data-buy="svc-expedited">Emergency Rescue — $1,299</button>
+      <button type="button" class="btn btn-primary" data-buy="svc-section3">Full Rescue — $999</button>
+      <button type="button" class="btn btn-primary" data-buy="svc-plus">Rescue Plus — $549</button>
+      <button type="button" class="btn btn-primary" data-buy="svc-starter">Rescue Starter — $249</button>
+      <button type="button" class="btn btn-ghost" data-buy="svc-ahr">Account Health &amp; IP — $549</button>
+      <button type="button" class="btn btn-ghost" data-buy="svc-asin">ASIN / Buy Box — $299</button>
+      <button type="button" class="btn btn-ghost" data-buy="svc-ungating">Ungating (1 brand) — $199</button>
+    </div>
+    ${paypal}
+    <p class="pay-note"><a href="/terms#refunds">Refunds &amp; terms</a> · <a href="/#review" data-close-pay>Or send a free case review</a></p>
+  </div>
+</div>
+<div class="ssr-sticky">
+  <button type="button" class="btn btn-urgent" data-open-pay>Get help now</button>
+  <a class="quiet" href="/#review">Free case review</a>
+</div>`;
+}
+
+function payButtonsForService(slug) {
+  const sets = {
+    'amazon-section-3-reinstatement': [
+      ['svc-plus', 'Rescue Plus — $549'],
+      ['svc-section3', 'Full Rescue — $999'],
+      ['svc-expedited', 'Emergency Rescue — $1,299']
+    ],
+    'amazon-account-health-appeal': [
+      ['svc-ahr', 'Account Health & IP — $549'],
+      ['svc-plus', 'Rescue Plus — $549'],
+      ['svc-expedited', 'Emergency Rescue — $1,299']
+    ],
+    'amazon-brand-ungating': [
+      ['svc-ungating', 'Ungating (1 brand) — $199']
+    ],
+    'amazon-asin-suppression-recovery': [
+      ['svc-asin', 'ASIN / Buy Box — $299'],
+      ['svc-ahr', 'Account Health & IP — $549']
+    ]
+  };
+  const rows = sets[slug] || [['svc-plus', 'Rescue Plus — $549']];
+  return rows.map(([id, label]) => `<button type="button" class="btn btn-urgent" data-buy="${id}">${label}</button>`).join('');
+}
 
 function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogType = 'article' }) {
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
@@ -553,8 +627,8 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogT
         <a href="/services/amazon-section-3-reinstatement">Section 3</a>
         <a href="/services/amazon-account-health-appeal">Account Health</a>
         <a href="/services/amazon-brand-ungating">Ungating</a>
+        <a href="/#about">About</a>
         <a href="/decoder">Free Decoder</a>
-        <a href="/checklist">Checklist</a>
         <a href="/blog">Blog</a>
         <a href="/compare">Compare</a>
         <a href="/#review" class="nav-cta">Free case review</a>
@@ -571,29 +645,66 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogT
         <a href="/compare">Compare</a>
         <a href="/decoder">Notice Decoder</a>
         <a href="/checklist">Checklist</a>
+        <a href="/#about">About</a>
         <a href="/partners">Partners</a>
         <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
         <a href="/sitemap.xml">Sitemap</a>
         <a href="/llms.txt">LLMs.txt</a>
       </div>
     </div>
   </footer>
+  ${paySheetHtml(PAYPAL_ME_URL)}
+  <script src="/pay.js" defer></script>
   ${SSR_BEACON}
 </body>
 </html>`;
 }
 
 
+function renderPrivacyPage() {
+  const bodyHtml = `
+    <div class="crumbs"><a href="/">Home</a> &rsaquo; Privacy</div>
+    <h1>Privacy</h1>
+    <div class="card">
+      <p>AccountHealthAppeals.com is operated by Luna Bear, LLC, New Bedford, Massachusetts. Contact: <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a>.</p>
+      <p><strong>What we collect.</strong> If you send a case review or partner inquiry, we collect the name, email, and case details you submit, plus basic technical data such as your IP address and browser for security and spam prevention. If you pay, Stripe collects your payment details on Stripe Checkout. We do not store full card numbers on our servers.</p>
+      <p><strong>How we use it.</strong> We use your information to reply to your case, deliver the service you bought, send transactional messages, and keep a record of the work. We do not sell your information.</p>
+      <p><strong>Payments.</strong> Payments are processed by Stripe, Inc. Stripe’s privacy policy applies to data they collect at checkout.</p>
+      <p><strong>Retention.</strong> Verification documents you share for a case are used only for that case and are deleted within 30 days of case closure, or sooner on request. Lead and billing records are kept as needed to provide the service, meet tax and legal duties, and resolve disputes.</p>
+      <p><strong>Contact / requests.</strong> Email <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a> to ask what we hold, or to request a correction or deletion.</p>
+    </div>`;
+  return renderLayout({
+    title: 'Privacy | AccountHealthAppeals.com',
+    description: 'How AccountHealthAppeals.com collects, uses, and retains information, including Stripe payments and case documents.',
+    canonicalPath: '/privacy',
+    jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Privacy', url: `${SITE_URL}/privacy` },
+    bodyHtml,
+    ogType: 'website'
+  });
+}
+
 function renderTermsPage() {
   const bodyHtml = `
     <div class="crumbs"><a href="/">Home</a> &rsaquo; Terms &amp; Disclaimers</div>
     <h1>Terms, Refund Policy &amp; Disclaimers</h1>
     <div class="card">
-      <p><strong>No platform affiliation:</strong> AccountHealthAppeals.com is an independent e-commerce consultancy. We are not affiliated with, endorsed by or connected to Amazon.com, Inc., Shopify Inc., Squarespace, Inc., eBay Inc. or Walmart Inc.</p>
-      <p><strong>No guaranteed outcomes, not legal advice:</strong> Marketplace approvals, rankings and reinstatements depend on third-party platform reviews and genuine documentation. Our services are operational and educational, not legal representation.</p>
-      <p><strong>Digital products:</strong> Instant-download PDF playbooks are final once downloaded, except for verified duplicate billing or technical non-delivery. Subscriptions renew monthly until canceled; email help@accounthealthappeals.com to cancel.</p>
-      <p><strong>Service questions and refunds:</strong> Email help@accounthealthappeals.com before you buy if you are unsure which plan fits. We handle service refund requests case by case, in good faith.</p>
-      <p><strong>Your documents:</strong> Verification documents you share for a case are used only for that case and are deleted within 30 days of case closure, or sooner on request. Never send your Amazon password.</p>
+      <p>These terms apply to purchases made on or after December 5, 2026. Earlier purchases keep the terms that applied when they were bought.</p>
+      <p><strong>Who we are.</strong> AccountHealthAppeals.com is operated by Luna Bear, LLC, New Bedford, Massachusetts. Contact: <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a>.</p>
+      <p><strong>Who does the work.</strong> Lee Garr &amp; team reviews every Plan of Action before it is delivered. Drafts are prepared by our team using AI-assisted research.</p>
+      <p><strong>No platform affiliation:</strong> AccountHealthAppeals.com is an independent e-commerce consultancy. We are not affiliated with, endorsed by, or connected to Amazon.com, Inc., Shopify Inc., Squarespace, Inc., eBay Inc., or Walmart Inc. Amazon, Amazon.com, Seller Central, and related marks are trademarks of Amazon.com, Inc. or its affiliates. We are not affiliated with Amazon.</p>
+      <p><strong>No promised outcomes, not legal advice:</strong> Marketplace approvals, rankings, and reinstatements depend on third-party platform reviews and genuine documentation. Amazon makes the final decision. Our services are operational and educational, not legal representation, psychotherapy, or counseling.</p>
+      <p><strong>Turnaround and revisions</strong> (for new purchases on or after December 5, 2026):</p>
+      <ul>
+        <li>First draft: typically within 24–48 hours after Intake Confirmation on Rescue Starter, Rescue Plus, Full Rescue, and the ASIN, Account Health, and ungating services.</li>
+        <li>Emergency Rescue: typically a same-day start and a first draft typically the same day. <!-- TODO(owner): confirm cutoff times and the remedy if a same-day window is missed. --></li>
+        <li>Revision Rounds: one Revision Round on Rescue Starter, Rescue Plus, and Full Rescue. Emergency Rescue includes two Revision Rounds. <!-- TODO(owner): confirm Emergency is the top plan, and the price of an extra revision if requested. --></li>
+        <li>Follow-up help: 30 days on every plan, starting when the first draft is delivered.</li>
+      </ul>
+      <p><strong>Digital products:</strong> Instant-download PDF playbooks are final once downloaded, except for verified duplicate billing or technical non-delivery. Subscriptions renew monthly until canceled.</p>
+      <p><strong>Canceling and changes:</strong> To cancel a subscription or ask about a service purchase, email <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a>. We will confirm the cancellation or change in writing.</p>
+      <p id="refunds"><strong>Service questions and refunds:</strong> Email help@accounthealthappeals.com before you buy if you are unsure which plan fits. We handle service refund requests case by case, in good faith. <!-- TODO(owner): add the refund percentage and conditions once decided; do not show a number until then. --></p>
+      <p><strong>Your documents:</strong> Verification documents you share for a case are used only for that case and are deleted within 30 days of case closure, or sooner on request. Never send your Amazon password or Seller Central login.</p>
       <p><strong>Contact:</strong> <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a></p>
     </div>`;
   return renderLayout({
@@ -691,13 +802,15 @@ function renderServicePage(svc, allGuides) {
     </div>
     <div class="cta-box">
       <div style="max-width:560px">
-        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#8be4e0;font-weight:700">Two Ways to Start Today</div>
-        <h3 style="color:#fff;font-size:1.35rem;margin:4px 0">Start a Specialist Case or Grab the DIY Kit ($${Math.round(prod.priceCents / 100)})</h3>
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#8be4e0;font-weight:700">Pay now or start free</div>
+        <h3 style="color:#fff;font-size:1.35rem;margin:4px 0">Go to checkout in one tap</h3>
         <p>${escapeHtml(prod.desc)}</p>
+        <p style="font-size:.85rem;margin:0"><a href="/terms#refunds" style="color:#fff">Refunds &amp; terms</a></p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="/#pricing" class="btn btn-primary">Free case review</a>
-        <a href="mailto:help@accounthealthappeals.com" class="btn btn-ghost">Email help@accounthealthappeals.com</a>
+        ${payButtonsForService(svc.slug)}
+        <button type="button" class="btn btn-ghost" data-open-pay>See all plans</button>
+        <a href="/#review" class="btn btn-ghost">Free case review</a>
       </div>
     </div>
     <div class="card">
@@ -732,6 +845,10 @@ function renderComparePage() {
     <span class="eyebrow">2026–2027 Transparent Industry Benchmark</span>
     <h1>Amazon Reinstatement &amp; Account Health Service Pricing Compared</h1>
     <p class="lead">Prices for Amazon appeal help range from roughly $250 for a written Plan of Action to $5,000 for expedited agency work, and many providers hide pricing behind a sales call. Here is how we compare against publicly published tiers. Providers change prices often, so confirm on their sites. We are not affiliated with any provider listed, or with Amazon.</p>
+    <div class="burn-box">
+      <h2>Don’t get burned</h2>
+      <p>Be careful with anyone who “guarantees” reinstatement, charges thousands upfront before reading the case, pressures you to pay today, or asks for your Seller Central password. Start with our free Notice Decoder and checklist. Pay only if you want us to write it, at flat, upfront prices.</p>
+    </div>
     <div style="overflow-x:auto;margin-bottom:24px">
       <div class="table-wrap"><table>
         <thead>
@@ -946,13 +1063,15 @@ function renderBlogPost(post, allPosts) {
     </div>` : ''}
     <div class="cta-box">
       <div style="max-width:560px">
-        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#8be4e0;font-weight:700">Recommended Next Step</div>
-        <h3 style="color:#fff;font-size:1.3rem;margin:4px 0">${escapeHtml(prod.name)} — $${Math.round(prod.priceCents / 100)}${prod.mode === 'subscription' ? '/mo' : ''}</h3>
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#8be4e0;font-weight:700">Get help now</div>
+        <h3 style="color:#fff;font-size:1.3rem;margin:4px 0">Go to checkout, or start with a free review</h3>
         <p>${escapeHtml(prod.desc)}</p>
+        <p style="font-size:.85rem;margin:0"><a href="/terms#refunds" style="color:#fff">Refunds &amp; terms</a></p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="/services/${escapeHtml(post.relatedServiceSlug || 'amazon-section-3-reinstatement')}" class="btn btn-primary">Get Help With Your Case</a>
-        <a href="/#pricing" class="btn btn-ghost">Get DIY Kit</a>
+        <button type="button" class="btn btn-primary" data-buy="${escapeHtml(post.relatedProductId && DIGITAL_PRODUCTS[post.relatedProductId] && DIGITAL_PRODUCTS[post.relatedProductId].id && String(post.relatedProductId).indexOf('svc-')===0 ? post.relatedProductId : 'svc-plus')}">Pay for Rescue Plus — $549</button>
+        <button type="button" class="btn btn-ghost" data-open-pay>See all plans</button>
+        <a href="/#review" class="btn btn-ghost">Free case review</a>
       </div>
     </div>
     ${related.length ? `<h2>More Operator Playbooks</h2><div class="grid">${related.map(r => `<a href="/blog/${encodeURIComponent(r.slug)}" class="card" style="margin-bottom:0;display:block"><h3>${escapeHtml(r.title)}</h3><p style="font-size:.88rem;color:var(--muted);margin-bottom:8px">${escapeHtml(r.excerpt.slice(0, 120))}...</p><strong style="font-size:.85rem">Read Article &rarr;</strong></a>`).join('')}</div>` : ''}`;
@@ -1062,7 +1181,15 @@ async function createStripeCheckoutSession(items) {
   params.append('success_url', `${SITE_URL}/downloads?session_id={CHECKOUT_SESSION_ID}&items=${encodeURIComponent(itemIds)}`);
   params.append('cancel_url', `${SITE_URL}/?checkout=canceled`);
   params.append('allow_promotion_codes', 'true');
-  params.append('billing_address_collection', 'auto');
+  // Dynamic payment methods: do NOT set payment_method_types[]. Listing only
+  // 'card' would hide wallets and BNPL. Methods shown are those enabled in the
+  // Stripe Dashboard for this account, plus what the customer's device/country supports.
+  // Apple Pay / Google Pay / Link appear on Stripe-hosted Checkout when enabled.
+  // Enable in Dashboard: Cash App Pay, Klarna, Afterpay, Affirm, ACH (US bank), PayPal.
+  // TODO(owner): confirm BNPL and ACH are toggled on; Apple Pay domain verification is
+  // only required if we later collect Apple Pay on our own domain (Payment Element).
+  params.append('billing_address_collection', 'required');
+  if (!hasSub) params.append('submit_type', 'pay');
 
   items.forEach((item, idx) => {
     const prod = DIGITAL_PRODUCTS[item.id];
@@ -1118,7 +1245,7 @@ const server = http.createServer(async (req, res) => {
   }
   const pathname = pathnameRaw;
   const lowerPath = pathname.toLowerCase();
-  const KNOWN_LOWER = new Set(['/decoder','/partners','/terms','/compare','/blog','/checklist','/sitemap.xml','/robots.txt','/llms.txt','/rss.xml']);
+  const KNOWN_LOWER = new Set(['/decoder','/partners','/terms','/privacy','/compare','/blog','/checklist','/sitemap.xml','/robots.txt','/llms.txt','/rss.xml','/refund','/refunds','/pricing','/about']);
   const serviceSlug = pathname.startsWith('/services/') ? pathname.slice(10).toLowerCase() : '';
   if (pathname !== lowerPath && (KNOWN_LOWER.has(lowerPath) || (serviceSlug && SERVICE_PAGES[serviceSlug]))) {
     res.writeHead(301, { Location: `${SITE_URL}${serviceSlug ? '/services/' + serviceSlug : lowerPath}${urlObj.search}` });
@@ -1131,7 +1258,8 @@ const server = http.createServer(async (req, res) => {
       stripeConfigured: Boolean(STRIPE_KEY),
       paypalConfigured: Boolean(PAYPAL_ME_URL),
       paypalMeUrl: PAYPAL_ME_URL || null,
-      methods: ['Credit / Debit Card', 'Apple Pay', 'Google Pay', 'PayPal', 'Zelle / Venmo']
+      methods: ['Card', 'Apple Pay', 'Google Pay', 'Link', 'Cash App Pay', 'Klarna', 'Afterpay', 'Affirm', 'US bank account (ACH)', 'PayPal'],
+      methodsNote: 'Card, and usually Apple Pay, Google Pay and Link, appear on Stripe Checkout when those methods are on in the Stripe Dashboard. Cash App Pay, Klarna, Afterpay, Affirm, ACH and PayPal must be enabled (and in some cases approved) in the Dashboard. PayPal.me is a separate optional link if PAYPAL_ME_URL is set. Zelle and Venmo are not in this checkout.'
     });
   }
 
@@ -1206,6 +1334,8 @@ const server = http.createServer(async (req, res) => {
     const urls = [
       `<url><loc>${SITE_URL}/</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>`,
       `<url><loc>${SITE_URL}/compare</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>`,
+      `<url><loc>${SITE_URL}/privacy</loc><lastmod>${today}</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>`,
+      `<url><loc>${SITE_URL}/terms</loc><lastmod>${today}</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>`,
       `<url><loc>${SITE_URL}/decoder</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>`,
       `<url><loc>${SITE_URL}/partners</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
       `<url><loc>${SITE_URL}/checklist</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`,
@@ -1249,6 +1379,22 @@ const server = http.createServer(async (req, res) => {
     return res.end(pages.renderChecklistPage({ renderLayout, SITE_URL }));
   }
 
+  if ((pathname === '/refund' || pathname === '/refunds') && isRead) {
+    res.writeHead(301, { Location: `${SITE_URL}/terms#refunds` });
+    return res.end();
+  }
+  if (pathname === '/pricing' && isRead) {
+    res.writeHead(301, { Location: `${SITE_URL}/#pricing` });
+    return res.end();
+  }
+  if (pathname === '/about' && isRead) {
+    res.writeHead(301, { Location: `${SITE_URL}/#about` });
+    return res.end();
+  }
+  if (pathname === '/privacy' && isRead) {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
+    return res.end(renderPrivacyPage());
+  }
   if (pathname === '/terms' && isRead) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
     return res.end(renderTermsPage());
@@ -1524,7 +1670,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  const STATIC = { '/og-image.jpg': 'image/jpeg', '/hero-locked.webp': 'image/webp', '/hero-free.webp': 'image/webp' };
+  const STATIC = { '/og-image.jpg': 'image/jpeg', '/hero-locked.webp': 'image/webp', '/hero-free.webp': 'image/webp', '/pay.js': 'text/javascript; charset=utf-8' };
   if (STATIC[pathname] && isRead) {
     const p = path.join(PUBLIC_DIR, pathname.slice(1));
     if (fs.existsSync(p)) {

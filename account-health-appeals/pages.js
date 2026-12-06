@@ -119,7 +119,7 @@ function sendLead(form,payload,msg,btn,label){
  msg.className='fmsg';msg.textContent='';
  if(!payload.name||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(payload.email||'')){msg.className='fmsg err';msg.textContent='Please add your name and a valid email.';return}
  btn.disabled=true;btn.textContent='Sending...';
- fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})}).then(function(x){if(!x.ok)throw new Error(x.d.error||'fail');form.reset();msg.className='fmsg ok';msg.textContent='Thank you. A real person will reply within 1 hour, every day 8 AM–8 PM ET.'}).catch(function(e){msg.className='fmsg err';msg.textContent=(e&&e.message&&e.message!=='fail')?e.message:'Something went wrong. Please email ${EMAIL}.'}).then(function(){btn.disabled=false;btn.textContent=label});
+ fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})}).then(function(x){if(!x.ok)throw new Error(x.d.error||'fail');form.reset();msg.className='fmsg ok';msg.textContent='Thank you. We reply the same business day, usually within a few hours (8 AM–8 PM ET).'}).catch(function(e){msg.className='fmsg err';msg.textContent=(e&&e.message&&e.message!=='fail')?e.message:'Something went wrong. Please email ${EMAIL}.'}).then(function(){btn.disabled=false;btn.textContent=label});
 }`;
 
 function renderDecoderPage({ renderLayout, SITE_URL }) {
@@ -157,7 +157,7 @@ function renderDecoderPage({ renderLayout, SITE_URL }) {
 
     <form class="form-card" id="decForm" novalidate aria-labelledby="dfh">
       <h2 id="dfh" style="margin:0">Want a person to look at it? Free case review</h2>
-      <p class="reply" role="note">Real human reply within 1 hour, every day 8 AM&ndash;8 PM ET</p>
+      <p class="reply" role="note">We reply the same business day, usually within a few hours (8 AM&ndash;8 PM ET)</p>
       <div><label for="dn">Your name</label><input id="dn" autocomplete="name" required></div>
       <div><label for="de">Email</label><input id="de" type="email" autocomplete="email" required></div>
       <div><label for="di">What happened?</label><select id="di"></select></div>
@@ -243,7 +243,7 @@ function renderDecoderPage({ renderLayout, SITE_URL }) {
 
 function renderPartnersPage({ renderLayout, SITE_URL }) {
   const faq = [
-    ['How much is the referral fee?', 'Partners earn 10% of collected fees on the first engagement. We confirm payout terms in writing before your first referral.'],
+    ['How much is the referral fee?', 'Partners earn 10% of collected fees on the first engagement. We confirm payout terms in writing before your first referral. Partners must disclose this fee to the seller before recommending us. We may end a partnership for undisclosed referrals.'],
     ['Who can join?', 'Prep centers, Amazon-focused accountants and bookkeepers, sourcing and wholesale suppliers, and agencies that do not offer appeals themselves.'],
     ['Do my clients have to use you?', 'No. You only refer sellers who ask for help. Your clients are always free to say no, and we never promise reinstatement to anyone.'],
     ['Is there a cost to join?', 'No. Joining is free.']
@@ -274,10 +274,10 @@ function renderPartnersPage({ renderLayout, SITE_URL }) {
       <article><h3>2. Refer sellers who ask</h3><p>Send them to us, or introduce us by email. We help them honestly.</p></article>
       <article><h3>3. Earn a referral fee</h3><p>10% of collected fees on the first engagement. We confirm payout terms in writing first.</p></article>
     </div>
-    <div class="trust-bar">Honest referrals only. We never promise reinstatement, so please do not either. We are an independent consultancy, not affiliated with Amazon.</div>
+    <div class="trust-bar">Honest referrals only. We never promise reinstatement, so please do not either. We are an independent consultancy, not affiliated with Amazon. Partners must disclose this referral fee to the seller before recommending us. We may end a partnership for undisclosed referrals.</div>
     <form class="form-card" id="pForm" novalidate aria-labelledby="pfh">
       <h2 id="pfh" style="margin:0">Join the partner program</h2>
-      <p class="reply" role="note">Real human reply within 1 hour, every day 8 AM&ndash;8 PM ET</p>
+      <p class="reply" role="note">We reply the same business day, usually within a few hours (8 AM&ndash;8 PM ET).</p>
       <div><label for="pn">Your name</label><input id="pn" autocomplete="name" required></div>
       <div><label for="pe">Email</label><input id="pe" type="email" autocomplete="email" required></div>
       <div><label for="pc">Company or website</label><input id="pc" autocomplete="organization"></div>
@@ -329,7 +329,7 @@ function renderChecklistPage({ renderLayout, SITE_URL }) {
     <span class="eyebrow">Free resource</span>
     <h1>Amazon suspension first-aid checklist</h1>
     <p class="lead">A calm list of what to gather and what not to do after a notice. Use it on your own, or send the notice to us for a free case review. This is not legal advice, and nobody can guarantee reinstatement.</p>
-    <p class="reply" role="note">Real human reply within 1 hour, every day 8 AM&ndash;8 PM ET</p>
+    <p class="reply" role="note">We reply the same business day, usually within a few hours (8 AM&ndash;8 PM ET)</p>
     <h2>What to gather</h2>
     <div class="dec-list">
       <article><h3>The exact notice</h3><p>Copy the email or Account Health text, including any deadline, case ID and the ASINs or policies named.</p></article>
@@ -350,7 +350,7 @@ function renderChecklistPage({ renderLayout, SITE_URL }) {
     <p style="margin-top:16px">If you are not sure what the notice is saying, <a href="/decoder">open the free Notice Decoder</a> and paste the text. It runs in your browser.</p>
     <form class="form-card" id="cForm" novalidate aria-labelledby="cfh">
       <h2 id="cfh" style="margin:0">Want a person to look at it? Free case review</h2>
-      <p class="reply" role="note">Real human reply within 1 hour, every day 8 AM&ndash;8 PM ET</p>
+      <p class="reply" role="note">We reply the same business day, usually within a few hours (8 AM&ndash;8 PM ET)</p>
       <div><label for="cn">Your name</label><input id="cn" autocomplete="name" required></div>
       <div><label for="ce">Email</label><input id="ce" type="email" autocomplete="email" required></div>
       <div><label for="cnotes">Your notice and details (optional)</label><textarea id="cnotes" placeholder="Paste the notice or tell us what happened."></textarea></div>

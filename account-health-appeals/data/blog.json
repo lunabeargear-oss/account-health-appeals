@@ -1,5 +1,514 @@
 [
   {
+    "id": "blog-hub-1",
+    "slug": "how-amazon-account-appeal-works-step-by-step",
+    "title": "How an Amazon Account Appeal Works, Step by Step",
+    "metaDescription": "A plain-English walk through an Amazon seller account appeal: read the notice, fix the cause, gather evidence, write a Plan of Action, and submit it in Seller Central.",
+    "category": "Seller Education",
+    "publishedAt": "2026-12-05",
+    "updatedAt": "2026-12-05",
+    "readTime": "7 min read",
+    "author": "Lee Garr & team",
+    "relatedServiceSlug": "amazon-section-3-reinstatement",
+    "relatedProductId": "svc-plus",
+    "featuredHub": true,
+    "hubOrder": 1,
+    "hubLabel": "How an appeal works",
+    "keywords": [
+      "how to appeal an Amazon account suspension",
+      "Amazon Plan of Action steps",
+      "Seller Central Account Health appeal",
+      "Amazon account appeal process"
+    ],
+    "excerpt": "If your Amazon selling account is suspended or deactivated, the path is slower and more document-heavy than most people expect. Here is the process, in order, without the jargon.",
+    "tldr": [
+      "Start with the exact notice. The appeal has to answer the reason Amazon named, not a general story about your business.",
+      "Fix what you can, gather real evidence, then write a short Plan of Action: root cause, what you already did, and how you will prevent a repeat.",
+      "Submit it in Seller Central, keep one thread, and wait. Amazon makes the final decision. Nobody honest can promise the outcome."
+    ],
+    "cta": {
+      "mode": "pay",
+      "headline": "Want a custom Plan of Action?",
+      "text": "You can use the free Notice Decoder first, or send a free case review. If you want us to write the appeal with you, Rescue Plus is $549. Rescue Starter is $249 for a simpler first appeal.",
+      "buyId": "svc-plus",
+      "buyLabel": "Pay for Rescue Plus — $549",
+      "secondaryBuyId": "svc-starter",
+      "secondaryBuyLabel": "Rescue Starter — $249"
+    },
+    "sections": [
+      {
+        "heading": "Start with the notice, not the panic",
+        "paragraphs": [
+          "Open the message in Seller Central and read it slowly. Save a copy as a PDF or screenshot, including the date and any case or notice number.",
+          "The appeal has to answer the reason Amazon gave you. A long story about how hard you work, or a template that could apply to anyone, usually misses the point."
+        ]
+      },
+      {
+        "heading": "Name the actual problem",
+        "paragraphs": [
+          "Account-level deactivations, Account Health violations, ASIN suppressions, and ungating requests are different problems. They need different evidence.",
+          "If you have more than one issue open, list them. Do not mash unrelated problems into a single messy letter. Work the account-level notice first if the whole account is down."
+        ]
+      },
+      {
+        "heading": "Fix the cause before you write",
+        "paragraphs": [
+          "A Plan of Action is stronger when it describes things you already did, not things you hope to do later.",
+          "That might mean talking to a supplier, correcting listing content, tightening how you check invoices, or stopping a process that caused the complaint. If you cannot fix something yet, say clearly what is still in progress and when you expect to finish it."
+        ]
+      },
+      {
+        "heading": "Gather evidence that matches the notice",
+        "paragraphs": [
+          "Use real records: invoices, payment proof, supplier contacts, tracking, and your own written process. Do not edit documents to “look better,” and never invent paperwork.",
+          "For many authenticity or supply-chain reviews, Amazon asks for a clear invoice trail. Keep documents complete, readable, and consistent with the legal name and address on your account."
+        ]
+      },
+      {
+        "heading": "Write a short Plan of Action",
+        "paragraphs": [
+          "Most strong appeals are short and specific. In plain English, cover three parts: the root cause, the corrective actions you already took, and the preventive steps that will stop a repeat.",
+          "Use dates. Point to the attached documents. Leave out anger, blame, and promises you cannot keep. You can start with our free guides or the $69 DIY POA Kit if you want to write it yourself."
+        ]
+      },
+      {
+        "heading": "Submit it in the right place, then wait",
+        "paragraphs": [
+          "Send the appeal through Seller Central Account Health, in the thread for that notice, unless Amazon told you to use a different form. Keep one conversation. Do not open a second selling account while this one is under review.",
+          "Amazon’s review time is outside your control and can take days or weeks. If they ask a follow-up question, answer that question in the same thread, with documents, and without changing the story.",
+          "We never promise reinstatement. Nobody honest can. We can help you send the clearest, most complete appeal you can from your real records."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How long does an Amazon appeal take?",
+        "a": "Your own writing time depends on how quickly you can gather documents. Amazon’s review time is outside anyone’s control and can take days to weeks. A first draft from us is typically within 24–48 hours after Intake Confirmation, or typically the same day on the Emergency plan."
+      },
+      {
+        "q": "Can I write the Plan of Action myself?",
+        "a": "Yes. Start with the free Notice Decoder and first-aid checklist, or use the $69 DIY POA Kit. A free case review is also available if you want an honest read before you decide to hire help."
+      }
+    ]
+  },
+  {
+    "id": "blog-hub-2",
+    "slug": "amazon-suspension-scams-and-panic-decisions",
+    "title": "Suspended on Amazon? How Not to Become a Victim of Scams and Panic Decisions",
+    "metaDescription": "When an Amazon account is suspended or funds are on hold, panic can cost you more than the notice itself. How to spot risky offers, avoid bad decisions, and start with free, calm next steps.",
+    "category": "Seller Education",
+    "publishedAt": "2026-12-05",
+    "updatedAt": "2026-12-05",
+    "readTime": "6 min read",
+    "author": "Lee Garr & team",
+    "relatedServiceSlug": "amazon-section-3-reinstatement",
+    "relatedProductId": "svc-starter",
+    "featuredHub": true,
+    "hubOrder": 2,
+    "hubLabel": "Don’t get scammed or panicked",
+    "keywords": [
+      "Amazon suspension scam",
+      "fake Amazon appeal service",
+      "Seller Central password scam",
+      "Amazon account suspended what not to do"
+    ],
+    "excerpt": "A suspension or funds hold is already a hard moment. The worst extra damage often comes from panic: a rushed appeal, a stranger who wants your password, or a promise that sounds too tidy to be true.",
+    "tldr": [
+      "Do not share your Seller Central password, and do not pay anyone who “guarantees” reinstatement.",
+      "Do not rush a generic appeal, open a second Amazon account, or alter documents just to get something in today.",
+      "Start with the free Notice Decoder and checklist. Pay only if you want help writing the plan, at flat, upfront prices."
+    ],
+    "cta": {
+      "mode": "pay",
+      "headline": "Start free. Pay only if you want us to write it.",
+      "text": "Use the free Notice Decoder and first-aid checklist first. If you want a custom Plan of Action, Rescue Starter is $249. Every price is posted up front, and we will not ask for your password.",
+      "buyId": "svc-starter",
+      "buyLabel": "Pay for Rescue Starter — $249"
+    },
+    "sections": [
+      {
+        "heading": "Hard moments attract bad offers",
+        "paragraphs": [
+          "When disbursements stop, it is normal to want a fast way out. That is also when inboxes, group chats, and cold calls fill up with people who sound urgent and certain.",
+          "Some of those offers are simply overpriced or sloppy. Some are worse. You do not have to name names to stay safe. You can look at how someone behaves."
+        ]
+      },
+      {
+        "heading": "Red flags, in plain English",
+        "paragraphs": [
+          "Be careful with anyone who “guarantees” reinstatement. Amazon makes the final decision. Anybody honest will say so.",
+          "Be careful if someone charges thousands upfront before reading your notice, pressures you to pay today, or asks for your Seller Central password. We will never ask for your password, and we post flat prices before you buy."
+        ]
+      },
+      {
+        "heading": "Panic decisions that can make the file harder",
+        "paragraphs": [
+          "Sending a rushed, emotional, or copied template appeal just to “get something in” can leave a weak letter in your enforcement history.",
+          "Opening a new Amazon seller account while this one is suspended can create a related-account problem on both accounts. Altering invoices or other records, even if you think you are only “cleaning them up,” can turn a hard case into a much worse one."
+        ]
+      },
+      {
+        "heading": "A calmer first hour",
+        "paragraphs": [
+          "Save the notice. Write down the date and what you think the issue is. Do not give anyone login access.",
+          "Then use a free tool. Our Suspension Notice Decoder runs in your browser and explains the likely issue in plain English. The first-aid checklist tells you what to gather, and what not to do, before you spend money."
+        ]
+      },
+      {
+        "heading": "Pay only when you want the writing done",
+        "paragraphs": [
+          "If you want help, ask for a straight read of your case first. Our case review is free. If you then want us to write the Plan of Action, the prices are on the site: Starter $249, Plus $549, Full Rescue $999, and Emergency $1,299.",
+          "There is no prize for paying the most, the fastest. A clear appeal from your real records is the work. Everything else can wait."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Should I give a consultant access to Seller Central?",
+        "a": "Do not share your password. If a provider needs to see a notice or a screenshot, they can work from copies you send. If someone insists on full login access, treat that as a warning sign."
+      },
+      {
+        "q": "Is a same-day appeal always better?",
+        "a": "Speed helps when funds are frozen and your documents are already in order. A same-day letter with the wrong root cause, or missing evidence, is not a shortcut. It is often just a weak first attempt."
+      }
+    ]
+  },
+  {
+    "id": "blog-hub-3",
+    "slug": "work-through-amazon-account-health-issues-one-by-one",
+    "title": "How to Work Through Amazon Account Health Issues One by One",
+    "metaDescription": "When Amazon Account Health shows more than one problem, work each issue in order. How to list open violations, match evidence to each one, and avoid a single messy appeal.",
+    "category": "Seller Education",
+    "publishedAt": "2026-12-05",
+    "updatedAt": "2026-12-05",
+    "readTime": "6 min read",
+    "author": "Lee Garr & team",
+    "relatedServiceSlug": "amazon-account-health-appeal",
+    "relatedProductId": "svc-ahr",
+    "featuredHub": true,
+    "hubOrder": 3,
+    "hubLabel": "Work issues one by one",
+    "keywords": [
+      "Amazon Account Health Rating violations",
+      "how to clear Amazon policy violations",
+      "Amazon ASIN suppression appeal",
+      "Account Health dashboard appeal"
+    ],
+    "excerpt": "Most accounts that feel “overwhelming” are actually a stack of separate issues. You make progress by listing them, picking an order, and answering each one with the right documents.",
+    "tldr": [
+      "Open Account Health and list every active issue, including suppressed ASINs, not just the loudest banner.",
+      "Handle account-level problems first if the whole account is at risk, then work listing-level issues one at a time.",
+      "Each reply should match that one issue. A single mixed letter is harder for a reviewer to approve."
+    ],
+    "cta": {
+      "mode": "pay",
+      "headline": "Need help on a specific issue?",
+      "text": "Start with the free first-aid checklist, or send a free case review. Account Health & IP defense is $549. ASIN and Buy Box recovery is $299 if the problem is a hidden or removed listing.",
+      "buyId": "svc-ahr",
+      "buyLabel": "Pay for Account Health & IP — $549",
+      "secondaryBuyId": "svc-asin",
+      "secondaryBuyLabel": "ASIN / Buy Box — $299"
+    },
+    "sections": [
+      {
+        "heading": "Make a simple inventory of what is open",
+        "paragraphs": [
+          "Go to Account Health and write down each warning, violation, and suppressed listing. Include the date, the policy named, and whether it looks account-level or ASIN-level.",
+          "This takes a few minutes and saves you from writing one appeal that tries to solve everything at once."
+        ]
+      },
+      {
+        "heading": "Choose an order, then stay with it",
+        "paragraphs": [
+          "If the whole account is deactivated or funds are held, that notice comes first. A perfect ASIN fix will not help if the account cannot sell.",
+          "If the account is still open, clear high-severity policy or IP issues before smaller listing quality problems. Finish one reply, with evidence, before you start the next."
+        ]
+      },
+      {
+        "heading": "Match the evidence to that one issue",
+        "paragraphs": [
+          "An inauthentic complaint needs supply-chain documents for that ASIN. A late-shipment issue needs your fulfillment process. A suppressed listing may need a catalog or pricing fix, not a full account Plan of Action.",
+          "If two issues share a root cause, you can say so, but still submit the documents in the right thread for each one."
+        ]
+      },
+      {
+        "heading": "Do not “clean up” by deleting and hoping",
+        "paragraphs": [
+          "Taking a listing down does not always clear the violation. In many cases the record stays on your Account Health history.",
+          "The slower path — fix the cause, attach the proof, and ask for the issue to be removed — is usually the one that actually changes the dashboard."
+        ]
+      },
+      {
+        "heading": "Keep a short written log",
+        "paragraphs": [
+          "Note what you sent, when you sent it, and what Amazon replied. It keeps you from repeating yourself or changing your story in a later appeal.",
+          "If you get stuck on which issue to do first, the free checklist and a free case review are there for that. You do not have to sort the stack alone."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Should I send one big appeal for every open issue?",
+        "a": "Usually no. Reviewers work from a specific notice or violation. Answer that issue in its thread, with the documents that belong to it. You can mention related problems, but do not bury the main request."
+      },
+      {
+        "q": "What if I have both an account notice and a suppressed ASIN?",
+        "a": "Work the account-level notice first if selling is shut off or funds are held. Then handle the ASIN. Our Account Health & IP service is $549, and ASIN / Buy Box recovery is $299."
+      }
+    ]
+  },
+  {
+    "id": "blog-hub-4",
+    "slug": "making-the-best-of-an-amazon-suspension",
+    "title": "Making the Best of an Amazon Suspension or Funds Hold",
+    "metaDescription": "Practical ways to use a hard pause on Amazon: protect cash flow, keep other channels moving, tighten your records, and work a clear appeal without panic spending.",
+    "category": "Seller Education",
+    "publishedAt": "2026-12-05",
+    "updatedAt": "2026-12-05",
+    "readTime": "6 min read",
+    "author": "Lee Garr & team",
+    "relatedServiceSlug": "amazon-section-3-reinstatement",
+    "relatedProductId": "svc-plus",
+    "featuredHub": true,
+    "hubOrder": 4,
+    "hubLabel": "Make the best of it",
+    "keywords": [
+      "Amazon account suspended what to do",
+      "Amazon funds on hold cash flow",
+      "selling on other channels during Amazon suspension",
+      "Amazon appeal mindset"
+    ],
+    "excerpt": "A suspension or funds hold is not a good day. It can still be a useful pause if you stay organized, protect cash, and use the time to build a clearer appeal and a more stable business.",
+    "tldr": [
+      "Slow down enough to get the facts and the documents right. Panic spending rarely helps the appeal.",
+      "Protect cash flow, talk to suppliers, and keep any other sales channels you already have moving.",
+      "Use the pause to tighten records and write a clear Plan of Action. Amazon still makes the final decision."
+    ],
+    "cta": {
+      "mode": "pay",
+      "headline": "Want a straight read of your case?",
+      "text": "Send a free case review and we will tell you which plan, if any, fits. If you already know you want a written Plan of Action plus an invoice audit, Rescue Plus is $549.",
+      "buyId": "svc-plus",
+      "buyLabel": "Pay for Rescue Plus — $549"
+    },
+    "sections": [
+      {
+        "heading": "You do not have to solve it in one night",
+        "paragraphs": [
+          "The first day is often the loudest: a red banner, a held disbursement, and a lot of guesswork. That is the moment to save the notice, tell one trusted person, and make a short list of facts.",
+          "A calm plan is not the same thing as ignoring the problem. It is how you avoid a messy first appeal and a string of expensive, rushed decisions."
+        ]
+      },
+      {
+        "heading": "Protect cash flow first",
+        "paragraphs": [
+          "If funds are on hold, look at what you can pause: ads that cannot convert, extra inventory you do not need this week, and any spend that assumed Amazon payouts would arrive on the usual day.",
+          "Talk early with suppliers and lenders if you will miss a payment. A clear, factual update is better than silence. You do not have to share more of the case than they need."
+        ]
+      },
+      {
+        "heading": "Keep other channels warm",
+        "paragraphs": [
+          "If you already sell on your own site, eBay, wholesale, or another marketplace, do not let that work stall while you wait on Amazon.",
+          "This is also a good time to notice how much of your business depended on a single account. You do not have to build a whole new company this week. Even a small backup path helps. We wrote more on that in “Don’t put all your eggs in one basket.”"
+        ]
+      },
+      {
+        "heading": "Use the pause to tighten your records",
+        "paragraphs": [
+          "Gather invoices, payment proof, and a simple written process for how you check listings and suppliers. That work helps the appeal, and it helps you after the case is closed.",
+          "If something in your process was sloppy, write down the change and the date you made it. That is exactly the kind of detail a Plan of Action needs."
+        ]
+      },
+      {
+        "heading": "Then do the appeal work, once, carefully",
+        "paragraphs": [
+          "When you have the facts and the documents, write the Plan of Action or get help writing it. One clear submission is worth more than three anxious ones.",
+          "We never promise that Amazon will reinstate the account. We do promise a straight read of your case and the strongest appeal we can write from your real records."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Should I keep spending on Amazon ads while the account is down?",
+        "a": "If the listings cannot be bought, ads usually cannot help. Pause spend you can pause, then review it again if the account is restored. See also our note on minimizing losses while you wait."
+      },
+      {
+        "q": "Is this the time to hire the most expensive plan?",
+        "a": "Not automatically. Choose the plan that matches the case. Emergency Rescue ($1,299) is for when every day counts and you want a same-day start. Many account cases fit Rescue Plus at $549. A free case review can help you choose."
+      }
+    ]
+  },
+  {
+    "id": "blog-hub-5",
+    "slug": "minimize-losses-during-amazon-suspension-or-funds-hold",
+    "title": "How to Minimize Losses During an Amazon Suspension or Funds Hold",
+    "metaDescription": "A practical checklist for a suspended Amazon account or funds hold: pause ads, watch FBA storage, protect inventory, manage cash and suppliers, and keep the appeal moving.",
+    "category": "Seller Education",
+    "publishedAt": "2026-12-05",
+    "updatedAt": "2026-12-05",
+    "readTime": "7 min read",
+    "author": "Lee Garr & team",
+    "relatedServiceSlug": "amazon-section-3-reinstatement",
+    "relatedProductId": "svc-expedited",
+    "featuredHub": true,
+    "hubOrder": 5,
+    "hubLabel": "Minimize losses while you wait",
+    "keywords": [
+      "Amazon funds on hold what to do",
+      "FBA storage fees during suspension",
+      "pause Amazon ads account suspended",
+      "Amazon disbursement held inventory"
+    ],
+    "excerpt": "While an appeal is in review, costs can keep running. Here is how to cut avoidable loss, protect inventory and cash, and still give the case the careful work it needs.",
+    "tldr": [
+      "Pause advertising and other spend that cannot produce a sale while the account or listings are down.",
+      "Watch FBA storage, removals, and inventory you cannot sell on Amazon right now, and keep suppliers informed.",
+      "Work the appeal with complete documents. If every day counts, Emergency Rescue is $1,299 for a same-day start."
+    ],
+    "cta": {
+      "mode": "pay",
+      "headline": "If every day counts, start the appeal now",
+      "text": "Emergency Rescue is $1,299: a same-day start, a first draft typically the same day, two Revision Rounds, and 30 days of follow-up help. If you are not sure you need that tier, send a free case review first.",
+      "buyId": "svc-expedited",
+      "buyLabel": "Pay for Emergency Rescue — $1,299"
+    },
+    "sections": [
+      {
+        "heading": "Stop spend that cannot convert",
+        "paragraphs": [
+          "If shoppers cannot buy the listings, ads, coupons, and some promotions are usually just a leak. Pause what you can pause on day one, and write down what you turned off so you can turn it back on later.",
+          "The same idea applies to new inventory buys that assumed Amazon would keep selling this week. Order only what another channel can actually use."
+        ]
+      },
+      {
+        "heading": "Watch FBA storage and inventory you cannot sell",
+        "paragraphs": [
+          "Inventory sitting in Amazon’s warehouse can still accrue storage fees while the account is down. Check your storage, aged inventory, and removal or disposal options before the next billing cycle surprises you.",
+          "If you can sell some of that stock on your own site, through wholesale, or on another marketplace, a removal may be worth the shipping cost. Run the numbers. There is no single right answer for every catalog."
+        ]
+      },
+      {
+        "heading": "Protect cash, then talk to the people you owe",
+        "paragraphs": [
+          "A funds hold can break a routine payout you were counting on. Map the next two to four weeks of bills, payroll, and supplier terms as soon as you can.",
+          "Tell suppliers early if a payment will be late. A short, factual note is better than a bounced payment with no warning. You can share that disbursements are delayed without handing over your whole case file."
+        ]
+      },
+      {
+        "heading": "Use other channels, carefully",
+        "paragraphs": [
+          "Move demand to channels you already have, if you can fulfill them cleanly. Do not open a second Amazon seller account to “replace” the one under review. That can create a related-account problem on both.",
+          "If you do not have another channel yet, even a simple holding page or email list is better than nothing. Diversifying is a longer project; we cover that in the eggs-in-one-basket guide."
+        ]
+      },
+      {
+        "heading": "Do not let the appeal sit while costs run",
+        "paragraphs": [
+          "Cutting costs buys time. It does not close the case. Gather the documents and submit a clear Plan of Action, or get help doing that, so the review can actually start.",
+          "If revenue is frozen and every day counts, Emergency Rescue is built for that: a same-day start and a first draft typically the same day, for $1,299. We still cannot promise Amazon’s decision. We can help you send the strongest, complete appeal as quickly as we reasonably can."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Should I remove all of my FBA inventory on day one?",
+        "a": "Not automatically. Removals have a cost, and you may want that stock back in Amazon’s network if the account is restored. Check storage fees, your cash position, and whether another channel can sell the goods before you decide."
+      },
+      {
+        "q": "Can you get my held funds released faster?",
+        "a": "Held funds are Amazon’s process, not ours. A clear, complete appeal is the part we can help with. Emergency Rescue ($1,299) is the plan for a same-day start when time matters."
+      }
+    ]
+  },
+  {
+    "id": "blog-hub-6",
+    "slug": "dont-put-all-your-eggs-in-one-basket",
+    "title": "Don’t Put All Your Eggs in One Basket. Literally.",
+    "metaDescription": "If Amazon is your only sales channel, one notice can pause the whole business. How to start diversifying — your own site, other marketplaces, wholesale, an email list, more than one supplier, and a cash reserve — without doing everything at once.",
+    "category": "Seller Education",
+    "publishedAt": "2026-12-05",
+    "updatedAt": "2026-12-05",
+    "readTime": "6 min read",
+    "author": "Lee Garr & team",
+    "relatedServiceSlug": "",
+    "relatedProductId": "",
+    "featuredHub": true,
+    "hubOrder": 6,
+    "hubLabel": "Don’t put all your eggs in one basket",
+    "heroImage": {
+      "src": "/blog-eggs-basket.webp",
+      "alt": "Cartoon St. Bernard in a Healthy vest sitting beside a wicker basket full of eggs",
+      "width": 1152,
+      "height": 864
+    },
+    "keywords": [
+      "diversify sales channels besides Amazon",
+      "Amazon seller own website",
+      "selling on Walmart and eBay as well as Amazon",
+      "do not depend on one marketplace"
+    ],
+    "excerpt": "One basket is handy until someone bumps the table. If almost every sale, every supplier, and every payout runs through a single Amazon account, a notice can pause the whole business. You can start a sturdier setup without building everything in a weekend.",
+    "tldr": [
+      "If one Amazon account is the only way you sell, one notice can stop most of your revenue.",
+      "A backup path can be modest: another marketplace, a simple website, an email list, a second supplier, or a small cash reserve.",
+      "You do not have to do all of it at once. If you want help thinking about your own store or another channel, ask us — there is no posted price for that yet."
+    ],
+    "cta": {
+      "mode": "contact",
+      "headline": "Ask us about building your own store",
+      "text": "If you want help starting a website or another sales channel, tell us what you need. There is no posted price for this work yet. We will talk it through first. If you also have an Amazon notice, you can mention that in the same note."
+    },
+    "sections": [
+      {
+        "heading": "One basket is a single bump away from a mess",
+        "paragraphs": [
+          "Amazon can be a wonderful sales channel. It is still one channel. If that account is the only place you sell, the only place customers can find you, and the only way cash comes in, a suspension or funds hold lands on the whole business at once.",
+          "This is not an argument for leaving Amazon. It is an argument for not betting every egg on it."
+        ]
+      },
+      {
+        "heading": "What “another basket” can look like",
+        "paragraphs": [
+          "A simple website you own, even if it starts small. Another marketplace, such as Walmart or eBay, if your products fit. Wholesale or local accounts that do not depend on a single seller dashboard.",
+          "An email list or a way to reach repeat buyers directly. More than one supplier for your important items. A cash reserve that can cover a few weeks if a disbursement is late.",
+          "You do not need all of those on day one. One extra path already changes the math."
+        ]
+      },
+      {
+        "heading": "Start smaller than you think",
+        "paragraphs": [
+          "Pick the next basket that is actually realistic. If you already have a Shopify or other site that has been sitting idle, dusting it off may be faster than opening a new marketplace account. If you already sell on eBay, give that channel some inventory and attention this week.",
+          "If you are starting from zero, a clean one-page site and a way to take an order is a beginning. A perfect brand launch can wait."
+        ]
+      },
+      {
+        "heading": "Keep the appeal and the backup path in separate piles",
+        "paragraphs": [
+          "If your Amazon account is in a review right now, still do the appeal work. A website will not replace a held disbursement overnight.",
+          "Just do not pour every hour into a single desperate Amazon letter while the rest of the business has no other way to take a dollar. Both jobs can move in parallel, at a human pace."
+        ]
+      },
+      {
+        "heading": "If you want a hand with a store, ask",
+        "paragraphs": [
+          "We are first an Amazon appeal-writing service. We also help sellers think about their own site and other channels, because we have been selling and building websites for a long time.",
+          "We do not have a posted package or price for store-building on this site. If you want to talk about it, use the contact form and tell us what you need. We will reply and sort out the next step with you. No pressure, and no surprise “guarantee” of sales — on Amazon or anywhere else."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Are you recommending I leave Amazon?",
+        "a": "No. Amazon can remain an important channel. The point is not to depend on it as the only one."
+      },
+      {
+        "q": "How much does it cost to have you build a website?",
+        "a": "There is no posted price for that work on this site yet. Use the contact form, choose “Website or other-channel help,” and tell us what you are hoping to build. We will talk it through before any paid work starts."
+      }
+    ]
+  },
+  {
     "id": "blog-1",
     "slug": "amazon-section-3-deactivation-poa-video-verification-guide",
     "title": "Amazon Section 3 Account Deactivation (2026–2027): The Exact 3-Part POA, Invoice Audit & Video Verification Playbook",
@@ -75,7 +584,13 @@
         "q": "What if my supplier is an authorized distributor but Amazon rejected my invoice?",
         "a": "Verify that the invoice is completely unedited, dated within 365 days, covers 100% of units sold, and matches your exact Seller Central legal name and address. Include a chain-of-custody cover sheet with the distributor's direct verification phone number and website, plus wire/credit card payment proof."
       }
-    ]
+    ],
+    "tldr": [
+      "Read the notice and figure out which issue Amazon actually cited before you write anything.",
+      "A strong Plan of Action states the root cause, what you already fixed, and how you will prevent a repeat — with real documents.",
+      "Nobody can promise reinstatement. Amazon makes the final decision."
+    ],
+    "featuredHub": false
   },
   {
     "id": "blog-2",
@@ -132,7 +647,13 @@
         "q": "Should I delete a listing with an IP complaint instead of appealing?",
         "a": "Simply closing or deleting a listing does NOT remove the Account Health violation or restore lost AHR points. You must address the violation inside Account Health with either valid proof of authenticity/authorization, a retraction, or an accurate acknowledgement and preventive plan."
       }
-    ]
+    ],
+    "tldr": [
+      "Account Health issues can stack. Each complaint needs its own documented response.",
+      "Deleting a listing does not clear a violation. The record can still count.",
+      "Start with a clear evidence packet, not a rushed or generic reply."
+    ],
+    "featuredHub": false
   },
   {
     "id": "blog-3",
@@ -189,6 +710,12 @@
         "q": "How do I know if my case needs an attorney instead of a consultant?",
         "a": "If your suspension involves formal legal threats, patent/trademark lawsuits, or recovering withheld funds through AAA arbitration after Amazon rejects final appeals, hire a licensed e-commerce attorney. For operational POAs, invoice audits, ungating, AHR cleanup, and video prep, an experienced operator-led specialist is faster and more cost-effective."
       }
-    ]
+    ],
+    "tldr": [
+      "Published appeal prices vary widely. Compare scope and revisions, not just the number.",
+      "Be careful with anyone who “guarantees” reinstatement or asks for your Seller Central password.",
+      "Our plans are posted up front, from $249 to $1,299, plus a $69 DIY kit if you want to write it yourself."
+    ],
+    "featuredHub": false
   }
 ]

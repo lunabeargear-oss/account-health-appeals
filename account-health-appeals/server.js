@@ -1771,7 +1771,21 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  const STATIC = { '/og-image.jpg': 'image/jpeg', '/hero-locked.webp': 'image/webp', '/hero-free.webp': 'image/webp', '/blog-eggs-basket.webp': 'image/webp', '/pay.js': 'text/javascript; charset=utf-8' };
+  const STATIC = { '/og-image.jpg': 'image/jpeg', '/hero-locked.webp': 'image/webp', '/hero-free.webp': 'image/webp', '/blog-eggs-basket.webp': 'image/webp', '/pay.js': 'text/javascript; charset=utf-8', '/scanner-manifest.json': 'application/manifest+json; charset=utf-8', '/icons/icon-192.png': 'image/png', '/icons/icon-512.png': 'image/png' };
+  if ((pathname === '/scanner' || pathname === '/scanner.html') && isRead) {
+    const p = path.join(PUBLIC_DIR, 'scanner.html');
+    if (fs.existsSync(p)) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+      return res.end(req.method === 'HEAD' ? undefined : fs.readFileSync(p));
+    }
+  }
+  if (pathname === '/scanner-sw.js' && isRead) {
+    const p = path.join(PUBLIC_DIR, 'scanner-sw.js');
+    if (fs.existsSync(p)) {
+      res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-cache' });
+      return res.end(req.method === 'HEAD' ? undefined : fs.readFileSync(p));
+    }
+  }
   if (STATIC[pathname] && isRead) {
     const p = path.join(PUBLIC_DIR, pathname.slice(1));
     if (fs.existsSync(p)) {

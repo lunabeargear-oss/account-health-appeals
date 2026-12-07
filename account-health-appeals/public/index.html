@@ -437,6 +437,42 @@ fieldset.q[hidden]{display:none}
 .hub-card p{margin:0;font-size:.9rem;color:var(--muted)}
 .hub-card img{width:100%;height:auto;border-radius:12px;margin:0 0 10px;background:#F7F4EE}
 @media(max-width:900px){.hub-grid{grid-template-columns:1fr}}
+/* mobile nav toggle & drawer */
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 .88rem var(--sans);cursor:pointer}
+  .mob-nav{display:none;background:#0d1b2a;border-top:1px solid rgba(255,255,255,.12);padding:12px 4vw 16px}
+.mob-nav.open{display:grid;gap:8px}
+.mob-nav a{color:#e6eff7;text-decoration:none;font-weight:700;padding:8px 10px;border-radius:10px}
+.mob-nav a:hover{background:rgba(255,255,255,.08)}
+@media (min-width:980px){.nav-toggle,.mob-nav{display:none !important}}
+/* quick notice decoder */
+.qdec{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:26px;box-shadow:var(--shadow)}
+.qdec-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.qdec textarea{min-height:84px;font-size:.95rem}
+/* before/after POA snippet */
+.ba-grid{display:grid;gap:16px;margin-top:26px}
+.ba-card{border-radius:var(--r);padding:20px;border:1.5px solid var(--line);background:var(--cream)}
+.ba-card.bad{border-color:#e8b4ab;background:#fff7f5}
+.ba-card.good{border-color:#8ed3bc;background:#f2fbf7}
+.ba-tag{display:inline-block;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.ba-card.bad .ba-tag{background:#fde2dc;color:#9c2b17}
+.ba-card.good .ba-tag{background:var(--green-soft);color:var(--green-dark)}
+.ba-quote{font-size:.93rem;color:var(--ink);font-style:italic;margin-bottom:10px}
+.ba-why{font-size:.84rem;color:var(--muted);margin:0}
+@media (min-width:760px){.ba-grid{grid-template-columns:1fr 1fr}}
+/* 3-lane pricing & 24h strip */
+.lanes{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:900px){.lanes{grid-template-columns:repeat(3,1fr)}}
+.tier-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.tier-row:first-of-type{border-top:0;padding-top:4px}
+.tier-row strong{display:block;color:var(--navy);font-size:.96rem}
+.tier-row span{display:block;color:var(--muted);font-size:.82rem;line-height:1.35}
+.tier-row .btn{min-height:38px;padding:7px 14px;font-size:.86rem;white-space:nowrap}
+.after-pay{display:grid;gap:12px;margin-top:24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.after-pay h3{font-size:1rem;margin-bottom:4px}
+.after-steps{display:grid;gap:12px}
+.after-steps div{font-size:.9rem;color:var(--muted)}
+.after-steps b{color:var(--navy)}
+@media (min-width:700px){.after-steps{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -457,8 +493,20 @@ fieldset.q[hidden]{display:none}
       <a href="/blog">Blog</a>
       <a href="/compare">Compare</a>
     </nav>
+<div style="display:flex;align-items:center;gap:8px">
+  <button class="nav-toggle" id="mobNavBtn" type="button" aria-expanded="false" aria-controls="mobNav">Menu</button>
     <a class="btn btn-line" style="color:#fff;border-color:rgba(255,255,255,.6)" href="#review">Free case review</a>
+</div>
   </div>
+<nav class="mob-nav" id="mobNav" aria-label="Mobile menu">
+  <a href="/decoder">Free Notice Decoder</a>
+  <a href="/scanner">Listing Risk Scanner</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#about">About</a>
+  <a href="#faq">FAQ</a>
+  <a href="/blog">Blog</a>
+  <a href="/compare">Compare</a>
+</nav>
 </header>
 
 <main id="main">
@@ -495,6 +543,15 @@ fieldset.q[hidden]{display:none}
       <h2>Which villain locked you up?</h2>
       <p class="lead">They closed the door and left a notice. Pick the one that matches yours. We&rsquo;ll show the plan that fits and what it costs. Each also links to a plain-English service page.</p>
     </div>
+<div class="qdec">
+  <label for="quickNotice">Paste your Amazon notice for an instant plain-English read (private, stays in your browser)</label>
+  <textarea id="quickNotice" placeholder="Paste the text of your suspension, IP, ASIN suppression, or funds-hold email here..."></textarea>
+  <div class="qdec-row">
+    <button class="btn btn-green" type="button" id="quickDecodeBtn">Read my notice</button>
+    <a class="hint" href="/decoder">Open full Notice Decoder &rarr;</a>
+  </div>
+  <div class="vresult" id="quickDecodeResult" hidden aria-live="polite" style="margin-top:14px"></div>
+</div>
     <ul class="vgrid" id="vgrid"><li><a class="vil" href="/services/amazon-section-3-reinstatement" data-vil="warden" aria-pressed="false"><svg class="vsvg " width="96" height="115" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#v-warden"/></svg><span class="vname">Suspension Warden</span><span class="vsub">Selling privileges withdrawn. The cell is locked.</span><span class="vflag" aria-hidden="true">Handled.</span></a></li><li><a class="vil" href="/services/amazon-account-health-appeal" data-vil="policy" aria-pressed="false"><svg class="vsvg " width="96" height="115" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#v-policy"/></svg><span class="vname">Policy Violation</span><span class="vsub">A rule was cited. The file stays open until you answer.</span><span class="vflag" aria-hidden="true">Handled.</span></a></li><li><a class="vil" href="/services/amazon-account-health-appeal" data-vil="ip" aria-pressed="false"><svg class="vsvg " width="96" height="115" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#v-ip"/></svg><span class="vname">IP Complaint</span><span class="vsub">A rights claim has been entered against the listing.</span><span class="vflag" aria-hidden="true">Handled.</span></a></li><li><a class="vil" href="/services/amazon-section-3-reinstatement" data-vil="related" aria-pressed="false"><svg class="vsvg " width="96" height="115" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#v-related"/></svg><span class="vname">Related Account</span><span class="vsub">Your account has been associated with another.</span><span class="vflag" aria-hidden="true">Handled.</span></a></li><li><a class="vil" href="/services/amazon-section-3-reinstatement" data-vil="funds" aria-pressed="false"><svg class="vsvg " width="96" height="115" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#v-funds"/></svg><span class="vname">Funds Hold</span><span class="vsub">Disbursements withheld. The balance is not moving.</span><span class="vflag" aria-hidden="true">Handled.</span></a></li><li><a class="vil" href="/services/amazon-asin-suppression-recovery" data-vil="asin" aria-pressed="false"><svg class="vsvg " width="96" height="115" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#v-asin"/></svg><span class="vname">ASIN Suppression</span><span class="vsub">The listing was pulled from view. Buyers cannot find it.</span><span class="vflag" aria-hidden="true">Handled.</span></a></li></ul>
     <p class="hint" style="margin-top:12px">Need brand or category approval? <a href="/services/amazon-brand-ungating">See ungating help</a>.</p>
     <div class="vresult" id="vresult" hidden aria-live="polite"></div>
@@ -513,6 +570,18 @@ fieldset.q[hidden]{display:none}
       <div class="step reveal"><span class="poofwrap" aria-hidden="true"><svg class="vsvg " width="54" height="64" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#v-ip"/></svg><i class="puff"></i></span><div class="n">2</div><h3>We find the root cause</h3><p>An operator reads the notice, checks your records, and tells you plainly what Amazon is really asking for.</p></div>
       <div class="step reveal"><span class="poofwrap" aria-hidden="true"><svg class="vsvg " width="54" height="64" viewBox="0 0 100 120" aria-hidden="true" focusable="false"><use href="#v-warden"/></svg><i class="puff"></i></span><div class="n">3</div><h3>Submit a clear Plan of Action</h3><p>You get a Plan of Action built from your real documents, plus revision help as Amazon replies.</p></div>
     </div>
+<div class="ba-grid" aria-label="Example Plan of Action comparison">
+  <div class="ba-card bad">
+    <span class="ba-tag">Typical panic appeal &mdash; Rejected</span>
+    <p class="ba-quote">&ldquo;Please reinstate my account! I have been a loyal seller for 4 years and this complaint is completely unfair. I promise it will never happen again...&rdquo;</p>
+    <p class="ba-why">Why Amazon rejects it: emotional, no specific root cause, no dates, and no supplier or process proof.</p>
+  </div>
+  <div class="ba-card good">
+    <span class="ba-tag">Our POA structure &mdash; Redacted sample</span>
+    <p class="ba-quote">&ldquo;Root cause: Invoice for ASIN [Redacted] listed an outdated warehouse address. Corrective action: Closed listing on [Date] and verified authorized distributor LOA. Prevention: Pre-listing invoice &amp; rights check before every restock.&rdquo;</p>
+    <p class="ba-why">Why it works better: calm, accountable, backed by real dates and documents.</p>
+  </div>
+</div>
       </div>
 </section>
 <section class="reveal" id="about" aria-labelledby="about-h">
@@ -523,9 +592,9 @@ fieldset.q[hidden]{display:none}
     </div>
     <div class="bignums" style="margin-bottom:24px"><div class="bn"><b>27 years</b><span>Combined Amazon selling</span></div><div class="bn"><b>43 years</b><span>Combined eBay selling</span></div><div class="bn"><b>Since the &rsquo;90s</b><span>Building websites</span></div></div>
     <div class="about-grid">
-      <div class="photo-slot" role="img" aria-label="Photo of Lee Garr coming soon">
+      <div class="photo-slot" role="img" aria-label="AccountHealthAppeals St. Bernard mascot">
         <img src="/mascot-stbernard.png" alt="" width="200" height="200" loading="lazy" />
-        <div class="hint">Photo of Lee coming soon</div>
+         
       </div>
       <div>
         <p><strong>Lee Garr</strong> has been selling on Amazon for 17 years. He has run accounts for small, mid-size, and large companies, and his own, through suspensions, listing takedowns, and funds holds. He worked in Silicon Valley tech before that.</p>
@@ -554,77 +623,75 @@ fieldset.q[hidden]{display:none}
       <li>30 days of follow-up help</li>
       <li><a href="#about">Our story &rarr;</a></li>
     </ul>
-    <div class="ladder">
-      <article class="plan" aria-labelledby="p1">
-        <h3 id="p1">Rescue Starter</h3>
-        <p class="for">A custom Plan of Action for a first appeal on a simple case.</p>
-        <div class="price">$249</div>
-        <ul>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Root-cause read of your notice</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Operator-written Plan of Action</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Evidence checklist for your case type</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 Revision Round after Amazon replies</li>
-          <li class="plus"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bonus: our $69 POA Kit PDF</li>
-        </ul>
-        <button class="btn btn-line btn-block" data-buy="svc-starter" type="button">Get Starter</button>
-        <a class="terms-link" href="/terms#refunds">Refunds &amp; terms</a>
-      </article>
-
-      <article class="plan pop" aria-labelledby="p2">
-        <span class="tag">Most popular</span>
-        <h3 id="p2">Rescue Plus</h3>
-        <p class="for">The right fit for most account suspensions.</p>
-        <div class="price">$549</div>
-        <ul>
-          <li class="plus"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything in Starter</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>365-day invoice &amp; supply-chain audit</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 Revision Round after Amazon replies</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Plain-English &ldquo;what Amazon asked&rdquo; summary</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>30 days of follow-up help</li>
-        </ul>
-        <button class="btn btn-green btn-block" data-buy="svc-plus" type="button">Get Plus</button>
-        <a class="terms-link" href="/terms#refunds">Refunds &amp; terms</a>
-      </article>
-
-      <article class="plan" aria-labelledby="p3">
-        <h3 id="p3">Full Rescue</h3>
-        <p class="for">Section 3, related accounts, held funds or a prior rejection.</p>
-        <div class="price">$999</div>
-        <ul>
-          <li class="plus"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything in Plus</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Video-verification prep &amp; document staging</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Related-account and funds-hold guidance</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 Revision Round after Amazon replies</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d7f5f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>30 days of follow-up help</li>
-        </ul>
-        <button class="btn btn-line btn-block" data-buy="svc-section3" type="button">Get Full Rescue</button>
-        <a class="terms-link" href="/terms#refunds">Refunds &amp; terms</a>
-      </article>
-
-      <article class="plan emergency" aria-labelledby="p4">
-        <span class="tag">Urgent</span>
-        <h3 id="p4">Emergency Rescue</h3>
-        <p class="for">Revenue is frozen and every day counts.</p>
-        <div class="price">$1,299</div>
-        <ul>
-          <li class="plus"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything in Full Rescue</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Same-day start</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>First draft typically the same day, plus 2 Revision Rounds</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Priority replies while your case is open</li>
-        </ul>
-        <button class="btn btn-urgent btn-block" data-buy="svc-expedited" type="button">Get Emergency help</button>
-        <a class="terms-link" href="/terms#refunds">Refunds &amp; terms</a>
-      </article>
+    <!--PRICING-->
+<div class="lanes">
+  <article class="plan" aria-labelledby="l1">
+    <h3 id="l1">Listing or Ungating Fix</h3>
+    <p class="for">For a single suppressed listing, Buy Box loss, or gated brand.</p>
+    <div class="price">$199<small>&ndash; $299</small></div>
+    <div style="margin:14px 0 auto">
+      <div class="tier-row">
+        <div><strong>Brand / Category Ungating</strong><span>Invoice &amp; approval packet (per brand)</span></div>
+        <button class="btn btn-line" data-buy="svc-ungating" type="button">$199</button>
+      </div>
+      <div class="tier-row">
+        <div><strong>ASIN Suppression &amp; Buy Box</strong><span>Diagnosis, compliance fix &amp; appeal</span></div>
+        <button class="btn btn-green" data-buy="svc-asin" type="button">$299</button>
+      </div>
     </div>
+    <a class="terms-link" href="/terms#refunds">Refunds &amp; terms</a>
+  </article>
 
-    <div class="minor" aria-label="Other fixes">
-      <div class="mini"><h3>ASIN suppression &amp; Buy Box</h3><div class="p">$299</div><p>Find why a listing was hidden or removed, then fix it and submit.</p><div class="row"><button class="btn btn-green" data-buy="svc-asin" type="button">Buy $299</button><a class="btn btn-line" href="/services/amazon-asin-suppression-recovery">Details</a></div></div>
-      <div class="mini"><h3>Account Health &amp; IP defense</h3><div class="p">$549</div><p>Documented responses to IP, authenticity and Account Health complaints.</p><div class="row"><button class="btn btn-green" data-buy="svc-ahr" type="button">Buy $549</button><a class="btn btn-line" href="/services/amazon-account-health-appeal">Details</a></div></div>
-      <div class="mini"><h3>Brand &amp; category ungating</h3><div class="p">$199 <span class="hint">per brand</span></div><p>Invoice and documentation packet for a gated brand or category.</p><div class="row"><button class="btn btn-green" data-buy="svc-ungating" type="button">Buy $199</button><a class="btn btn-line" href="/services/amazon-brand-ungating">Details</a></div></div>
+  <article class="plan pop" aria-labelledby="l2">
+    <span class="tag">Most popular</span>
+    <h3 id="l2">Account Suspension Rescue</h3>
+    <p class="for">Custom Plan of Action, revision round, and 30 days of follow-up help.</p>
+    <div class="price">$249<small>&ndash; $999</small></div>
+    <div style="margin:14px 0 auto">
+      <div class="tier-row">
+        <div><strong>Rescue Starter</strong><span>First appeal on a simple case + $69 POA Kit</span></div>
+        <button class="btn btn-line" data-buy="svc-starter" type="button">$249</button>
+      </div>
+      <div class="tier-row">
+        <div><strong>Rescue Plus (Most accounts)</strong><span>365-day invoice audit + custom POA</span></div>
+        <button class="btn btn-green" data-buy="svc-plus" type="button">$549</button>
+      </div>
+      <div class="tier-row">
+        <div><strong>Account Health &amp; IP Defense</strong><span>Documented IP &amp; authenticity responses</span></div>
+        <button class="btn btn-line" data-buy="svc-ahr" type="button">$549</button>
+      </div>
+      <div class="tier-row">
+        <div><strong>Full Rescue (Section 3)</strong><span>Related accounts, held funds &amp; video prep</span></div>
+        <button class="btn btn-line" data-buy="svc-section3" type="button">$999</button>
+      </div>
     </div>
-    <div class="minor" style="grid-template-columns:1fr;margin-top:14px">
-      <div class="mini" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px"><div><h3>Prefer to do it yourself? The POA Kit is $69</h3><p>Plan of Action templates for Section 3, IP, authenticity and ODR suspensions, plus an invoice audit checklist. Instant PDF download.</p></div><button class="btn btn-line" data-buy="prod-poa" type="button">Get the kit &mdash; $69</button></div>
-    </div>
+    <a class="terms-link" href="/terms#refunds">Refunds &amp; terms</a>
+  </article>
+
+  <article class="plan emergency" aria-labelledby="l3">
+    <span class="tag">Same-day start</span>
+    <h3 id="l3">Emergency Rescue</h3>
+    <p class="for">Revenue is frozen and every day counts.</p>
+    <div class="price">$1,299</div>
+    <ul>
+      <li class="plus"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Everything in Full Rescue</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Same-day start &amp; first draft typically same day</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c62828" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>2 Revision Rounds &amp; priority replies</li>
+    </ul>
+    <button class="btn btn-urgent btn-block" data-buy="svc-expedited" type="button">Get Emergency help &mdash; $1,299</button>
+    <a class="terms-link" href="/terms#refunds">Refunds &amp; terms</a>
+  </article>
+</div>
+
+<div class="after-pay">
+  <h3>What happens in the first 24 hours after you pay</h3>
+  <div class="after-steps">
+    <div><b>1. Instant intake:</b> You get a private link to share your Amazon notice and invoices.</div>
+    <div><b>2. Same-day review:</b> Lee &amp; team read your notice and confirm the exact root cause.</div>
+    <div><b>3. Custom POA draft:</b> Delivered in 24&ndash;48 hrs (same day on Emergency), with revision help.</div>
+  </div>
+</div>
+<p class="hint" style="margin-top:16px">Prefer to write it yourself? <button type="button" data-buy="prod-poa" style="background:none;border:0;padding:0;color:var(--green-dark);font:700 .9rem var(--sans);text-decoration:underline;cursor:pointer">Get the DIY POA Kit (PDF) for $69</button> or <a href="/compare">compare our prices with other services</a>.</p>
     <p class="fine">Prices are per case. If your case turns out to be more complex than the plan you picked, we tell you before doing the extra work, never after. Revisions and support windows are described on each plan. Nobody can guarantee an outcome, because Amazon makes the final decision.</p>
   </div>
 </section>
@@ -902,6 +969,27 @@ fieldset.q[hidden]{display:none}
     rv.forEach(function(el,i){el.style.transitionDelay=(i%3)*120+'ms';io.observe(el)});
     var rev=$('#review');if(rev){var io2=new IntersectionObserver(function(es){if(es[0].isIntersecting){burst();io2.disconnect()}},{threshold:.35});io2.observe(rev)}
   }else{rv.forEach(function(el){el.classList.add('in')})}
+var mBtn=$('#mobNavBtn'),mNav=$('#mobNav');
+if(mBtn&&mNav){
+  mBtn.addEventListener('click',function(){var o=mNav.classList.toggle('open');mBtn.setAttribute('aria-expanded',String(o))});
+  mNav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mNav.classList.remove('open');mBtn.setAttribute('aria-expanded','false')})});
+}
+var qBtn=$('#quickDecodeBtn'),qTxt=$('#quickNotice'),qOut=$('#quickDecodeResult');
+if(qBtn&&qTxt&&qOut){
+  qBtn.addEventListener('click',function(){
+    var t=(qTxt.value||'').toLowerCase();
+    if(t.trim().length<12){qOut.hidden=false;qOut.innerHTML='<p style="margin:0;color:var(--urgent);font-weight:700">Paste at least a sentence from your Amazon notice first, or pick a card below.</p>';return}
+    var k='policy';
+    if(/section 3|deactivat|selling privileges|business solutions agreement/.test(t))k='warden';
+    else if(/related|linked|associated with an account/.test(t))k='related';
+    else if(/funds|disbursement|balance|withheld/.test(t))k='funds';
+    else if(/intellectual property|trademark|counterfeit|inauthentic|rights owner|copyright|patent/.test(t))k='ip';
+    else if(/asin|suppressed|search suppressed|buy box|detail page removed/.test(t))k='asin';
+    var v=VIL[k];
+    qOut.innerHTML=resultHtml(v.plan,v.why,v.bul,{issue:v.issue,note:'Decoded notice: '+v.n,rush:v.plan==='full'},'','Plain-English read: '+v.n);
+    qOut.hidden=false;
+  });
+}
 })();
 </script>
 </body>

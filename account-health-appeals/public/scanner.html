@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F2740" />
+  <link rel="manifest" href="/scanner-manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <title>Free Amazon Listing Risk Scanner &amp; POA Studio | AccountHealthAppeals.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Georgia', 'Iowan Old Style', 'Times New Roman', 'serif']
+          },
+          colors: {
+            aha: {
+              navy: '#0F2740',
+              navy2: '#1a3a55',
+              cream: '#F7F4EE',
+              paper: '#fffdf9',
+              line: '#e3d8c6',
+              green: '#0d7f5f',
+              greenDark: '#0a664c',
+              greenSoft: '#e3f4ec',
+              amber: '#f2a93b',
+              urgent: '#C4472C',
+              urgentDark: '#A83822'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #F7F4EE; color: #1b2a36; }
+    h1, h2, .font-display { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
+    .tab-active { background-color: #0d7f5f; color: #ffffff; }
+    .tab-inactive { color: #dbe6f0; }
+    .tab-inactive:hover { background-color: rgba(255, 255, 255, 0.12); color: #ffffff; }
+    .tab-mobile-active { background-color: #0F2740; color: #ffffff; }
+    .tab-mobile-inactive { color: #53626e; }
+    .tab-mobile-inactive:hover { background-color: #ebe4d7; color: #0F2740; }
+    mark.flag-high { background-color: #fde2dc; color: #9c2b17; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+    mark.flag-med { background-color: #fef0d1; color: #8c5308; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+    .toast-enter { animation: slideUp 0.25s ease-out forwards; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- Native AccountHealthAppeals.com Navy Header -->
+  <header class="bg-aha-navy text-white border-b border-white/10 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="https://accounthealthappeals.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-full bg-aha-green text-white flex items-center justify-center ring-2 ring-emerald-300/40 shadow-sm">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="font-extrabold text-base sm:text-lg tracking-tight text-white block">AccountHealthAppeals.com</span>
+          <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Account Health: Healthy
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Tool Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-aha-navy2/90 p-1 rounded-xl border border-white/10" aria-label="Scanner tools">
+        <button id="nav-scanner" type="button" data-tab="scanner" class="nav-tab tab-active px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="scan-search" class="w-4 h-4"></i> Listing Scanner
+        </button>
+        <button id="nav-calculator" type="button" data-tab="calculator" class="nav-tab tab-inactive px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="calculator" class="w-4 h-4"></i> FBA Margin
+        </button>
+        <button id="nav-poa" type="button" data-tab="poa" class="nav-tab tab-inactive px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i> POA Builder
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="install-app-btn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <i data-lucide="download" class="w-4 h-4 text-emerald-300"></i>
+          <span class="hidden sm:inline">Install App</span>
+        </button>
+        <button id="open-rescue-btn" type="button" class="px-3.5 py-2 rounded-xl bg-aha-urgent hover:bg-aha-urgentDark text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow-md">
+          <i data-lucide="life-buoy" class="w-4 h-4"></i>
+          <span>Get Rescue Now</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Tabs -->
+    <div class="md:hidden bg-aha-paper border-t border-aha-line px-3 py-2 flex items-center gap-1 overflow-x-auto">
+      <button type="button" data-tab="scanner" class="nav-tab-mobile tab-mobile-active flex-1 px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-center">Listing Scanner</button>
+      <button type="button" data-tab="calculator" class="nav-tab-mobile tab-mobile-inactive flex-1 px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-center">FBA Margin</button>
+      <button type="button" data-tab="poa" class="nav-tab-mobile tab-mobile-inactive flex-1 px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-center">POA Builder</button>
+    </div>
+  </header>
+
+  <!-- Compact Sub-Hero Strip -->
+  <div class="bg-aha-navy text-white/90 border-b border-aha-line/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded-full bg-aha-green/30 border border-emerald-400/40 text-emerald-200 font-bold text-[11px] uppercase tracking-wider">Free Seller Tool</span>
+        <span>Included free with all AccountHealthAppeals.com rescue &amp; 180-day defense plans.</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-slate-300 shrink-0">
+        <a href="https://accounthealthappeals.com" target="_blank" rel="noopener noreferrer" class="hover:text-white underline-offset-2 hover:underline">Main Site</a>
+        <a href="https://accounthealthappeals.com/compare" target="_blank" rel="noopener noreferrer" class="hover:text-white underline-offset-2 hover:underline">Compare Plans</a>
+        <a href="mailto:help@accounthealthappeals.com" class="hover:text-white underline-offset-2 hover:underline">help@accounthealthappeals.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== TAB 1: LISTING RISK SCANNER ==================== -->
+    <section id="panel-scanner" class="tab-panel space-y-6">
+      <div class="bg-aha-paper rounded-2xl border border-aha-line p-5 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-aha-green">Pre-Submission &amp; ASIN Diagnostic</span>
+          <h1 class="text-2xl sm:text-3xl font-bold text-aha-navy mt-0.5">Amazon Listing Policy &amp; Suspension Risk Scanner</h1>
+          <p class="text-sm text-slate-600 mt-1">Paste your product title, bullets, and description to catch FDA/medical claims, EPA pesticide triggers, promo spam, and IP risks in seconds.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Try Sample:</span>
+          <button type="button" data-sample="highRisk" class="sample-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-red-50 text-red-800 hover:bg-red-100 border border-red-200 transition">High-Risk Wellness</button>
+          <button type="button" data-sample="apparel" class="sample-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition">Apparel Promo Risk</button>
+          <button type="button" data-sample="clean" class="sample-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-aha-greenSoft text-aha-greenDark hover:bg-emerald-100 border border-emerald-200 transition">Clean Listing</button>
+          <button id="clear-scanner-btn" type="button" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-stone-100 text-slate-600 hover:bg-stone-200 transition">Clear</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Listing Inputs -->
+        <div class="lg:col-span-7 bg-aha-paper rounded-2xl border border-aha-line p-5 shadow-sm space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="input-title" class="text-sm font-bold text-aha-navy">Product Title</label>
+              <span id="title-char-count" class="text-xs font-semibold text-slate-500">0 / 200 chars</span>
+            </div>
+            <input id="input-title" type="text" placeholder="Paste your Amazon product title..." class="w-full rounded-xl border border-aha-line bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-aha-green focus:border-aha-green" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="input-bullets" class="text-sm font-bold text-aha-navy">Bullet Points (one per line)</label>
+              <span id="bullet-count" class="text-xs font-semibold text-slate-500">0 bullets</span>
+            </div>
+            <textarea id="input-bullets" rows="5" placeholder="Paste your 5 key product bullet points..." class="w-full rounded-xl border border-aha-line bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-aha-green focus:border-aha-green leading-relaxed"></textarea>
+          </div>
+
+          <div>
+            <label for="input-desc" class="block text-sm font-bold text-aha-navy mb-1.5">Product Description / A+ Copy</label>
+            <textarea id="input-desc" rows="4" placeholder="Paste your product description or backend copy..." class="w-full rounded-xl border border-aha-line bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-aha-green focus:border-aha-green leading-relaxed"></textarea>
+          </div>
+
+          <!-- Live Highlighted Preview -->
+          <div class="pt-2 border-t border-aha-line/70">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 font-sans">Live Flagged Preview</h2>
+              <div class="flex items-center gap-3 text-xs font-medium text-slate-600">
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-red-200 inline-block"></span>Critical</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-200 inline-block"></span>Warning</span>
+              </div>
+            </div>
+            <div id="highlighted-preview" class="rounded-xl bg-aha-cream/60 border border-aha-line p-3.5 text-sm text-slate-800 leading-relaxed max-h-48 overflow-y-auto whitespace-pre-wrap"></div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button id="auto-clean-btn" type="button" class="px-4 py-2.5 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-sm font-bold transition flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Auto-Clean Flagged Terms
+            </button>
+            <button id="copy-cleaned-btn" type="button" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-aha-navy text-sm font-bold transition flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-4 h-4"></i> Copy Listing
+            </button>
+            <button id="export-audit-btn" type="button" class="px-4 py-2.5 rounded-xl bg-white hover:bg-aha-cream text-aha-navy border border-aha-line text-sm font-bold transition flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4"></i> Export Audit (.txt)
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Risk Score, Live Checkout CTA & Findings -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Score Card -->
+          <div class="bg-aha-paper rounded-2xl border border-aha-line p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Compliance Health Score</p>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span id="score-value" class="text-4xl font-extrabold text-aha-navy">100</span>
+                  <span class="text-sm font-semibold text-slate-400">/ 100</span>
+                </div>
+                <span id="score-badge" class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-aha-greenSoft text-aha-greenDark">Low Risk</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-red-50 border border-red-200 rounded-xl px-3 py-2">
+                  <div id="count-critical" class="text-lg font-extrabold text-aha-urgent">0</div>
+                  <div class="text-[11px] font-bold text-red-700">Critical</div>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                  <div id="count-warning" class="text-lg font-extrabold text-amber-800">0</div>
+                  <div class="text-[11px] font-bold text-amber-700">Warning</div>
+                </div>
+                <div class="bg-sky-50 border border-sky-200 rounded-xl px-3 py-2">
+                  <div id="count-hygiene" class="text-lg font-extrabold text-sky-800">0</div>
+                  <div class="text-[11px] font-bold text-sky-700">Hygiene</div>
+                </div>
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden mt-4">
+              <div id="score-bar" class="h-full bg-aha-green transition-all duration-300" style="width: 100%;"></div>
+            </div>
+
+            <!-- Dynamic Rescue Recommendation & Live Stripe Checkout -->
+            <div id="rescue-cta-box" class="mt-4 pt-4 border-t border-aha-line space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <p id="rescue-cta-title" class="text-sm font-bold text-aha-navy">Need this ASIN reinstated or a custom POA?</p>
+                  <p id="rescue-cta-sub" class="text-xs text-slate-600 mt-0.5">Live Stripe Checkout (Cards, Apple Pay &amp; Google Pay). Ongoing scanner &amp; POA tools included.</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-aha-buy="svc-asin" data-aha-fallback="https://accounthealthappeals.com/services/amazon-asin-suppression-recovery" class="aha-buy-btn py-2.5 px-3 rounded-xl bg-aha-urgent hover:bg-aha-urgentDark text-white text-xs font-bold transition shadow-sm">ASIN Recovery — $299</button>
+                <button type="button" data-aha-buy="prod-poa" data-aha-fallback="https://accounthealthappeals.com/#pricing" class="aha-buy-btn py-2.5 px-3 rounded-xl bg-aha-navy hover:bg-aha-navy2 text-white text-xs font-bold transition">DIY POA Kit — $69</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Findings List -->
+          <div class="bg-aha-paper rounded-2xl border border-aha-line p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base font-bold text-aha-navy">Detected Policy Triggers</h2>
+              <span id="issues-total-label" class="text-xs font-bold text-slate-500">0 issues</span>
+            </div>
+            <div id="issues-list" class="space-y-2.5 max-h-[400px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FBA PROFIT & MARGIN CALCULATOR ==================== -->
+    <section id="panel-calculator" class="tab-panel hidden space-y-6">
+      <div class="bg-aha-paper rounded-2xl border border-aha-line p-5 shadow-sm">
+        <span class="text-[11px] font-extrabold uppercase tracking-widest text-aha-green">Seller Unit Economics</span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-aha-navy mt-0.5">FBA Margin &amp; Break-Even ACoS Calculator</h1>
+        <p class="text-sm text-slate-600 mt-1">Verify your true net profit per unit and see how much daily revenue is at stake if an ASIN is suppressed.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 bg-aha-paper rounded-2xl border border-aha-line p-5 shadow-sm space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="calc-price" class="block text-xs font-bold text-aha-navy mb-1">Selling Price ($)</label>
+              <input id="calc-price" type="number" min="1" step="0.5" value="29.99" class="calc-input w-full rounded-xl border border-aha-line bg-white px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-aha-green focus:outline-none" />
+            </div>
+            <div>
+              <label for="calc-cogs" class="block text-xs font-bold text-aha-navy mb-1">Landed Unit Cost ($)</label>
+              <input id="calc-cogs" type="number" min="0" step="0.25" value="7.50" class="calc-input w-full rounded-xl border border-aha-line bg-white px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-aha-green focus:outline-none" />
+            </div>
+            <div>
+              <label for="calc-referral" class="block text-xs font-bold text-aha-navy mb-1">Referral Fee (%)</label>
+              <input id="calc-referral" type="number" min="0" max="45" step="0.5" value="15" class="calc-input w-full rounded-xl border border-aha-line bg-white px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-aha-green focus:outline-none" />
+            </div>
+            <div>
+              <label for="calc-fba" class="block text-xs font-bold text-aha-navy mb-1">FBA Fulfillment ($)</label>
+              <input id="calc-fba" type="number" min="0" step="0.1" value="5.40" class="calc-input w-full rounded-xl border border-aha-line bg-white px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-aha-green focus:outline-none" />
+            </div>
+            <div>
+              <label for="calc-storage" class="block text-xs font-bold text-aha-navy mb-1">Storage / Prep ($)</label>
+              <input id="calc-storage" type="number" min="0" step="0.05" value="0.65" class="calc-input w-full rounded-xl border border-aha-line bg-white px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-aha-green focus:outline-none" />
+            </div>
+            <div>
+              <label for="calc-returns" class="block text-xs font-bold text-aha-navy mb-1">Return Rate (%)</label>
+              <input id="calc-returns" type="number" min="0" max="50" step="0.5" value="4" class="calc-input w-full rounded-xl border border-aha-line bg-white px-3 py-2 text-sm font-semibold focus:ring-2 focus:ring-aha-green focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-aha-line/70 space-y-3">
+            <div>
+              <div class="flex justify-between text-xs font-bold text-aha-navy mb-1">
+                <label for="calc-acos">Blended Ad Spend (TACoS %)</label>
+                <span id="calc-acos-val" class="text-aha-green">12%</span>
+              </div>
+              <input id="calc-acos" type="range" min="0" max="50" step="1" value="12" class="calc-input w-full accent-aha-green" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-aha-navy mb-1">
+                <label for="calc-units">Monthly Unit Volume</label>
+                <span id="calc-units-val" class="text-aha-green">500 units</span>
+              </div>
+              <input id="calc-units" type="range" min="50" max="5000" step="50" value="500" class="calc-input w-full accent-aha-green" />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-aha-paper rounded-2xl border border-aha-line p-4 shadow-sm">
+              <p class="text-xs font-bold text-slate-500">Net Profit / Unit</p>
+              <p id="kpi-profit" class="text-2xl font-extrabold text-aha-green mt-1">$0.00</p>
+            </div>
+            <div class="bg-aha-paper rounded-2xl border border-aha-line p-4 shadow-sm">
+              <p class="text-xs font-bold text-slate-500">Net Margin</p>
+              <p id="kpi-margin" class="text-2xl font-extrabold text-aha-navy mt-1">0%</p>
+            </div>
+            <div class="bg-aha-paper rounded-2xl border border-aha-line p-4 shadow-sm">
+              <p class="text-xs font-bold text-slate-500">Break-Even ACoS</p>
+              <p id="kpi-breakeven" class="text-2xl font-extrabold text-aha-green mt-1">0%</p>
+            </div>
+            <div class="bg-aha-paper rounded-2xl border border-aha-line p-4 shadow-sm">
+              <p class="text-xs font-bold text-slate-500">ROI on COGS</p>
+              <p id="kpi-roi" class="text-2xl font-extrabold text-aha-navy mt-1">0%</p>
+            </div>
+          </div>
+
+          <div class="bg-aha-navy text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-300">Monthly Profit at Stake on This ASIN</p>
+              <p id="kpi-monthly-profit" class="text-3xl font-extrabold text-white mt-0.5">$0</p>
+            </div>
+            <div class="text-left sm:text-right">
+              <p class="text-xs text-slate-300">Monthly Gross Revenue</p>
+              <p id="kpi-monthly-rev" class="text-lg font-bold text-emerald-300">$0</p>
+            </div>
+          </div>
+
+          <div class="bg-aha-paper rounded-2xl border border-aha-line p-5 shadow-sm">
+            <h2 class="text-base font-bold text-aha-navy mb-3">Per-Unit Revenue Breakdown ($)</h2>
+            <div class="relative h-64">
+              <canvas id="fba-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: POA READINESS & BUILDER ==================== -->
+    <section id="panel-poa" class="tab-panel hidden space-y-6">
+      <div class="bg-aha-paper rounded-2xl border border-aha-line p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-aha-green">Appeal Preparation</span>
+          <h1 class="text-2xl sm:text-3xl font-bold text-aha-navy mt-0.5">Plan of Action (POA) Readiness &amp; Outline Builder</h1>
+          <p class="text-sm text-slate-600 mt-1">Verify every Amazon Seller Performance requirement before submitting—or hand your case to our 27-year Amazon specialist desk.</p>
+        </div>
+        <div class="shrink-0">
+          <label for="poa-type" class="block text-xs font-bold text-slate-500 mb-1">Violation Category</label>
+          <select id="poa-type" class="rounded-xl border border-aha-line px-3.5 py-2 text-sm font-bold bg-white text-aha-navy focus:ring-2 focus:ring-aha-green focus:outline-none">
+            <option value="restricted">Restricted Product / Policy Claim</option>
+            <option value="inauthentic">Inauthentic / Supply Chain Invoice</option>
+            <option value="ip">Trademark / IP Complaint</option>
+            <option value="odr">Order Defect Rate (ODR &gt; 1%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-aha-paper rounded-2xl border border-aha-line p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-aha-navy">Pre-Submission Evidence Checklist</h2>
+            <span id="poa-progress-text" class="text-xs font-extrabold text-aha-green">0 / 8 ready</span>
+          </div>
+          <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+            <div id="poa-progress-bar" class="h-full bg-aha-green transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <div id="poa-checklist" class="space-y-2"></div>
+        </div>
+
+        <div class="lg:col-span-6 bg-aha-paper rounded-2xl border border-aha-line p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-aha-navy">Structured POA Draft Outline</h2>
+            <button id="copy-poa-btn" type="button" class="px-3 py-1.5 rounded-lg bg-aha-green hover:bg-aha-greenDark text-white text-xs font-bold transition flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Outline
+            </button>
+          </div>
+          <pre id="poa-outline-output" class="rounded-xl bg-aha-cream/60 border border-aha-line p-4 text-xs sm:text-sm text-slate-800 whitespace-pre-wrap font-sans leading-relaxed max-h-[380px] overflow-y-auto"></pre>
+          <div class="rounded-xl bg-aha-navy text-white p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold text-emerald-300 uppercase tracking-wider">Want our specialists to write &amp; submit this?</p>
+              <p class="text-xs text-slate-200 mt-0.5">Fair, caring, results-based appeals backed by 27 combined years on Amazon.</p>
+            </div>
+            <button type="button" data-aha-buy="svc-ahr" data-aha-fallback="https://accounthealthappeals.com/services/amazon-account-health-appeal" class="aha-buy-btn shrink-0 px-4 py-2 rounded-xl bg-aha-urgent hover:bg-aha-urgentDark text-white text-xs font-bold transition">Start Appeal — $549</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Native Footer -->
+  <footer class="bg-aha-navy text-slate-300 border-t border-white/10 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <p><strong class="text-white">E-commerce Solutions</strong> · AccountHealthAppeals.com — Fair, Caring &amp; Results-Based Amazon Appeal Desk.</p>
+      <p>Questions? Email <a href="mailto:help@accounthealthappeals.com" class="text-emerald-300 font-semibold hover:underline">help@accounthealthappeals.com</a></p>
+    </div>
+  </footer>
+
+  <!-- Live Stripe Checkout Modal (All Real AccountHealthAppeals.com Tiers) -->
+  <div id="rescue-modal" class="fixed inset-0 z-50 hidden bg-aha-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-aha-paper rounded-2xl max-w-4xl w-full p-6 shadow-2xl border border-aha-line max-h-[90vh] overflow-y-auto space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-aha-greenSoft border border-emerald-200 text-aha-greenDark text-[11px] font-bold mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-aha-green"></span> Live Stripe Checkout — AccountHealthAppeals.com
+          </div>
+          <h2 class="text-2xl font-bold text-aha-navy">Pick a Rescue Plan &amp; Go Straight to Checkout</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Every paid package includes full ongoing access to this Listing Scanner &amp; POA Builder. Cards, Apple Pay &amp; Google Pay accepted.</p>
+        </div>
+        <button id="close-rescue-btn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-aha-navy hover:bg-stone-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-white border border-aha-line p-4 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase text-slate-500">DIY POA Kit (PDF)</p>
+            <p class="text-2xl font-extrabold text-aha-navy mt-1">$69</p>
+            <ul class="mt-2.5 space-y-1 text-xs text-slate-600">
+              <li>• Instant digital download</li>
+              <li>• Proven POA templates &amp; checklist</li>
+              <li>• Self-guided submission walkthrough</li>
+            </ul>
+          </div>
+          <button type="button" data-aha-buy="prod-poa" data-aha-fallback="https://accounthealthappeals.com/#pricing" class="aha-buy-btn mt-4 w-full py-2.5 rounded-xl bg-aha-navy hover:bg-aha-navy2 text-white text-xs font-bold transition">Checkout — $69</button>
+        </div>
+
+        <div class="rounded-xl bg-white border border-aha-line p-4 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase text-slate-500">Brand Ungating</p>
+            <p class="text-2xl font-extrabold text-aha-navy mt-1">$199</p>
+            <ul class="mt-2.5 space-y-1 text-xs text-slate-600">
+              <li>• Category &amp; brand approval prep</li>
+              <li>• Invoice &amp; LOA verification review</li>
+              <li>• Guided Seller Central submission</li>
+            </ul>
+          </div>
+          <button type="button" data-aha-buy="svc-ungating" data-aha-fallback="https://accounthealthappeals.com/services/amazon-brand-ungating" class="aha-buy-btn mt-4 w-full py-2.5 rounded-xl bg-aha-navy hover:bg-aha-navy2 text-white text-xs font-bold transition">Checkout — $199</button>
+        </div>
+
+        <div class="rounded-xl bg-aha-greenSoft/50 border-2 border-aha-green p-4 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-aha-green text-white mb-1">Most Popular</span>
+            <p class="text-xs font-extrabold uppercase text-aha-greenDark">ASIN Suppression Recovery</p>
+            <p class="text-2xl font-extrabold text-aha-navy mt-1">$299</p>
+            <ul class="mt-2.5 space-y-1 text-xs text-slate-700">
+              <li>• Suppressed ASIN &amp; Buy Box rescue</li>
+              <li>• Compliance copy cleanup &amp; appeal</li>
+              <li>• Direct Seller Performance follow-up</li>
+            </ul>
+          </div>
+          <button type="button" data-aha-buy="svc-asin" data-aha-fallback="https://accounthealthappeals.com/services/amazon-asin-suppression-recovery" class="aha-buy-btn mt-4 w-full py-2.5 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-xs font-bold transition">Checkout — $299</button>
+        </div>
+
+        <div class="rounded-xl bg-white border border-aha-line p-4 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase text-slate-500">Account Health &amp; 180-Day IP Defense</p>
+            <p class="text-2xl font-extrabold text-aha-navy mt-1">$549</p>
+            <ul class="mt-2.5 space-y-1 text-xs text-slate-600">
+              <li>• 180-day IP &amp; policy violation defense</li>
+              <li>• Full Account Health Rating audit</li>
+              <li>• Custom POA &amp; escalation handling</li>
+            </ul>
+          </div>
+          <button type="button" data-aha-buy="svc-ahr" data-aha-fallback="https://accounthealthappeals.com/services/amazon-account-health-appeal" class="aha-buy-btn mt-4 w-full py-2.5 rounded-xl bg-aha-navy hover:bg-aha-navy2 text-white text-xs font-bold transition">Checkout — $549</button>
+        </div>
+
+        <div class="rounded-xl bg-white border border-aha-line p-4 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-extrabold uppercase text-slate-500">Full Rescue (Section 3)</p>
+            <p class="text-2xl font-extrabold text-aha-navy mt-1">$999</p>
+            <ul class="mt-2.5 space-y-1 text-xs text-slate-600">
+              <li>• Section 3 &amp; full account reinstatement</li>
+              <li>• Supply chain &amp; invoice package</li>
+              <li>• Multi-round appeal representation</li>
+            </ul>
+          </div>
+          <button type="button" data-aha-buy="svc-section3" data-aha-fallback="https://accounthealthappeals.com/services/amazon-section-3-reinstatement" class="aha-buy-btn mt-4 w-full py-2.5 rounded-xl bg-aha-navy hover:bg-aha-navy2 text-white text-xs font-bold transition">Checkout — $999</button>
+        </div>
+
+        <div class="rounded-xl bg-red-50/60 border-2 border-aha-urgent/40 p-4 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-aha-urgent text-white mb-1">Priority Desk</span>
+            <p class="text-xs font-extrabold uppercase text-aha-urgent">Emergency Rescue</p>
+            <p class="text-2xl font-extrabold text-aha-navy mt-1">$1,299</p>
+            <ul class="mt-2.5 space-y-1 text-xs text-slate-700">
+              <li>• Expedited same-day triage &amp; POA</li>
+              <li>• High-volume account &amp; funds rescue</li>
+              <li>• Priority escalation support</li>
+            </ul>
+          </div>
+          <button type="button" data-aha-buy="svc-expedited" data-aha-fallback="https://accounthealthappeals.com/services/amazon-section-3-reinstatement" class="aha-buy-btn mt-4 w-full py-2.5 rounded-xl bg-aha-urgent hover:bg-aha-urgentDark text-white text-xs font-bold transition">Emergency Checkout — $1,299</button>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500 text-center">Not sure which tier fits your notice? Email <a href="mailto:help@accounthealthappeals.com" class="text-aha-greenDark font-bold hover:underline">help@accounthealthappeals.com</a> for a free case review.</p>
+    </div>
+  </div>
+
+  <!-- Install App (PWA) Modal -->
+  <div id="install-modal" class="fixed inset-0 z-50 hidden bg-aha-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-aha-paper rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-aha-line space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-aha-green">Desktop &amp; Mobile App</span>
+          <h2 class="text-xl font-bold text-aha-navy mt-0.5">Install AccountHealthAppeals Scanner</h2>
+        </div>
+        <button id="close-install-btn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-aha-navy hover:bg-stone-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-sm text-slate-600">Run the Listing Risk Scanner, FBA Margin Studio, and POA Builder in its own standalone app window—works offline and connects directly to live Stripe checkout.</p>
+      <div class="space-y-2.5 text-xs text-slate-700 bg-white rounded-xl border border-aha-line p-4">
+        <p><strong class="text-aha-navy">Chrome / Edge (Desktop &amp; Android):</strong> Click the install icon in the address bar (or the button below when hosted on accounthealthappeals.com).</p>
+        <p><strong class="text-aha-navy">Safari (iPhone &amp; iPad):</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.</p>
+        <p><strong class="text-aha-navy">Chrome Extension:</strong> Load the included <code class="bg-stone-100 px-1 py-0.5 rounded">chrome-extension/</code> folder via <code class="bg-stone-100 px-1 py-0.5 rounded">chrome://extensions</code> to scan listings right next to Seller Central.</p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="trigger-native-install-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-xs font-bold transition">Install Now</button>
+        <button id="done-install-btn" type="button" class="px-4 py-2 rounded-xl bg-aha-navy hover:bg-aha-navy2 text-white text-xs font-bold transition">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    const POLICY_RULES = [
+      {
+        category: 'FDA / Medical Claim',
+        severity: 'high',
+        penalty: 18,
+        terms: ['cures', 'cure', 'treats', 'treat', 'prevents', 'prevent', 'heals', 'heal', 'fda approved', 'clinically proven', 'anti-inflammatory', 'relieves pain', 'pain relief', 'alleviates', 'reduces anxiety', 'fights cancer', 'boosts immunity'],
+        fix: 'Remove disease/medical claims; describe general comfort, materials, or everyday intended use instead.'
+      },
+      {
+        category: 'EPA / Pesticide Trigger',
+        severity: 'high',
+        penalty: 18,
+        terms: ['antibacterial', 'antimicrobial', 'kills germs', 'kills bacteria', 'disinfects', 'sanitizes', 'mold-resistant', 'mildew-resistant', 'repels insects', 'bug repellent', 'antiviral', 'antifungal'],
+        fix: 'Amazon auto-flags pesticide/antimicrobial claims for non-registered goods. Replace with "easy to clean" or "breathable".'
+      },
+      {
+        category: 'Prohibited Promo / Title Spam',
+        severity: 'med',
+        penalty: 10,
+        terms: ['best seller', 'bestseller', '#1', 'free shipping', '100% guarantee', 'money back', 'money-back', 'cheap', 'on sale', 'limited time', 'hot deal', 'top rated', 'bonus gift', 'satisfaction guaranteed'],
+        fix: 'Amazon prohibits promotional pricing, guarantees, and ranking claims in listing copy. Delete promotional phrasing.'
+      },
+      {
+        category: 'IP / Counterfeit Risk',
+        severity: 'high',
+        penalty: 15,
+        terms: ['knockoff', 'replica', 'inspired by', 'dupe', 'style like', 'genuine oem', 'authentic nike', 'authentic apple'],
+        fix: 'Avoid brand-comparison or replica language. Use "Compatible with [Brand] [Model]" only if strictly accurate.'
+      }
+    ];
+
+    const SAMPLES = {
+      highRisk: {
+        title: 'BEST SELLER #1 Antibacterial Bamboo Recovery Pillow — Cures Neck Pain & Kills Germs! FREE SHIPPING 100% Guarantee',
+        bullets: [
+          'FDA APPROVED MEMORY FOAM: Clinically proven to relieve pain and reduces anxiety for deeper sleep.',
+          'ANTIMICROBIAL & MOLD-RESISTANT COVER: Kills bacteria overnight and stays fresh without washing.',
+          'INSPIRED BY TEMPUR-PEDIC: Luxury feel at a cheap price — limited time hot deal!',
+          'MONEY-BACK SATISFACTION GUARANTEED: Buy risk free with our 100% guarantee.'
+        ].join('\n'),
+        desc: 'Our bamboo pillow treats chronic stiffness and prevents allergens. Antimicrobial fabric disinfects naturally while you rest.'
+      },
+      apparel: {
+        title: 'Heavyweight Cotton Long Sleeve Tee — #1 Best Seller Vintage Wash Shirt ON SALE Free Shipping',
+        bullets: [
+          'TOP RATED COMFORT: Garment-dyed 100% ring-spun cotton heavyweight tee.',
+          'ANTIBACTERIAL ODOR CONTROL: Keeps you fresh all day on the trail or beach.',
+          'LIMITED TIME BONUS GIFT: Order today for our 100% guarantee.'
+        ].join('\n'),
+        desc: 'Built for everyday coastal wear. Soft garment-dyed finish with ribbed cuffs and relaxed fit.'
+      },
+      clean: {
+        title: 'Heavyweight Garment-Dyed Cotton Long Sleeve Crewneck Tee, Relaxed Fit, Pre-Shrunk',
+        bullets: [
+          'SOFT HEAVYWEIGHT FABRIC: Crafted from 6.1 oz ring-spun cotton for durable, breathable everyday comfort.',
+          'GARMENT-DYED FINISH: Pre-washed for a lived-in look and minimal shrinkage after laundering.',
+          'REINFORCED CONSTRUCTION: Double-needle stitched collar, cuffs, and hem hold their shape wash after wash.',
+          'RELAXED UNISEX FIT: Classic crewneck silhouette designed for layering across all seasons.',
+          'EASY CARE: Machine wash cold with like colors and tumble dry low.'
+        ].join('\n'),
+        desc: 'A classic heavyweight long sleeve crewneck tee made from ring-spun cotton. Designed with a relaxed fit, ribbed collar and cuffs, and a soft garment-dyed feel suitable for daily wear.'
+      }
+    };
+
+    const POA_CHECKLIST_ITEMS = [
+      { id: 'c1', label: 'Exact root cause identified (specific ASIN, date, and operational failure—no blame shifting)' },
+      { id: 'c2', label: 'Immediate corrective actions already completed (listings edited, inventory removed, buyers refunded)' },
+      { id: 'c3', label: 'Long-term preventive SOPs documented (pre-listing compliance audit, staff training, QA log)' },
+      { id: 'c4', label: 'Supplier invoices dated within last 365 days showing matching quantities & unaltered PDFs' },
+      { id: 'c5', label: 'Supplier contact details verified (company name, address, phone, website)' },
+      { id: 'c6', label: 'Letter of Authorization (LOA) or brand registry proof attached (if IP/brand-gated)' },
+      { id: 'c7', label: 'Tone is concise, objective, and bullet-formatted (no emotional language or threats)' },
+      { id: 'c8', label: 'All flagged listing copy cleaned to 90+ compliance score before resubmission' }
+    ];
+
+    const POA_TEMPLATES = {
+      restricted: `SUBJECT: Plan of Action — Restricted Product / Listing Policy Compliance (ASIN: [INSERT ASIN])
+
+1. ROOT CAUSE OF THE ISSUE
+- Our product detail page for ASIN [INSERT ASIN] included prohibited/unverified compliance claims ("[INSERT FLAGGED PHRASES]") that triggered Amazon's Restricted Products policy.
+- We failed to audit our listing copy against Amazon's FDA/EPA and prohibited-claims guidelines prior to publishing.
+
+2. IMMEDIATE CORRECTIVE ACTIONS TAKEN
+- We immediately audited and updated the product title, bullet points, description, and backend search terms to remove all flagged claims.
+- We reviewed our entire active catalog to verify no other listings contain medical, pesticide, or promotional policy triggers.
+- We verified that product packaging and inserts contain zero restricted claims.
+
+3. PREVENTIVE MEASURES TO AVOID FUTURE VIOLATIONS
+- Implemented a mandatory pre-launch compliance checklist requiring every new or edited listing to pass a restricted-keyword audit before upload.
+- Designated one team member to review Amazon Seller Central policy updates weekly.
+- Established a quarterly catalog compliance audit log.`,
+
+      inauthentic: `SUBJECT: Plan of Action — Authenticity & Supply Chain Verification (ASIN: [INSERT ASIN])
+
+1. ROOT CAUSE OF THE ISSUE
+- Customers/automated systems questioned the authenticity of ASIN [INSERT ASIN] due to [packaging discrepancy / missing invoice verification / damaged transit unit].
+- Our receiving workflow did not include a batch-level packaging and authorization check prior to FBA shipment.
+
+2. IMMEDIATE CORRECTIVE ACTIONS TAKEN
+- Removed/quarantined affected inventory and inspected all remaining units against manufacturer specifications.
+- Contacted affected buyers to ensure full refunds or replacements were processed promptly.
+- Attached unaltered, itemized supplier invoices from the past 365 days matching our sales volume, along with full supplier contact information.
+
+3. PREVENTIVE MEASURES TO AVOID FUTURE VIOLATIONS
+- We now source exclusively from authorized distributors/manufacturers with verifiable supply chain documentation kept on file before listing.
+- Added a 5-point pre-FBA receiving inspection (UPC/FNSKU match, seal integrity, packaging match, lot check, photo log).`,
+
+      ip: `SUBJECT: Plan of Action — Intellectual Property / Trademark Compliance (ASIN: [INSERT ASIN])
+
+1. ROOT CAUSE OF THE ISSUE
+- ASIN [INSERT ASIN] was listed using trademarked terms or under a brand-restricted detail page without verified written authorization on file.
+- Our catalog onboarding process did not cross-check USPTO trademark databases and Brand Registry restrictions prior to listing.
+
+2. IMMEDIATE CORRECTIVE ACTIONS TAKEN
+- Immediately closed and deleted the affected SKU(s) from our inventory and canceled any pending inbound shipments.
+- Audited all remaining active SKUs for unauthorized brand names, compatibility phrasing, and trademarked terms.
+- Reached out to the rights owner to resolve the complaint (and attached documentation where applicable).
+
+3. PREVENTIVE MEASURES TO AVOID FUTURE VIOLATIONS
+- Implemented a mandatory USPTO trademark and Amazon Brand Registry check before creating or joining any ASIN.
+- Require written Letters of Authorization (LOA) from brand owners before listing any third-party branded products.`,
+
+      odr: `SUBJECT: Plan of Action — Order Defect Rate (ODR) Improvement
+
+1. ROOT CAUSE OF THE ISSUE
+- Our Order Defect Rate exceeded Amazon's 1% target due to [late carrier scans / defective batch on SKU X / slow buyer message response].
+- We lacked an automated daily alert for negative feedback and A-to-z claims.
+
+2. IMMEDIATE CORRECTIVE ACTIONS TAKEN
+- Resolved all open buyer messages, A-to-z claims, and return requests with prompt refunds/replacements.
+- Pulled the affected product batch from active fulfillment and inspected remaining stock for defects.
+
+3. PREVENTIVE MEASURES TO AVOID FUTURE VIOLATIONS
+- Set a strict 12-hour SLA for all Buyer-Seller Messages, including weekends.
+- Upgraded protective packaging and added a pre-shipment QC scan to prevent damaged or mis-picked items.
+- Reviewing Account Health Dashboard metrics daily to catch defect trends below 0.5%.`
+    };
+
+    let fbaChart = null;
+    let checkedPoa = {};
+    try {
+      const savedChecks = localStorage.getItem('aha_scanner_poa_checks');
+      if (savedChecks) checkedPoa = JSON.parse(savedChecks);
+    } catch (e) {}
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = type === 'success' ? 'bg-aha-green text-white' : type === 'warn' ? 'bg-aha-urgent text-white' : 'bg-aha-navy text-white';
+      const el = document.createElement('div');
+      el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-bold shadow-lg ${colors}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success')).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Copy failed — please select text manually.', 'warn');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`panel-${tabName}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('tab-inactive');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('tab-inactive');
+        }
+      });
+      document.querySelectorAll('.nav-tab-mobile').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('tab-mobile-active');
+          btn.classList.remove('tab-mobile-inactive');
+        } else {
+          btn.classList.remove('tab-mobile-active');
+          btn.classList.add('tab-mobile-inactive');
+        }
+      });
+      if (tabName === 'calculator') updateCalculator();
+    }
+
+    document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function runScan() {
+      const title = document.getElementById('input-title').value;
+      const bullets = document.getElementById('input-bullets').value;
+      const desc = document.getElementById('input-desc').value;
+
+      const titleCountEl = document.getElementById('title-char-count');
+      titleCountEl.textContent = `${title.length} / 200 chars`;
+      titleCountEl.className = title.length > 200 ? 'text-xs font-bold text-aha-urgent' : 'text-xs font-semibold text-slate-500';
+
+      const bulletLines = bullets.split('\n').map(l => l.trim()).filter(Boolean);
+      document.getElementById('bullet-count').textContent = `${bulletLines.length} bullet${bulletLines.length === 1 ? '' : 's'}`;
+
+      const fullText = [title, bullets, desc].filter(Boolean).join('\n\n');
+      const issues = [];
+      let score = 100;
+
+      POLICY_RULES.forEach(rule => {
+        rule.terms.forEach(term => {
+          const regex = new RegExp(`\\b${escapeRegExp(term)}\\b`, 'gi');
+          if (regex.test(fullText)) {
+            issues.push({ term, category: rule.category, severity: rule.severity, penalty: rule.penalty, fix: rule.fix });
+            score -= rule.penalty;
+          }
+        });
+      });
+
+      if (title.length > 200) {
+        issues.push({ term: `${title.length} chars in title`, category: 'Listing Hygiene', severity: 'low', penalty: 6, fix: 'Keep product titles under 200 characters to avoid search suppression.' });
+        score -= 6;
+      }
+      if (/[!$?]/.test(title)) {
+        issues.push({ term: 'Symbols (!, $, ?) in title', category: 'Listing Hygiene', severity: 'med', penalty: 8, fix: 'Remove exclamation points, dollar signs, and promotional symbols from the title.' });
+        score -= 8;
+      }
+      const allCapsWords = (title.match(/\b[A-Z]{4,}\b/g) || []).filter(w => !['USDA', 'HTML', 'HDMI', 'USBC', 'UPF'].includes(w));
+      if (allCapsWords.length >= 2) {
+        issues.push({ term: `ALL CAPS (${allCapsWords.slice(0, 3).join(', ')})`, category: 'Listing Hygiene', severity: 'low', penalty: 6, fix: 'Use Title Case instead of ALL CAPS words in your product title.' });
+        score -= 6;
+      }
+      if (fullText.length > 0 && bulletLines.length < 3) {
+        issues.push({ term: `Only ${bulletLines.length} bullet points`, category: 'Listing Hygiene', severity: 'low', penalty: 4, fix: 'Include 5 clear, benefit-focused bullet points to maximize conversion.' });
+        score -= 4;
+      }
+
+      score = Math.max(0, Math.min(100, score));
+
+      document.getElementById('score-value').textContent = score;
+      const bar = document.getElementById('score-bar');
+      const badge = document.getElementById('score-badge');
+      const ctaTitle = document.getElementById('rescue-cta-title');
+      bar.style.width = `${score}%`;
+
+      if (score >= 85) {
+        bar.className = 'h-full bg-aha-green transition-all duration-300';
+        badge.className = 'inline-block mt-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-aha-greenSoft text-aha-greenDark';
+        badge.textContent = 'Healthy — Ready to Publish';
+        ctaTitle.textContent = 'Listing looks healthy. Need brand ungating or proactive defense?';
+      } else if (score >= 60) {
+        bar.className = 'h-full bg-amber-500 transition-all duration-300';
+        badge.className = 'inline-block mt-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900';
+        badge.textContent = 'Moderate Risk — Review Needed';
+        ctaTitle.textContent = 'Clean these warnings or grab our DIY POA Kit before Amazon flags it.';
+      } else {
+        bar.className = 'h-full bg-aha-urgent transition-all duration-300';
+        badge.className = 'inline-block mt-2 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-900';
+        badge.textContent = 'High Suspension / Suppression Risk';
+        ctaTitle.textContent = 'High-risk triggers found — fix fast or let our desk recover your ASIN.';
+      }
+
+      document.getElementById('count-critical').textContent = issues.filter(i => i.severity === 'high').length;
+      document.getElementById('count-warning').textContent = issues.filter(i => i.severity === 'med').length;
+      document.getElementById('count-hygiene').textContent = issues.filter(i => i.severity === 'low').length;
+      document.getElementById('issues-total-label').textContent = `${issues.length} issue${issues.length === 1 ? '' : 's'}`;
+
+      const previewEl = document.getElementById('highlighted-preview');
+      if (!fullText.trim()) {
+        previewEl.innerHTML = '<span class="text-slate-400 italic">Paste listing text above or click a sample to run a live scan.</span>';
+      } else {
+        let highlighted = escapeHtml(fullText);
+        const termEntries = [];
+        POLICY_RULES.forEach(r => r.terms.forEach(t => termEntries.push({ term: t, severity: r.severity })));
+        termEntries.sort((a, b) => b.term.length - a.term.length);
+        termEntries.forEach(({ term, severity }) => {
+          const cls = severity === 'high' ? 'flag-high' : 'flag-med';
+          const rx = new RegExp(`\\b(${escapeRegExp(escapeHtml(term))})\\b`, 'gi');
+          highlighted = highlighted.replace(rx, `<mark class="${cls}">$1</mark>`);
+        });
+        previewEl.innerHTML = highlighted;
+      }
+
+      const listEl = document.getElementById('issues-list');
+      if (issues.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-xl bg-aha-greenSoft border border-emerald-200 p-4 text-center">
+            <p class="text-sm font-bold text-aha-greenDark">No policy triggers detected</p>
+            <p class="text-xs text-emerald-900/80 mt-0.5">Your copy passes all core FDA, EPA, promo-spam, and IP checks.</p>
+          </div>`;
+      } else {
+        listEl.innerHTML = issues.map(issue => {
+          const badgeStyle = issue.severity === 'high'
+            ? 'bg-red-100 text-red-900 border-red-200'
+            : issue.severity === 'med'
+              ? 'bg-amber-100 text-amber-900 border-amber-200'
+              : 'bg-sky-100 text-sky-900 border-sky-200';
+          const sevLabel = issue.severity === 'high' ? 'CRITICAL' : issue.severity === 'med' ? 'WARNING' : 'HYGIENE';
+          return `
+            <div class="rounded-xl border border-aha-line p-3 bg-white">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-aha-navy">"${escapeHtml(issue.term)}"</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${badgeStyle}">${sevLabel}</span>
+              </div>
+              <p class="text-[11px] font-semibold text-slate-500 mt-0.5">${escapeHtml(issue.category)}</p>
+              <p class="text-xs text-slate-700 mt-1.5 leading-snug">${escapeHtml(issue.fix)}</p>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    function autoCleanListing() {
+      const fields = ['input-title', 'input-bullets', 'input-desc'];
+      const allTerms = [];
+      POLICY_RULES.forEach(r => r.terms.forEach(t => allTerms.push(t)));
+      allTerms.sort((a, b) => b.length - a.length);
+
+      fields.forEach(id => {
+        const el = document.getElementById(id);
+        let val = el.value;
+        allTerms.forEach(term => {
+          const rx = new RegExp(`\\b${escapeRegExp(term)}\\b`, 'gi');
+          val = val.replace(rx, '');
+        });
+        if (id === 'input-title') val = val.replace(/[!$?]/g, '');
+        val = val.replace(/[ \t]{2,}/g, ' ').replace(/ ,/g, ',').replace(/^[\s—\-:]+/gm, '').trim();
+        el.value = val;
+      });
+      runScan();
+      showToast('Flagged policy terms removed. Review flow before publishing.', 'success');
+    }
+
+    function exportAuditReport() {
+      const report = [
+        'ACCOUNTHEALTHAPPEALS.COM — AMAZON LISTING COMPLIANCE AUDIT',
+        '==========================================================',
+        `Compliance Score: ${document.getElementById('score-value').textContent}/100 (${document.getElementById('score-badge').textContent})`,
+        `Critical: ${document.getElementById('count-critical').textContent} | Warnings: ${document.getElementById('count-warning').textContent} | Hygiene: ${document.getElementById('count-hygiene').textContent}`,
+        'Need reinstatement help? https://accounthealthappeals.com | help@accounthealthappeals.com',
+        '',
+        'TITLE:',
+        document.getElementById('input-title').value || '(empty)',
+        '',
+        'BULLETS:',
+        document.getElementById('input-bullets').value || '(empty)',
+        '',
+        'DESCRIPTION:',
+        document.getElementById('input-desc').value || '(empty)'
+      ].join('\n');
+
+      const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'accounthealthappeals-listing-audit.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Audit report downloaded.', 'success');
+    }
+
+    ['input-title', 'input-bullets', 'input-desc'].forEach(id => {
+      document.getElementById(id).addEventListener('input', runScan);
+    });
+    document.querySelectorAll('.sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = SAMPLES[btn.dataset.sample];
+        if (!s) return;
+        document.getElementById('input-title').value = s.title;
+        document.getElementById('input-bullets').value = s.bullets;
+        document.getElementById('input-desc').value = s.desc;
+        runScan();
+      });
+    });
+    document.getElementById('clear-scanner-btn').addEventListener('click', () => {
+      document.getElementById('input-title').value = '';
+      document.getElementById('input-bullets').value = '';
+      document.getElementById('input-desc').value = '';
+      runScan();
+    });
+    document.getElementById('auto-clean-btn').addEventListener('click', autoCleanListing);
+    document.getElementById('copy-cleaned-btn').addEventListener('click', () => {
+      const combined = `TITLE:\n${document.getElementById('input-title').value}\n\nBULLETS:\n${document.getElementById('input-bullets').value}\n\nDESCRIPTION:\n${document.getElementById('input-desc').value}`;
+      copyText(combined, 'Listing copy copied to clipboard!');
+    });
+    document.getElementById('export-audit-btn').addEventListener('click', exportAuditReport);
+
+    // ==================== FBA CALCULATOR ====================
+    function updateCalculator() {
+      const price = Math.max(0.01, parseFloat(document.getElementById('calc-price').value) || 0);
+      const cogs = Math.max(0, parseFloat(document.getElementById('calc-cogs').value) || 0);
+      const refPct = Math.max(0, parseFloat(document.getElementById('calc-referral').value) || 0);
+      const fba = Math.max(0, parseFloat(document.getElementById('calc-fba').value) || 0);
+      const storage = Math.max(0, parseFloat(document.getElementById('calc-storage').value) || 0);
+      const retPct = Math.max(0, parseFloat(document.getElementById('calc-returns').value) || 0);
+      const acosPct = Math.max(0, parseFloat(document.getElementById('calc-acos').value) || 0);
+      const units = Math.max(1, parseInt(document.getElementById('calc-units').value, 10) || 1);
+
+      document.getElementById('calc-acos-val').textContent = `${acosPct}%`;
+      document.getElementById('calc-units-val').textContent = `${units.toLocaleString()} units`;
+
+      const referralFee = price * (refPct / 100);
+      const adCost = price * (acosPct / 100);
+      const returnCost = (fba + (cogs * 0.35)) * (retPct / 100);
+      const totalAmazonFees = referralFee + fba + storage;
+      const profitBeforeAds = price - cogs - totalAmazonFees - returnCost;
+      const netProfit = profitBeforeAds - adCost;
+
+      const margin = price > 0 ? (netProfit / price) * 100 : 0;
+      const breakEvenAcos = price > 0 ? Math.max(0, (profitBeforeAds / price) * 100) : 0;
+      const roi = cogs > 0 ? (netProfit / cogs) * 100 : 0;
+      const monthlyProfit = netProfit * units;
+      const monthlyRev = price * units;
+
+      const profitEl = document.getElementById('kpi-profit');
+      profitEl.textContent = `${netProfit < 0 ? '-' : ''}$${Math.abs(netProfit).toFixed(2)}`;
+      profitEl.className = `text-2xl font-extrabold mt-1 ${netProfit >= 0 ? 'text-aha-green' : 'text-aha-urgent'}`;
+
+      document.getElementById('kpi-margin').textContent = `${margin.toFixed(1)}%`;
+      document.getElementById('kpi-breakeven').textContent = `${breakEvenAcos.toFixed(1)}%`;
+      document.getElementById('kpi-roi').textContent = `${roi.toFixed(0)}%`;
+
+      document.getElementById('kpi-monthly-profit').textContent = `${monthlyProfit < 0 ? '-' : ''}$${Math.round(Math.abs(monthlyProfit)).toLocaleString()}`;
+      document.getElementById('kpi-monthly-rev').textContent = `$${Math.round(monthlyRev).toLocaleString()}`;
+
+      const ctx = document.getElementById('fba-chart').getContext('2d');
+      const chartData = [
+        Number(cogs.toFixed(2)),
+        Number(totalAmazonFees.toFixed(2)),
+        Number(adCost.toFixed(2)),
+        Number(returnCost.toFixed(2)),
+        Number(Math.max(0, netProfit).toFixed(2))
+      ];
+
+      if (fbaChart) {
+        fbaChart.data.datasets[0].data = chartData;
+        fbaChart.update();
+      } else {
+        fbaChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['COGS', 'Amazon Fees', 'PPC Ads', 'Returns Est.', 'Net Profit'],
+            datasets: [{
+              label: '$ per Unit',
+              data: chartData,
+              backgroundColor: ['#53626e', '#f2a93b', '#0F2740', '#C4472C', '#0d7f5f'],
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, ticks: { callback: v => `$${v}` } } }
+          }
+        });
+      }
+    }
+
+    document.querySelectorAll('.calc-input').forEach(el => el.addEventListener('input', updateCalculator));
+
+    // ==================== POA BUILDER ====================
+    function renderPoaChecklist() {
+      const container = document.getElementById('poa-checklist');
+      container.innerHTML = POA_CHECKLIST_ITEMS.map(item => {
+        const isChecked = !!checkedPoa[item.id];
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl border ${isChecked ? 'bg-aha-greenSoft/70 border-emerald-200' : 'bg-white border-aha-line'} cursor-pointer transition">
+            <input type="checkbox" data-poa-id="${item.id}" ${isChecked ? 'checked' : ''} class="poa-check mt-0.5 w-4 h-4 rounded accent-aha-green" />
+            <span class="text-xs sm:text-sm ${isChecked ? 'text-aha-greenDark line-through' : 'text-slate-700'} leading-snug">${escapeHtml(item.label)}</span>
+          </label>`;
+      }).join('');
+
+      container.querySelectorAll('.poa-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          checkedPoa[cb.dataset.poaId] = cb.checked;
+          try { localStorage.setItem('aha_scanner_poa_checks', JSON.stringify(checkedPoa)); } catch (e) {}
+          renderPoaChecklist();
+        });
+      });
+
+      const done = POA_CHECKLIST_ITEMS.filter(i => checkedPoa[i.id]).length;
+      document.getElementById('poa-progress-text').textContent = `${done} / ${POA_CHECKLIST_ITEMS.length} ready`;
+      document.getElementById('poa-progress-bar').style.width = `${(done / POA_CHECKLIST_ITEMS.length) * 100}%`;
+    }
+
+    function updatePoaOutline() {
+      const type = document.getElementById('poa-type').value;
+      document.getElementById('poa-outline-output').textContent = POA_TEMPLATES[type] || POA_TEMPLATES.restricted;
+    }
+
+    document.getElementById('poa-type').addEventListener('change', updatePoaOutline);
+    document.getElementById('copy-poa-btn').addEventListener('click', () => {
+      copyText(document.getElementById('poa-outline-output').textContent, 'POA outline copied to clipboard!');
+    });
+
+    // ==================== LIVE STRIPE CHECKOUT ====================
+    const modal = document.getElementById('rescue-modal');
+    document.getElementById('open-rescue-btn').addEventListener('click', () => modal.classList.remove('hidden'));
+    document.getElementById('close-rescue-btn').addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
+
+    async function startLiveAhaCheckout(btn) {
+      const productId = btn.dataset.ahaBuy;
+      const fallbackUrl = btn.dataset.ahaFallback || 'https://accounthealthappeals.com/#pricing';
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Opening Stripe...';
+
+      const isSameOrigin = window.location && window.location.hostname && window.location.hostname.includes('accounthealthappeals.com');
+      const endpoint = isSameOrigin ? '/api/checkout' : 'https://accounthealthappeals.com/api/checkout';
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: [{ id: productId, qty: 1 }] })
+        });
+        const data = await res.json();
+        if (res.ok && data && (data.url || data.downloadUrl)) {
+          if (isSameOrigin) {
+            window.location.href = data.url || data.downloadUrl;
+          } else {
+            window.open(data.url || data.downloadUrl, '_blank', 'noopener,noreferrer');
+          }
+          showToast('Live Stripe Checkout opened!', 'success');
+        } else {
+          window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+          showToast('Opened AccountHealthAppeals.com live checkout.', 'info');
+        }
+      } catch (err) {
+        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+        showToast('Opened AccountHealthAppeals.com live checkout.', 'info');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+
+    document.querySelectorAll('.aha-buy-btn').forEach(btn => {
+      btn.addEventListener('click', () => startLiveAhaCheckout(btn));
+    });
+
+    // ==================== PWA INSTALL HANDLER ====================
+    let deferredInstallPrompt = null;
+    const installModal = document.getElementById('install-modal');
+    const nativeInstallBtn = document.getElementById('trigger-native-install-btn');
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (nativeInstallBtn) nativeInstallBtn.classList.remove('hidden');
+    });
+
+    document.getElementById('install-app-btn').addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('App installed! Launch it anytime from your desktop or home screen.', 'success');
+        }
+      } else {
+        installModal.classList.remove('hidden');
+      }
+    });
+
+    if (nativeInstallBtn) {
+      nativeInstallBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installModal.classList.add('hidden');
+      });
+    }
+    document.getElementById('close-install-btn').addEventListener('click', () => installModal.classList.add('hidden'));
+    document.getElementById('done-install-btn').addEventListener('click', () => installModal.classList.add('hidden'));
+    installModal.addEventListener('click', e => { if (e.target === installModal) installModal.classList.add('hidden'); });
+
+    // ==================== INIT ====================
+    if (window.lucide) lucide.createIcons();
+    if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("/scanner-sw.js").catch(() => {})); }
+    document.getElementById('input-title').value = SAMPLES.highRisk.title;
+    document.getElementById('input-bullets').value = SAMPLES.highRisk.bullets;
+    document.getElementById('input-desc').value = SAMPLES.highRisk.desc;
+    runScan();
+    renderPoaChecklist();
+    updatePoaOutline();
+  </script>
+</body>
+</html>

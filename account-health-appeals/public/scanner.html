@@ -512,21 +512,16 @@
 
   <!-- Install App (PWA) Modal -->
   <div id="install-modal" class="fixed inset-0 z-50 hidden bg-aha-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-aha-paper rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-aha-line space-y-4">
+    <div class="bg-aha-paper rounded-2xl max-w-md w-full p-6 shadow-2xl border border-aha-line space-y-4">
       <div class="flex items-start justify-between gap-3">
-        <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-aha-green">Desktop &amp; Mobile App</span>
-          <h2 class="text-xl font-bold text-aha-navy mt-0.5">Install AccountHealthAppeals Scanner</h2>
-        </div>
+        <h2 class="text-lg font-bold text-aha-navy">Save to Your Device</h2>
         <button id="close-install-btn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:text-aha-navy hover:bg-stone-200">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <p class="text-sm text-slate-600">Run the Listing Risk Scanner, FBA Margin Studio, and POA Builder in its own standalone app window—works offline and connects directly to live Stripe checkout.</p>
-      <div class="space-y-2.5 text-xs text-slate-700 bg-white rounded-xl border border-aha-line p-4">
-        <p><strong class="text-aha-navy">Chrome / Edge (Desktop &amp; Android):</strong> Click the install icon in the address bar (or the button below when hosted on accounthealthappeals.com).</p>
-        <p><strong class="text-aha-navy">Safari (iPhone &amp; iPad):</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.</p>
-        <p><strong class="text-aha-navy">Chrome Extension:</strong> Load the included <code class="bg-stone-100 px-1 py-0.5 rounded">chrome-extension/</code> folder via <code class="bg-stone-100 px-1 py-0.5 rounded">chrome://extensions</code> to scan listings right next to Seller Central.</p>
+      <p class="text-sm text-slate-600">Add a shortcut to open the Scanner anytime—no app store needed.</p>
+      <div id="install-steps" class="text-sm text-slate-700 bg-white rounded-xl border border-aha-line p-4">
+        <p>Open your browser menu and select <strong>Add to Home Screen</strong> or <strong>Install App</strong>.</p>
       </div>
       <div class="flex items-center justify-end gap-2">
         <button id="trigger-native-install-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-xs font-bold transition">Install Now</button>
@@ -1111,6 +1106,25 @@
     let deferredInstallPrompt = null;
     const installModal = document.getElementById('install-modal');
     const nativeInstallBtn = document.getElementById('trigger-native-install-btn');
+    const installSteps = document.getElementById('install-steps');
+
+    function updateInstallSteps() {
+      if (!installSteps) return;
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+
+      if (isStandalone) {
+        installSteps.innerHTML = '<p>You\'re already using the saved app.</p>';
+      } else if (isIOS) {
+        installSteps.innerHTML = '<p>Tap the <strong>Share</strong> button in Safari, then tap <strong>Add to Home Screen</strong>.</p>';
+      } else if (isAndroid) {
+        installSteps.innerHTML = '<p>Tap your browser menu (<strong>⋮</strong>), then tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>';
+      } else {
+        installSteps.innerHTML = '<p>Click the <strong>install icon</strong> in your address bar (or open your browser menu and choose <strong>Install App</strong>).</p>';
+      }
+    }
 
     window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault();
@@ -1124,9 +1138,10 @@
         const choice = await deferredInstallPrompt.userChoice;
         deferredInstallPrompt = null;
         if (choice && choice.outcome === 'accepted') {
-          showToast('App installed! Launch it anytime from your desktop or home screen.', 'success');
+          showToast('App saved! Open it anytime from your device.', 'success');
         }
       } else {
+        updateInstallSteps();
         installModal.classList.remove('hidden');
       }
     });

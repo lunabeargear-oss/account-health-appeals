@@ -386,7 +386,7 @@ function enhanceResponse(req, res) {
     return origEnd(buf);
   };
 }
-const NOT_FOUND_HTML = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | AccountHealthAppeals.com</title><style>body{font-family:system-ui,sans-serif;background:#0d3d38;color:#fff;margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}a{color:#9ff0e8}img{width:140px;height:auto}</style></head><body><main><img src="/mascot-stbernard.png" alt="Rescue St. Bernard mascot" width="140" height="207"><h1>Oops &mdash; our rescue pup couldn&rsquo;t find that page.</h1><p>Let&rsquo;s get you back on the trail.</p><p><a href="/">Home</a> &middot; <a href="/decoder">Notice Decoder</a> &middot; <a href="/checklist">Checklist</a> &middot; <a href="/compare">Compare pricing</a></p></main></body></html>`;
+const NOT_FOUND_HTML = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | AccountHealthAppeals.com</title><style>body{font-family:system-ui,sans-serif;background:#0d3d38;color:#fff;margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}a{color:#9ff0e8}img{width:140px;height:auto}</style></head><body><main><img src="/mascot-luna-bear.png" alt="Luna Bear rescue mascot" width="140" height="207"><h1>Oops &mdash; our rescue pup couldn&rsquo;t find that page.</h1><p>Let&rsquo;s get you back on the trail.</p><p><a href="/">Home</a> &middot; <a href="/decoder">Notice Decoder</a> &middot; <a href="/checklist">Checklist</a> &middot; <a href="/compare">Compare pricing</a></p></main></body></html>`;
 
 function sendJson(res, status, payload) {
   const body = JSON.stringify(payload);
@@ -637,7 +637,7 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogT
   <meta property="og:image" content="${SITE_URL}/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Rescue St. Bernard mascot: Amazon account suspended? Get a calm, clear plan to appeal." />
+  <meta property="og:image:alt" content="Luna Bear rescue mascot: Amazon account suspended? Get a calm, clear plan to appeal." />
   <meta property="og:locale" content="en_US" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#12263a" />
@@ -654,7 +654,7 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogT
   <div class="tulum-veil" aria-hidden="true"></div>
   <header>
     <div class="wrap nav">
-      <a href="/" class="brand"><img src="/mascot-stbernard.png" alt="AccountHealthAppeals St. Bernard mascot" width="34" height="34" />AccountHealthAppeals.com</a>
+      <a href="/" class="brand"><img src="/mascot-luna-bear.png" alt="AccountHealthAppeals Luna Bear mascot" width="34" height="34" />AccountHealthAppeals.com</a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/services/amazon-section-3-reinstatement">Section 3</a>
         <a href="/services/amazon-account-health-appeal">Account Health</a>
@@ -1980,8 +1980,8 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  if (pathname === '/mascot-stbernard.png' && isRead) {
-    const imgPath = path.join(PUBLIC_DIR, 'mascot-stbernard.png');
+  if ((pathname === '/mascot-luna-bear.png' || pathname === '/mascot-stbernard.png') && isRead) {
+    const imgPath = path.join(PUBLIC_DIR, 'mascot-luna-bear.png');
     if (fs.existsSync(imgPath)) {
       res.writeHead(200, { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=604800' });
       if (req.method === 'HEAD') return res.end();

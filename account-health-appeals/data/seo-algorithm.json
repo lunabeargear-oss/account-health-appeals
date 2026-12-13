@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "algorithmName": "Organic Gravity Engine (OGE)",
+  "updatedAt": "2026-12-13T18:48:41.929Z",
+  "totalSignalsProcessed": 8,
+  "weights": {
+    "organicVelocity": 0.3,
+    "engagementDepth": 0.2,
+    "conversionPower": 0.25,
+    "competitorGap": 0.15,
+    "freshness": 0.1
+  },
+  "learningHistory": [
+    {
+      "date": "2026-12-03",
+      "event": "Initial calibration from 8-competitor audit (Riverbend, eGrowth Partners, Amazon Sellers Lawyer, AMZ Sellers Attorney, My Amazon Guy, Seller Candy, DAM Law Firm, Got Suspended Clients)",
+      "adjustment": "Prioritized commercial Section 3 / Account Health / Ungating service pages, FAQPage+HowTo schema, and Amazon Seller Forum pain-point clusters."
+    }
+  ],
+  "pages": {
+    "/terms": {
+      "views": 4,
+      "organicViews": 0,
+      "communityViews": 0,
+      "ctaClicks": 0,
+      "checkoutStarts": 0,
+      "leadSubmits": 0,
+      "totalScroll": 0,
+      "scrollSamples": 0,
+      "totalDwellSec": 4,
+      "lastSignalAt": "2026-12-13T18:48:41.929Z",
+      "lastEditedAt": "2026-12-03T00:00:00.000Z",
+      "competitorGapScore": 75
+    }
+  }
+}

@@ -386,7 +386,7 @@ function enhanceResponse(req, res) {
     return origEnd(buf);
   };
 }
-const NOT_FOUND_HTML = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | AccountHealthAppeals.com</title><style>body{font-family:system-ui,sans-serif;background:#0d3d38;color:#fff;margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}a{color:#9ff0e8}img{width:140px;height:auto}</style></head><body><main><img src="/mascot-luna-bear.png" alt="Luna Bear rescue mascot" width="140" height="207"><h1>Oops &mdash; our rescue pup couldn&rsquo;t find that page.</h1><p>Let&rsquo;s get you back on the trail.</p><p><a href="/">Home</a> &middot; <a href="/decoder">Notice Decoder</a> &middot; <a href="/checklist">Checklist</a> &middot; <a href="/compare">Compare pricing</a></p></main></body></html>`;
+const NOT_FOUND_HTML = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | AccountHealthAppeals.com</title><style>body{font-family:system-ui,sans-serif;background:#0d3d38;color:#fff;margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px}a{color:#9ff0e8}img{width:150px;height:150px;object-fit:contain;background:#FBF7EF;border-radius:50%;padding:10px;box-shadow:0 0 0 6px rgba(247,244,238,.18),0 12px 30px rgba(0,0,0,.25)}</style></head><body><main><img src="/mascot-luna-bear.png" alt="Luna Bear rescue mascot" width="140" height="207"><h1>Oops &mdash; our rescue pup couldn&rsquo;t find that page.</h1><p>Let&rsquo;s get you back on the trail.</p><p><a href="/">Home</a> &middot; <a href="/decoder">Notice Decoder</a> &middot; <a href="/checklist">Checklist</a> &middot; <a href="/compare">Compare pricing</a></p></main></body></html>`;
 
 function sendJson(res, status, payload) {
   const body = JSON.stringify(payload);
@@ -505,7 +505,7 @@ const SSR_STYLES = `
   h1,h2,h3{font-family:ui-serif,Georgia,'Iowan Old Style',serif;letter-spacing:-.01em}
   header{background:#12263a}
   .brand{display:inline-flex;align-items:center;gap:10px}
-  .brand img{width:34px;height:34px;border-radius:50%;background:#fff;object-fit:cover;object-position:50% 20%}
+  .brand img{width:42px;height:42px;flex:none;border-radius:50%;background:#FBF7EF;object-fit:contain;padding:3px;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
   .nav-links a{color:#e7eef5}
   .nav-cta{background:#c62828;color:#fff!important}
   .eyebrow{color:#0d7f5f;background:#e3f4ec}

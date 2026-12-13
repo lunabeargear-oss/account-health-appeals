@@ -11,7 +11,7 @@ const PLANS = {
   full: { id: 'svc-section3', name: 'Full Rescue', price: '$999' },
   emergency: { id: 'svc-expedited', name: 'Emergency Rescue', price: '$1,299' },
   ahr: { id: 'svc-ahr', name: 'Account Health & IP Defense', price: '$549' },
-  asin: { id: 'svc-asin', name: 'ASIN Suppression & Buy Box Recovery', price: '$299' },
+  asin: { id: 'svc-asin', name: 'ASIN Suppression & Buy Box Recovery', price: '$549' },
   ungate: { id: 'svc-ungating', name: 'Brand & Category Ungating', price: '$199' }
 };
 
@@ -133,7 +133,7 @@ function renderDecoderPage({ renderLayout, SITE_URL }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebApplication', name: 'Amazon Suspension Notice Decoder', url: `${SITE_URL}/decoder`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any (web browser)', description: 'Free tool that reads pasted Amazon seller notice text in your browser and explains the likely issue, urgency and next steps.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'AccountHealthAppeals.com', url: `${SITE_URL}/` } },
+      { '@type': 'WebApplication', name: 'Amazon Suspension Notice Decoder', url: `${SITE_URL}/decoder`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any (web browser)', description: 'Free tool that reads pasted Amazon seller notice text in your browser and explains the likely issue, urgency and next steps.', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Account Health Appeals', slogan: 'E-Commerce Solutions', url: `${SITE_URL}/`, sameAs: ['https://x.com/AcctHealthApp'] } },
       { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` }, { '@type': 'ListItem', position: 2, name: 'Notice Decoder', item: `${SITE_URL}/decoder` }] }
     ]
@@ -181,7 +181,7 @@ function renderDecoderPage({ renderLayout, SITE_URL }) {
     ${LEAD_JS}
     var D=JSON.parse(document.getElementById('decdata').textContent),R=D.rules,P=D.plans;
     var $=function(s){return document.querySelector(s)};
-    var sel=$('#di');R.forEach(function(r){var o=document.createElement('option');o.textContent=r.name;sel.appendChild(o)});var o2=document.createElement('option');o2.textContent='Something else / not sure';sel.appendChild(o2);
+    var sel=$('#di');R.forEach(function(r){var o=document.createElement('option');o.textContent=r.name;sel.appendChild(o)});var oq=document.createElement('option');oq.textContent='Custom quote';sel.appendChild(oq);var o2=document.createElement('option');o2.textContent='Something else / not sure';sel.appendChild(o2);
     var UNIVERSAL=['Do not open multiple cases for the same issue.','Do not submit a generic copy-and-paste appeal.','Do not edit, invent or backdate documents.','Do not create a new account to sell around the suspension.'];
     function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
     function list(items){var u=el('ul');items.forEach(function(i){u.appendChild(el('li',null,i))});return u}
@@ -232,7 +232,7 @@ function renderDecoderPage({ renderLayout, SITE_URL }) {
     })();
     </script>`;
   return renderLayout({
-    title: 'Free Amazon Suspension Notice Decoder | AccountHealthAppeals',
+    title: 'Free Suspension Notice Decoder',
     description: 'Paste your Amazon suspension or policy notice and get a plain-English explanation, urgency, next steps and what not to do. Free, private, runs in your browser.',
     canonicalPath: '/decoder',
     jsonLd,
@@ -259,7 +259,7 @@ function renderPartnersPage({ renderLayout, SITE_URL }) {
   const body = `${CSS}
     <div class="crumbs"><a href="/">Home</a> &rsaquo; Partners</div>
     <span class="eyebrow">Referral program</span>
-    <h1>Partner with AccountHealthAppeals</h1>
+    <h1>Partner with Account Health Appeals</h1>
     <p class="lead">Your clients trust you when something goes wrong on Amazon. When an account gets suspended, send them to people who have been through it. You earn 10% of collected fees on the first engagement.</p>
     <h2>Who it&rsquo;s for</h2>
     <div class="dec-list">
@@ -299,7 +299,7 @@ function renderPartnersPage({ renderLayout, SITE_URL }) {
     })();
     </script>`;
   return renderLayout({
-    title: 'Partner Referral Program for Amazon Service Providers | AccountHealthAppeals',
+    title: 'Partner Referral Program',
     description: 'Prep centers, Amazon accountants, suppliers and agencies: earn 10% of collected fees on the first engagement when you refer sellers who need account health appeal help.',
     canonicalPath: '/partners',
     jsonLd,
@@ -370,7 +370,7 @@ function renderChecklistPage({ renderLayout, SITE_URL }) {
     })();
     </script>`;
   return renderLayout({
-    title: 'Free Amazon Suspension First-Aid Checklist | AccountHealthAppeals',
+    title: 'Suspension First-Aid Checklist',
     description: 'A free checklist of what to gather and what not to do after an Amazon seller suspension or policy notice. No signup required.',
     canonicalPath: '/checklist',
     jsonLd,

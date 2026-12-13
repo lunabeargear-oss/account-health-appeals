@@ -39,7 +39,7 @@
       "Replace generic feature bullets with intent-mapped benefit statements answering the specific 'best for [use case]' questions buyers type into Rufus.",
       "Seed 8 to 12 detailed Q&A entries on every flagship ASIN covering sizing, compatibility, and real-world scenarios so Rufus can cite verified answers directly."
     ],
-    "relatedProductId": "prod-seo"
+    "relatedProductId": "prod-poa"
   },
   {
     "id": "guide-20",
@@ -67,7 +67,7 @@
       "Verify that the distributor's phone number, physical address, and corporate domain on the invoice header match public business registries and that your buyer block matches Seller Central Legal Entity settings verbatim.",
       "For stalled Health Canada NPN or CPSC compliance cases past 15 business days, attach the official government database extract (e.g., LNHPD 8-digit NPN record) and 6-sided physical label photos showing the registration number on the front panel."
     ],
-    "relatedProductId": "prod-ungate"
+    "relatedProductId": "svc-ungating"
   },
   {
     "id": "guide-16",
@@ -95,7 +95,7 @@
       "To clear Error 5461 or Error 8572, submit your GS1 company prefix certificate (or brand LOA), exact brand capitalization string, and 6-sided real-world packaging photos showing the permanently affixed barcode.",
       "Build your new ASIN listings within 24–96 hours of receiving Error 5461 approval, as temporary catalog-creation windows expire after 96 hours on restricted brands."
     ],
-    "relatedProductId": "prod-ungate"
+    "relatedProductId": "svc-ungating"
   },
   {
     "id": "guide-18",
@@ -109,7 +109,7 @@
       "Verify Apple Pay, Google Pay, and Shop Pay express checkout buttons on a live mobile device across iOS Safari and Android Chrome.",
       "Run a 3-touch abandoned checkout sequence (1 hour: technical/cart link, 24 hours: FAQ/social proof, 72 hours: bundle or incentive offer) to recover 10%–15% of lost checkouts."
     ],
-    "relatedProductId": "prod-seo"
+    "relatedProductId": "prod-poa"
   },
   {
     "id": "guide-13",
@@ -137,7 +137,7 @@
       "For simultaneous High Pricing Error blocks, update Minimum and Maximum price bounds in Manage Inventory and attach manufacturer MSRP or market-comp evidence via Seller Support.",
       "If FBA units remain stranded approaching a compliance deadline, file a formal catalog attribute lock request through Brand Registry or Account Health Support."
     ],
-    "relatedProductId": "prod-ungate"
+    "relatedProductId": "svc-ungating"
   },
   {
     "id": "guide-15",
@@ -151,7 +151,7 @@
       "Compare 30-day forward net cash after holding fees against an immediate 15%–25% price markdown or FBA Outlet deal to clear velocity before the 15th of the month snapshot.",
       "Submit removal orders for sub-margin 271+ day stock prior to the monthly inventory cleanup date and liquidate via secondary wholesale or DTC bundle offers."
     ],
-    "relatedProductId": "prod-dir"
+    "relatedProductId": "prod-poa"
   },
   {
     "id": "guide-1",
@@ -179,7 +179,7 @@
       "Ensure the invoice date is within 180 days and reflects a completed purchase rather than a pro-forma quote.",
       "Cross-check UPC/EAN codes on the invoice against the live Amazon catalog entry before uploading."
     ],
-    "relatedProductId": "prod-ungate"
+    "relatedProductId": "svc-ungating"
   },
   {
     "id": "guide-3",
@@ -207,7 +207,7 @@
       "Confirm the brand name string matches your application capitalization and spacing character for character.",
       "Open a Seller Support case attaching the exact Error 5665 screenshot, brand string, and product photos."
     ],
-    "relatedProductId": "prod-ungate"
+    "relatedProductId": "svc-ungating"
   },
   {
     "id": "guide-5",
@@ -235,7 +235,7 @@
       "Upload a partial-update flat file to restore clean catalog values and lock attributes via Brand Registry.",
       "Verify competitive external pricing and fulfillment metrics (OTDR/VTR) to regain Featured Offer eligibility."
     ],
-    "relatedProductId": "prod-seo"
+    "relatedProductId": "prod-poa"
   },
   {
     "id": "guide-7",
@@ -249,7 +249,7 @@
       "Confirm FDA/labeling requirements, lot numbers, and expiration date formatting on packaging photos.",
       "Submit clean PDF documentation packets with matching SKU, ASIN, and manufacturer contact info."
     ],
-    "relatedProductId": "prod-ungate"
+    "relatedProductId": "svc-ungating"
   },
   {
     "id": "guide-8",
@@ -263,7 +263,7 @@
       "Add internal cross-links between problem guides, collection pages, and flagship SKUs.",
       "Track Google Search Console indexation and organic conversion rate weekly to expand winning clusters."
     ],
-    "relatedProductId": "prod-seo"
+    "relatedProductId": "prod-poa"
   },
   {
     "id": "guide-9",
@@ -277,7 +277,7 @@
       "Display shipping timelines, return policy, and express payment badges directly beside the purchase button.",
       "Deploy automated cart-abandonment, browse-abandonment, and post-purchase replenishment email flows."
     ],
-    "relatedProductId": "prod-seo"
+    "relatedProductId": "prod-poa"
   },
   {
     "id": "guide-10",
@@ -291,7 +291,7 @@
       "Eliminate redirect chains, broken internal 404s, and oversized unoptimized PNG hero assets.",
       "Submit your dynamic XML sitemap to Google Search Console and Bing Webmaster Tools."
     ],
-    "relatedProductId": "prod-seo"
+    "relatedProductId": "prod-poa"
   },
   {
     "id": "guide-11",
@@ -305,7 +305,7 @@
       "Standardize PO, commercial invoice, and Bill of Lading archiving for instant compliance audits.",
       "Calculate true landed unit margin including referral fees, fulfillment, freight, and return reserve."
     ],
-    "relatedProductId": "prod-dir"
+    "relatedProductId": "prod-poa"
   },
   {
     "id": "guide-12",
@@ -319,7 +319,7 @@
       "Maintain version-controlled theme backups so faulty app updates can be rolled back in under 2 minutes.",
       "Log every root cause in a shared runbook to eliminate repeat operational bottlenecks."
     ],
-    "relatedProductId": "prod-dir"
+    "relatedProductId": "prod-poa"
   },
   {
     "id": "guide-22",
@@ -333,7 +333,7 @@
       "Because Amazon retired the legacy Variation Wizard at the end of August 2026, use the 'Add New Variant' workflow or a Category-Specific Inventory Flat File with update_delete set to 'PartialUpdate' to re-bind orphaned child ASINs.",
       "Wait 24 hours after the catalog team clears Error 8541 before pushing title or image updates so automated single-matching locks do not re-trigger."
     ],
-    "relatedProductId": "prod-ungate"
+    "relatedProductId": "svc-ungating"
   },
   {
     "id": "guide-23",
@@ -361,6 +361,6 @@
       "Build programmatic long-tail collection pages targeting buyer-intent use cases ('best [product] for [specific problem]') so organic visitors land on pre-filtered solutions rather than a 500-SKU catalog grid.",
       "Pair every flagship product page and cart drawer with a 1-click essential accessory order bump and verify that abandoned-checkout emails fire independently of marketing opt-in consent leaks."
     ],
-    "relatedProductId": "prod-seo"
+    "relatedProductId": "prod-poa"
   }
 ]

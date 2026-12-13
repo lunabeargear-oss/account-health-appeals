@@ -12,6 +12,34 @@ const SITE_URL = (process.env.SITE_URL || 'https://accounthealthappeals.com').re
 const CANONICAL_HOST = new URL(SITE_URL).host;
 const STRIPE_KEY = process.env.STRIPE_SECRET_KEY || '';
 const PAYPAL_ME_URL = (process.env.PAYPAL_ME_URL || '').replace(/\/$/, '');
+const BRAND_NAME = 'Account Health Appeals';
+const BRAND_TAGLINE = 'E-Commerce Solutions';
+const BRAND_NAVY = '#01265a';
+const X_URL = 'https://x.com/AcctHealthApp';
+const SUPPORT_EMAIL = 'help@accounthealthappeals.com';
+const HOURS_LINE = 'We reply the same business day, usually within a few hours (8 AM–8 PM ET)';
+const QUOTE_CTA = 'Don\u2019t want to be treated like another brick in the wall? Send us your issue and get your own custom quote.';
+
+function fitMeta(text, max) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const window = s.slice(0, max - 1);
+  const sentence = Math.max(window.lastIndexOf('. '), window.lastIndexOf('! '), window.lastIndexOf('? '));
+  if (sentence >= Math.floor(max * 0.45)) return window.slice(0, sentence + 1).trim();
+  const sp = window.lastIndexOf(' ');
+  const cut = sp > Math.floor(max * 0.55) ? window.slice(0, sp) : window;
+  return cut.replace(/[\s,;:–—-]+$/u, '') + '...';
+}
+
+function pageTitle(raw) {
+  const suffix = ' | ' + BRAND_NAME;
+  const base = String(raw || '')
+    .replace(/\s*\|\s*Account\s*Health\s*Appeals(\.com)?\s*$/i, '')
+    .replace(/\s*\|\s*AccountHealthAppeals(\.com)?\s*$/i, '')
+    .trim();
+  if ((base + suffix).length <= 65) return base + suffix;
+  return fitMeta(base, 65 - suffix.length) + suffix;
+}
 
 const DATA_DIR = path.join(__dirname, 'data');
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -37,32 +65,14 @@ const DIGITAL_PRODUCTS = {
     desc: 'Structured Plan of Action templates for Section 3, IP, Authenticity, and ODR suspensions + invoice audit checklist.',
     files: ['Amazon_Reinstatement_POA_Kit.pdf']
   },
-  'prod-ungate': {
-    id: 'prod-ungate',
-    name: 'Brand Ungating Verification Pack',
-    priceCents: 7900,
-    mode: 'payment',
-    billing: 'One-time',
-    desc: 'Authorized distributor vetting checklist, Letter of Authorization (LOA) templates, and invoice compliance specs.',
-    files: ['Brand_Ungating_Verification_Pack.pdf']
-  },
-  'prod-seo': {
-    id: 'prod-seo',
-    name: 'Store SEO & Launch Blueprint',
-    priceCents: 4900,
-    mode: 'payment',
-    billing: 'One-time',
-    desc: 'Technical SEO schema, collection page templates, conversion CRO checklist, and product-page copy formulas.',
-    files: ['Store_SEO_Launch_Blueprint.pdf']
-  },
-    'svc-ungating': {
+  'svc-ungating': {
     id: 'svc-ungating',
     name: 'Amazon Brand & Category Ungating (1 Brand)',
     priceCents: 19900,
     mode: 'payment',
     billing: 'One-time',
-    desc: 'Invoice compliance audit, LOA structure, and Seller Central ungating packet (24-48 hr turnaround).',
-    files: ['Brand_Ungating_Verification_Pack.pdf']
+    desc: 'Invoice compliance audit, LOA structure, and Seller Central ungating packet for one brand (24-48 hr turnaround).',
+    files: []
   },
   'svc-starter': {
     id: 'svc-starter',
@@ -103,7 +113,7 @@ const DIGITAL_PRODUCTS = {
   'svc-asin': {
     id: 'svc-asin',
     name: 'ASIN Suppression & Buy Box Recovery',
-    priceCents: 29900,
+    priceCents: 54900,
     mode: 'payment',
     billing: 'One-time',
     desc: 'Root-cause catalog audit, documentation review and a custom fix-and-appeal submission for suppressed or removed ASINs.',
@@ -125,33 +135,7 @@ const DIGITAL_PRODUCTS = {
     mode: 'payment',
     billing: 'One-time',
     desc: 'Storefront design, technical SEO schema, mobile UX and express checkout setup.',
-    files: ['Store_SEO_Launch_Blueprint.pdf']
-  },
-  'prod-bundle-all': {
-    id: 'prod-bundle-all',
-    name: 'Complete 3-Kit Seller Bundle (Save $48)',
-    priceCents: 14900,
-    mode: 'payment',
-    billing: 'One-time',
-    desc: 'All three commercial PDF playbooks in one download: Amazon Reinstatement & POA Kit, Brand Ungating Verification Pack, and Store SEO & Launch Blueprint.',
-    files: [
-      'Amazon_Reinstatement_POA_Kit.pdf',
-      'Brand_Ungating_Verification_Pack.pdf',
-      'Store_SEO_Launch_Blueprint.pdf'
-    ]
-  },
-  'prod-dir': {
-    id: 'prod-dir',
-    name: 'All-Access Seller Directory',
-    priceCents: 3900,
-    mode: 'subscription',
-    billing: '/month',
-    desc: 'Full access to vetted wholesale suppliers, ungating updates, policy change alerts, and every template in the library.',
-    files: [
-      'Amazon_Reinstatement_POA_Kit.pdf',
-      'Brand_Ungating_Verification_Pack.pdf',
-      'Store_SEO_Launch_Blueprint.pdf'
-    ]
+    files: []
   },
   'sub-ai-pro': {
     id: 'sub-ai-pro',
@@ -159,12 +143,10 @@ const DIGITAL_PRODUCTS = {
     priceCents: 14900,
     mode: 'subscription',
     billing: '/month',
-    desc: 'Self-hosted Amazon Seller MCP Starter Kit (SP-API + Amazon Ads), monthly updated Pro AI skills for ChatGPT, Claude & Gemini, live 1-on-1 setup call, weekly operator Q&A, and priority Account Health desk support. Cancel anytime.',
+    desc: 'Self-hosted Amazon Seller MCP Starter Kit (SP-API + Amazon Ads), monthly updated Pro AI skills for ChatGPT, Claude & Gemini, live 1-on-1 setup call, weekly operator Q&A, priority Account Health desk support, and the DIY POA Kit. Cancel anytime. Refund requests are handled case by case, in good faith.',
     files: [
       'Amazon_Seller_MCP_Starter_Kit.zip',
-      'Amazon_Reinstatement_POA_Kit.pdf',
-      'Brand_Ungating_Verification_Pack.pdf',
-      'Store_SEO_Launch_Blueprint.pdf'
+      'Amazon_Reinstatement_POA_Kit.pdf'
     ]
   }
 };
@@ -172,8 +154,8 @@ const DIGITAL_PRODUCTS = {
 const SERVICE_PAGES = {
   'amazon-section-3-reinstatement': {
     slug: 'amazon-section-3-reinstatement',
-    title: 'Amazon Section 3 Reinstatement & Video Verification Appeal Service',
-    metaDescription: 'Suspended under Amazon BSA Section 3? Get an operator-led root-cause audit, 365-day invoice chain-of-custody review, custom Plan of Action, and video verification prep. Plans: $249, $549, $999, and Emergency $1,299.',
+    title: 'Section 3 Appeal Service',
+    metaDescription: 'Operator-led Section 3 appeal help: root-cause review, invoice audit, a custom Plan of Action, and video verification prep. Plans from $249 to $1,299.',
     eyebrow: 'Amazon Section 3 Specialists • Plans $249, $549, $999, and Emergency $1,299',
     priceRange: '$249 – $1,299',
     turnaround: 'Typically 24–48 hours for the first draft',
@@ -193,8 +175,8 @@ const SERVICE_PAGES = {
   },
   'amazon-account-health-appeal': {
     slug: 'amazon-account-health-appeal',
-    title: 'Amazon Account Health Appeal & 180-Day IP Violation Defense',
-    metaDescription: 'Protect your Amazon Account Health Rating (AHR) and clear IP, trademark, authenticity, and policy violations before hitting Amazon’s 180-day 3-strike deactivation tripwire. Account Health & IP is $549; rescue plans are $249, $549, $999, and Emergency $1,299.',
+    title: 'Account Health & IP Defense',
+    metaDescription: 'Account Health and IP appeal help before a complaint stacks up. Account Health & IP is $549. Rescue plans run from $249 to $1,299.',
     eyebrow: 'Account Health Rating (AHR) & IP Defense • $549',
     priceRange: '$549',
     turnaround: 'Typically 24–48 hours for the first draft',
@@ -213,12 +195,12 @@ const SERVICE_PAGES = {
   },
   'amazon-brand-ungating': {
     slug: 'amazon-brand-ungating',
-    title: 'Amazon Brand & Category Ungating Service ($199/Brand)',
-    metaDescription: 'Get approved to sell gated brands and restricted categories on Amazon (Apparel, Toys, Grocery, Topicals) with vetted distributor invoice audits and Error 5665/5461 fixes ($199/brand or $499/3-pack).',
-    eyebrow: 'Brand & Category Ungating • $199/Brand ($499 / 3-Pack)',
-    priceRange: '$199 / brand ($499 for 3)',
+    title: 'Brand & Category Ungating',
+    metaDescription: 'Invoice and documentation help for gated brands and restricted categories on Amazon. Ungating is $199 per brand.',
+    eyebrow: 'Brand & Category Ungating • $199 per brand',
+    priceRange: '$199 per brand',
     turnaround: 'Typically 24–48 hours for the first draft',
-    relatedProductId: 'prod-ungate',
+    relatedProductId: 'svc-ungating',
     summary: 'Stop burning distributor invoices on auto-rejections. We audit your supplier chain, invoice formatting, quantity thresholds, and Seller Central entity alignment before submission.',
     deliverables: [
       'Pre-submission distributor & invoice audit (180-day freshness, 10+ unit verification, exact Seller Central address/entity match)',
@@ -228,17 +210,17 @@ const SERVICE_PAGES = {
     ],
     faqs: [
       { q: 'Do you sell fake invoices or guarantee brand approval?', a: 'Never. We strictly work with 100% genuine, unaltered invoices from legitimate wholesalers and authorized distributors—and we verify every detail before you submit so you do not trigger a forged-document flag.' },
-      { q: 'What if I want to ungate multiple brands?', a: 'Our 3-Brand Ungating Pack is $499 ($166/brand), or DIY resellers can grab the Brand Ungating Verification Pack PDF for $79.' }
+      { q: 'What if I want to ungate multiple brands?', a: 'Ungating is $199 per brand. Tell us how many brands you need and we confirm the total before any work starts. For a different scope, send your issue and ask for a custom quote.' }
     ]
   },
   'amazon-asin-suppression-recovery': {
     slug: 'amazon-asin-suppression-recovery',
-    title: 'Amazon ASIN Suppression, Buy Box Loss & Flat-File Recovery',
-    metaDescription: 'Fix suppressed Amazon listings, High Pricing Errors, lost Featured Offer (Buy Box), and broken parent-child variations with operator-led flat-file & COSMO/Rufus catalog recovery ($299–$549).',
-    eyebrow: 'ASIN & Buy Box Recovery • $299–$549',
-    priceRange: '$299 – $549',
+    title: 'ASIN & Buy Box Recovery',
+    metaDescription: 'Operator-led help for suppressed listings, lost Buy Box, and broken variations. ASIN and Buy Box recovery is $549.',
+    eyebrow: 'ASIN & Buy Box Recovery • $549',
+    priceRange: '$549',
     turnaround: 'Typically 24–48 hours for the first draft',
-    relatedProductId: 'prod-seo',
+    relatedProductId: 'svc-asin',
     summary: 'Get suppressed revenue-producing ASINs back live and restore Buy Box eligibility using clean Category Listings Report diagnostics, full-update flat files, and COSMO/Rufus semantic alignment.',
     deliverables: [
       'Category Listings Report (CLR) forensic audit to pinpoint hidden missing attributes, browse-node errors, or pricing blocks',
@@ -283,13 +265,13 @@ function escapeHtml(str) {
 
 const ALERT_TO = process.env.ALERT_TO_EMAIL || 'lunabeargear@gmail.com';
 const RESEND_KEY = process.env.RESEND_API_KEY || '';
-const RESEND_FROM = process.env.RESEND_FROM || 'AccountHealthAppeals <onboarding@resend.dev>';
+const RESEND_FROM = process.env.RESEND_FROM || 'Account Health Appeals <onboarding@resend.dev>';
 function oneLine(v, n) { return String(v || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, n); }
 async function sendLeadAlert(lead) {
   if (!RESEND_KEY) return;
   try {
     const text = [
-      'New AccountHealthAppeals.com lead',
+      'New Account Health Appeals lead',
       '',
       'Name: ' + oneLine(lead.name, 120),
       'Email: ' + oneLine(lead.email, 160),
@@ -423,14 +405,21 @@ const SSR_STYLES = `
   :root { --canopy:#0d3b34; --cenote:#0f8b8d; --sand:#faf7f1; --sand2:#f2ebe0; --ink:#17302c; --muted:#4b6460; --border:#d9ccb8; }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0e4a47;color:var(--ink);line-height:1.68;min-height:100vh;display:flex;flex-direction:column;position:relative;isolation:isolate}
-  .tulum-bg{position:fixed;inset:0;z-index:0;background:url('/tulum-bg.jpg') center 40%/cover no-repeat;background-image:image-set(url('/tulum-bg.webp') type('image/webp'),url('/tulum-bg.jpg') type('image/jpeg'));transform:scale(1.01)}
+  .tulum-bg{position:fixed;inset:0;z-index:0;background:#0e4a47}
   .tulum-veil{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(9,42,39,.72) 0%,rgba(242,247,245,.90) 32%,rgba(250,247,241,.95) 100%);pointer-events:none}
   header,main,footer{position:relative;z-index:2}
   a{color:var(--cenote);text-decoration:none} a:hover{text-decoration:underline}
   .wrap{width:min(960px,92vw);margin:0 auto}
   header{background:var(--canopy);color:#fff;border-bottom:1px solid rgba(255,255,255,.14);position:sticky;top:0;z-index:30}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;flex-wrap:wrap}
-  .brand{color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+  .brand{color:#fff;font-weight:800;font-size:1.02rem;letter-spacing:-.01em;text-decoration:none}
+  .brand-text{display:flex;flex-direction:column;line-height:1.05}
+  .brand-text small{font-weight:600;font-size:.68rem;letter-spacing:.03em;color:#d5e2ee}
+  .nav-toggle{display:none;align-items:center;justify-content:center;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:700 .88rem inherit;cursor:pointer}
+  .mob-nav{display:none;background:#011833;border-top:1px solid rgba(255,255,255,.12);padding:8px 4vw 14px}
+  .mob-nav.open{display:grid;gap:2px}
+  .mob-nav a{color:#e6eff7;text-decoration:none;font-weight:700;padding:10px;border-radius:10px}
+  .mob-nav a:hover{background:rgba(255,255,255,.08)}
   .nav-links{display:flex;gap:16px;font-size:.9rem;flex-wrap:wrap;align-items:center}
   .nav-links a{color:#d8f1ee;font-weight:600}
   .nav-cta{background:var(--cenote);color:#fff!important;padding:7px 14px;border-radius:999px;font-weight:700}
@@ -480,12 +469,20 @@ const SSR_STYLES = `
     .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .nav-links a,.btn{min-height:44px;display:inline-flex;align-items:center}
   }
+  @media (max-width:979px){
+    .nav{flex-wrap:nowrap;gap:10px}
+    .nav-links{display:none}
+    .nav-toggle{display:inline-flex;flex:none}
+    .brand{min-width:0}
+    .brand-text{font-size:.92rem}
+  }
+  @media (min-width:980px){
+    .nav-toggle,.mob-nav{display:none!important}
+  }
   @media (max-width:640px){
     body{font-size:16px}
     .wrap{width:92vw}
     .nav{padding:10px 0;gap:10px}
-    .nav-links{gap:8px;width:100%}
-    .nav-links a{font-size:.9rem;padding:8px 10px;min-height:42px;display:inline-flex;align-items:center;background:rgba(255,255,255,.08);border-radius:10px}
     main{padding:22px 0 36px}
     h1{font-size:1.72rem;line-height:1.2}
     h2{font-size:1.3rem}
@@ -499,23 +496,34 @@ const SSR_STYLES = `
   }
 
   /* v3 redesign overrides: cream + navy + rescue-green; red reserved for urgency */
-  :root{--canopy:#12263a;--cenote:#0d7f5f;--sand:#fbf6ee;--sand2:#f3eadb;--ink:#1b2a36;--muted:#53626e;--border:#e3d8c6;--urgent:#c62828}
+  :root{--canopy:#01265a;--cenote:#0d7f5f;--sand:#fbf6ee;--sand2:#f3eadb;--ink:#1b2a36;--muted:#53626e;--border:#e3d8c6;--urgent:#c62828}
   body{background:#fbf6ee;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
   .tulum-bg,.tulum-veil{display:none}
   h1,h2,h3{font-family:ui-serif,Georgia,'Iowan Old Style',serif;letter-spacing:-.01em}
-  header{background:#12263a}
+  header{background:#01265a}
   .brand{display:inline-flex;align-items:center;gap:10px}
-  .brand img{width:42px;height:42px;flex:none;border-radius:50%;background:#FBF7EF;object-fit:contain;padding:3px;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+  .brand img{width:42px;height:42px;flex:none;border-radius:10px;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.45)}
   .nav-links a{color:#e7eef5}
   .nav-cta{background:#c62828;color:#fff!important}
   .eyebrow{color:#0d7f5f;background:#e3f4ec}
   .trust-bar{background:#e3f4ec;border-color:#bfe3d1;color:#12263a}
-  .cta-box{background:linear-gradient(135deg,#12263a,#1c3a55)}
+  .cta-box{background:linear-gradient(135deg,#01265a,#0a3d78)}
   .btn-primary{background:#0d7f5f} .btn-primary:hover{background:#0a664c}
-  th{background:#12263a} footer{background:#12263a}
+  th{background:#01265a} footer{background:#01265a}
   .highlight-row td{background:#e3f4ec!important}
-  .step-num{background:#12263a}
-  .ssr-mobile-bar{background:rgba(18,38,58,.97)} .ssr-mb-p{background:#c62828}
+  .step-num{background:#01265a}
+  .ssr-mobile-bar{background:rgba(1,38,90,.97)} .ssr-mb-p{background:#c62828}
+  .quote-end{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px;margin-top:8px}
+  @media (max-width:700px){
+    .table-wrap{overflow:visible;border:none;background:transparent}
+    .table-wrap table{min-width:0;display:block}
+    .table-wrap thead{display:none}
+    .table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:auto}
+    .table-wrap tr{margin:0 0 12px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff}
+    .table-wrap tr.highlight-row{border-color:#0d7f5f}
+    .table-wrap td{border:none;padding:8px 14px}
+    .table-wrap td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#53626e}
+  }
   a:focus-visible,button:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
 
   .tldr{background:#fff6f3;border:1px solid #e8c4b8;border-radius:16px;padding:18px 20px;margin:0 0 22px}
@@ -582,16 +590,18 @@ function paySheetHtml(paypalMeUrl) {
       <button type="button" class="btn btn-primary" data-buy="svc-plus">Rescue Plus — $549</button>
       <button type="button" class="btn btn-primary" data-buy="svc-starter">Rescue Starter — $249</button>
       <button type="button" class="btn btn-ghost" data-buy="svc-ahr">Account Health &amp; IP — $549</button>
-      <button type="button" class="btn btn-ghost" data-buy="svc-asin">ASIN / Buy Box — $299</button>
+      <button type="button" class="btn btn-ghost" data-buy="svc-asin">ASIN / Buy Box — $549</button>
       <button type="button" class="btn btn-ghost" data-buy="svc-ungating">Ungating (1 brand) — $199</button>
+      <button type="button" class="btn btn-ghost" data-buy="prod-poa">DIY POA Kit — $69</button>
     </div>
     ${paypal}
-    <p class="pay-note"><a href="/terms#refunds">Refunds &amp; terms</a> · <a href="/#review" data-close-pay>Or send a free case review</a></p>
+    <p class="pay-note">${QUOTE_CTA.replace('Send us your issue and get your own custom quote.', '<a href="/#review" data-close-pay>Send us your issue and get your own custom quote.</a>')}</p>
+    <p class="pay-note"><a href="/terms#refunds">Refunds &amp; terms</a></p>
   </div>
 </div>
 <div class="ssr-sticky">
   <button type="button" class="btn btn-urgent" data-open-pay>Get help now</button>
-  <a class="quiet" href="/#review">Free case review</a>
+  <a class="quiet" href="/#review">Custom quote</a>
 </div>`;
 }
 
@@ -611,7 +621,7 @@ function payButtonsForService(slug) {
       ['svc-ungating', 'Ungating (1 brand) — $199']
     ],
     'amazon-asin-suppression-recovery': [
-      ['svc-asin', 'ASIN / Buy Box — $299'],
+      ['svc-asin', 'ASIN / Buy Box — $549'],
       ['svc-ahr', 'Account Health & IP — $549']
     ]
   };
@@ -619,43 +629,31 @@ function payButtonsForService(slug) {
   return rows.map(([id, label]) => `<button type="button" class="btn btn-urgent" data-buy="${id}">${label}</button>`).join('');
 }
 
-function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogType = 'article' }) {
+function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogType = 'article', robots = 'index, follow, max-image-preview:large, max-snippet:-1' }) {
   const canonicalUrl = `${SITE_URL}${canonicalPath}`;
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(title)}</title>
-  <meta name="description" content="${escapeHtml(description)}" />
-  <link rel="canonical" href="${canonicalUrl}" />
-  <meta property="og:site_name" content="AccountHealthAppeals.com — E-commerce Solutions" />
-  <meta property="og:title" content="${escapeHtml(title)}" />
-  <meta property="og:description" content="${escapeHtml(description)}" />
-  <meta property="og:type" content="${ogType}" />
-  <meta property="og:url" content="${canonicalUrl}" />
-  <meta property="og:image" content="${SITE_URL}/og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Luna Bear rescue mascot: Amazon account suspended? Get a calm, clear plan to appeal." />
-  <meta property="og:locale" content="en_US" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#12263a" />
-  <meta name="twitter:image" content="${SITE_URL}/og-image.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${escapeHtml(title)}" />
-  <meta name="twitter:description" content="${escapeHtml(description)}" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-  <style>${SSR_STYLES}</style>
-</head>
-<body>
-  <div class="tulum-bg" aria-hidden="true"></div>
-  <div class="tulum-veil" aria-hidden="true"></div>
-  <header>
-    <div class="wrap nav">
-      <a href="/" class="brand"><img src="/mascot-luna-bear.png" alt="AccountHealthAppeals Luna Bear mascot" width="34" height="34" />AccountHealthAppeals.com</a>
-      <nav class="nav-links" aria-label="Primary">
+  const safeTitle = pageTitle(title);
+  const safeDesc = fitMeta(description, 160);
+  const ld = jsonLd && typeof jsonLd === 'object' ? JSON.parse(JSON.stringify(jsonLd)) : { '@context': 'https://schema.org', '@type': 'WebPage', name: safeTitle };
+  const org = {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: BRAND_NAME,
+    slogan: BRAND_TAGLINE,
+    url: `${SITE_URL}/`,
+    email: SUPPORT_EMAIL,
+    logo: `${SITE_URL}/icons/icon-512.png`,
+    sameAs: [X_URL]
+  };
+  let ldOut;
+  if (Array.isArray(ld['@graph'])) {
+    ld['@graph'].push(org);
+    ldOut = ld;
+  } else {
+    const page = { ...ld };
+    delete page['@context'];
+    ldOut = { '@context': 'https://schema.org', '@graph': [org, page] };
+  }
+  const navLinks = `
         <a href="/services/amazon-section-3-reinstatement">Section 3</a>
         <a href="/services/amazon-account-health-appeal">Account Health</a>
         <a href="/services/amazon-brand-ungating">Ungating</a>
@@ -663,17 +661,60 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogT
         <a href="/ai-hub">Free AI Hub</a>
         <a href="/decoder">Free Decoder</a>
         <a href="/blog">Blog</a>
-        <a href="/compare">Compare</a>
+        <a href="/compare">Compare</a>`;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(safeTitle)}</title>
+  <meta name="description" content="${escapeHtml(safeDesc)}" />
+  <link rel="canonical" href="${canonicalUrl}" />
+  <meta property="og:site_name" content="${escapeHtml(BRAND_NAME)}" />
+  <meta property="og:title" content="${escapeHtml(safeTitle)}" />
+  <meta property="og:description" content="${escapeHtml(safeDesc)}" />
+  <meta property="og:type" content="${ogType}" />
+  <meta property="og:url" content="${canonicalUrl}" />
+  <meta property="og:image" content="${SITE_URL}/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Account Health Appeals: a navy shield in a stone arch over a wooden door with a key." />
+  <meta property="og:locale" content="en_US" />
+  <meta name="robots" content="${escapeHtml(robots)}" />
+  <meta name="theme-color" content="${BRAND_NAVY}" />
+  <meta name="twitter:image" content="${SITE_URL}/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtml(safeTitle)}" />
+  <meta name="twitter:description" content="${escapeHtml(safeDesc)}" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json">${JSON.stringify(ldOut)}</script>
+  <style>${SSR_STYLES}</style>
+</head>
+<body>
+  <div class="tulum-bg" aria-hidden="true"></div>
+  <div class="tulum-veil" aria-hidden="true"></div>
+  <header>
+    <div class="wrap nav">
+      <a href="/" class="brand"><img src="/icons/icon-192.png" alt="" width="42" height="42" /><span class="brand-text">${BRAND_NAME}<small>${BRAND_TAGLINE}</small></span></a>
+      <nav class="nav-links" aria-label="Primary">${navLinks}
         <a href="/#review" class="nav-cta">Free case review</a>
       </nav>
+      <button type="button" class="nav-toggle" id="mobNavBtn" aria-expanded="false" aria-controls="mobNav">Menu</button>
     </div>
+    <nav class="mob-nav" id="mobNav" aria-label="Mobile">${navLinks}
+      <a href="/#review">Free case review</a>
+      <a href="/scanner">Listing Scanner</a>
+    </nav>
   </header>
   <main><div class="wrap">${bodyHtml}</div></main>
   <footer>
     <div class="wrap footer-flex">
-      <div><strong>AccountHealthAppeals.com (E-commerce Solutions)</strong> · 27 Combined Years on Amazon · Email: <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a><br/>Independent E-Commerce Consultants · Not affiliated with Amazon.com, Inc.</div>
+      <div><strong>${BRAND_NAME}</strong> · ${BRAND_TAGLINE}<br/>${HOURS_LINE}<br/>Email: <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a> · <a href="${X_URL}" rel="noopener noreferrer">X @AcctHealthApp</a><br/>Independent consultants · Not affiliated with Amazon.com, Inc.</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap">
         <a href="/">Home</a>
+        <a href="/#review">Free case review</a>
         <a href="/blog">Blog</a>
         <a href="/compare">Compare</a>
         <a href="/ai-hub">Free AI Hub</a>
@@ -691,18 +732,40 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogT
   </footer>
   ${paySheetHtml(PAYPAL_ME_URL)}
   <script src="/pay.js" defer></script>
+  <script>
+  (function(){
+    var b=document.getElementById('mobNavBtn'), n=document.getElementById('mobNav');
+    if(!b||!n)return;
+    b.addEventListener('click',function(){
+      var open=n.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+  </script>
   ${SSR_BEACON}
 </body>
 </html>`;
 }
 
 
+function notFoundPage() {
+  return renderLayout({
+    title: 'Page not found',
+    description: 'That page is not on Account Health Appeals.',
+    canonicalPath: '/',
+    robots: 'noindex',
+    ogType: 'website',
+    jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Page not found' },
+    bodyHtml: '<h1>Page not found</h1><p class="lead">That link does not go anywhere.</p><p><a href="/">Home</a> · <a href="/#review">Send us your issue for a custom quote</a> · <a href="/decoder">Notice Decoder</a> · <a href="/compare">Compare pricing</a></p>'
+  });
+}
+
 function renderPrivacyPage() {
   const bodyHtml = `
     <div class="crumbs"><a href="/">Home</a> &rsaquo; Privacy</div>
     <h1>Privacy</h1>
     <div class="card">
-      <p>AccountHealthAppeals.com is operated by Luna Bear, LLC, New Bedford, Massachusetts. Contact: <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a>.</p>
+      <p>Account Health Appeals is operated by Luna Bear, LLC, New Bedford, Massachusetts. Contact: <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a>.</p>
       <p><strong>What we collect.</strong> If you send a case review or partner inquiry, we collect the name, email, and case details you submit, plus basic technical data such as your IP address and browser for security and spam prevention. If you pay, Stripe collects your payment details on Stripe Checkout. We do not store full card numbers on our servers.</p>
       <p><strong>How we use it.</strong> We use your information to reply to your case, deliver the service you bought, send transactional messages, and keep a record of the work. We do not sell your information.</p>
       <p><strong>Payments.</strong> Payments are processed by Stripe, Inc. Stripe’s privacy policy applies to data they collect at checkout.</p>
@@ -710,8 +773,8 @@ function renderPrivacyPage() {
       <p><strong>Contact / requests.</strong> Email <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a> to ask what we hold, or to request a correction or deletion.</p>
     </div>`;
   return renderLayout({
-    title: 'Privacy | AccountHealthAppeals.com',
-    description: 'How AccountHealthAppeals.com collects, uses, and retains information, including Stripe payments and case documents.',
+    title: 'Privacy',
+    description: 'How Account Health Appeals collects, uses, and retains information, including Stripe payments and case documents.',
     canonicalPath: '/privacy',
     jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Privacy', url: `${SITE_URL}/privacy` },
     bodyHtml,
@@ -725,9 +788,9 @@ function renderTermsPage() {
     <h1>Terms, Refund Policy &amp; Disclaimers</h1>
     <div class="card">
       <p>These terms apply to purchases made on or after December 5, 2026. Earlier purchases keep the terms that applied when they were bought.</p>
-      <p><strong>Who we are.</strong> AccountHealthAppeals.com is operated by Luna Bear, LLC, New Bedford, Massachusetts. Contact: <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a>.</p>
+      <p><strong>Who we are.</strong> Account Health Appeals is operated by Luna Bear, LLC, New Bedford, Massachusetts. Contact: <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a>.</p>
       <p><strong>Who does the work.</strong> Lee Garr &amp; team reviews every Plan of Action before it is delivered. Drafts are prepared by our team using AI-assisted research.</p>
-      <p><strong>No platform affiliation:</strong> AccountHealthAppeals.com is an independent e-commerce consultancy. We are not affiliated with, endorsed by, or connected to Amazon.com, Inc., Shopify Inc., Squarespace, Inc., eBay Inc., or Walmart Inc. Amazon, Amazon.com, Seller Central, and related marks are trademarks of Amazon.com, Inc. or its affiliates. We are not affiliated with Amazon.</p>
+      <p><strong>No platform affiliation:</strong> Account Health Appeals (E-Commerce Solutions) is an independent consultancy. We are not affiliated with, endorsed by, or connected to Amazon.com, Inc., Shopify Inc., Squarespace, Inc., eBay Inc., or Walmart Inc. Amazon, Amazon.com, Seller Central, and related marks are trademarks of Amazon.com, Inc. or its affiliates. We are not affiliated with Amazon.</p>
       <p><strong>No promised outcomes, not legal advice:</strong> Marketplace approvals, rankings, and reinstatements depend on third-party platform reviews and genuine documentation. Amazon makes the final decision. Our services are operational and educational, not legal representation, psychotherapy, or counseling.</p>
       <p><strong>Turnaround and revisions</strong> (for new purchases on or after December 5, 2026):</p>
       <ul>
@@ -743,8 +806,8 @@ function renderTermsPage() {
       <p><strong>Contact:</strong> <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a></p>
     </div>`;
   return renderLayout({
-    title: 'Terms, Refunds & Disclaimers | AccountHealthAppeals.com',
-    description: 'Terms, refund policy and disclaimers for AccountHealthAppeals.com. Independent consultancy, not affiliated with Amazon, no guarantee of reinstatement.',
+    title: 'Terms and Refunds',
+    description: 'Terms, refunds, and disclaimers for Account Health Appeals. Independent consultancy. No guarantee of reinstatement.',
     canonicalPath: '/terms',
     jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Terms & Disclaimers', url: `${SITE_URL}/terms` },
     bodyHtml,
@@ -762,7 +825,7 @@ function renderDownloadsPage(itemIds, verifiedMode, sessionId) {
       });
     }
   });
-  const list = uniqueFiles.length ? uniqueFiles : Array.from(ALLOWED_PDFS);
+  const list = uniqueFiles;
 
   const isAiPro = itemIds.includes('sub-ai-pro');
   const bodyHtml = `
@@ -770,7 +833,7 @@ function renderDownloadsPage(itemIds, verifiedMode, sessionId) {
       <span class="eyebrow">${verifiedMode === 'stripe' ? 'Payment Verified · Instant Access' : 'Instant Playbook Access · Support via help@accounthealthappeals.com'}</span>
       <h1>Thank you. Your downloads are ready</h1>
       <p class="lead">${isAiPro
-        ? 'Welcome to Amazon AI Command Center Pro! Download your self-hosted Amazon Seller MCP Starter Kit and all three commercial playbooks below, then email <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a> with your preferred times so we can book your live 1-on-1 setup call.'
+        ? 'Welcome to Amazon AI Command Center Pro. Download your self-hosted Amazon Seller MCP Starter Kit and the DIY POA Kit below, then email <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a> with your preferred times so we can book your live 1-on-1 setup call.'
         : 'Download your files below. If you bought a rescue service, please email your suspension notice to <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a> (never include passwords) so we can start your case.'}</p>
       <div style="display:grid;gap:12px">
         ${list.map(f => {
@@ -788,8 +851,8 @@ function renderDownloadsPage(itemIds, verifiedMode, sessionId) {
     </div>`;
 
   return renderLayout({
-    title: 'Your Digital Downloads | AccountHealthAppeals.com',
-    description: 'Instant download portal for AccountHealthAppeals.com PDF playbooks.',
+    title: 'Your Downloads',
+    description: 'Download page for Account Health Appeals files after checkout.',
     canonicalPath: '/downloads',
     jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Digital Downloads' },
     bodyHtml,
@@ -797,9 +860,37 @@ function renderDownloadsPage(itemIds, verifiedMode, sessionId) {
   });
 }
 
+const SERVICE_GUIDE_SLUGS = {
+  'amazon-section-3-reinstatement': [
+    'amazon-section-3-reinstatement-plan-of-action',
+    'amazon-section-3-video-verification-interview-prep',
+    'amazon-related-account-suspension-section-3-separation-proof'
+  ],
+  'amazon-account-health-appeal': [
+    'amazon-ahr-violation-removal-playbook',
+    'amazon-180-day-3-strike-ip-violation-brand-registry-reseller-role',
+    'amazon-inauthentic-complaint-supply-chain-audit'
+  ],
+  'amazon-brand-ungating': [
+    'amazon-brand-ungating-invoice-requirements',
+    'amazon-error-5665-brand-name-approval',
+    'amazon-restricted-category-approval-checklist'
+  ],
+  'amazon-asin-suppression-recovery': [
+    'amazon-asin-suppression-buy-box-recovery',
+    'amazon-buy-box-suppressed-higher-than-average-price-new-seller-rotation',
+    'amazon-error-8541-brand-name-change-variation-flat-file-fix'
+  ]
+};
+
+function guidesForService(slug, allGuides) {
+  const bySlug = new Map(allGuides.map(g => [g.slug, g]));
+  return (SERVICE_GUIDE_SLUGS[slug] || []).map(s => bySlug.get(s)).filter(Boolean).slice(0, 3);
+}
+
 function renderServicePage(svc, allGuides) {
   const prod = DIGITAL_PRODUCTS[svc.relatedProductId] || DIGITAL_PRODUCTS['prod-poa'];
-  const relatedGuides = allGuides.slice(0, 3);
+  const relatedGuides = guidesForService(svc.slug, allGuides);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -807,7 +898,7 @@ function renderServicePage(svc, allGuides) {
         '@type': 'Service',
         name: svc.title,
         description: svc.metaDescription,
-        provider: { '@type': 'ProfessionalService', name: 'AccountHealthAppeals.com — E-commerce Solutions', url: SITE_URL, email: 'help@accounthealthappeals.com' },
+        provider: { '@type': 'ProfessionalService', name: BRAND_NAME, slogan: BRAND_TAGLINE, url: SITE_URL, email: SUPPORT_EMAIL, sameAs: [X_URL] },
         areaServed: 'US'
       },
       {
@@ -860,7 +951,12 @@ function renderServicePage(svc, allGuides) {
     <h2>Related Free Operator Guides</h2>
     <div class="grid">
       ${relatedGuides.map(g => `<a href="/guides/${encodeURIComponent(g.slug)}" class="card" style="margin-bottom:0;display:block"><h3>${escapeHtml(g.title)}</h3><p style="font-size:.88rem;color:var(--muted);margin-bottom:8px">${escapeHtml(g.summary.slice(0, 120))}...</p><strong style="font-size:.85rem">Read Guide &rarr;</strong></a>`).join('')}
-    </div>`;
+    </div>
+    <section class="quote-end">
+      <h2>${escapeHtml(QUOTE_CTA)}</h2>
+      <p><a class="btn btn-primary" href="/#review">Send us your issue - get a custom quote</a></p>
+      <p style="margin-bottom:0">Or email <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a> for a custom quote.</p>
+    </section>`;
 
   return renderLayout({
     title: `${svc.title} | AccountHealthAppeals.com`,
@@ -875,7 +971,7 @@ function renderComparePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'Amazon Account Health & Reinstatement Service Pricing Comparison (2026–2027)',
+    name: 'Amazon appeal pricing comparison',
     url: `${SITE_URL}/compare`,
     description: 'Transparent side-by-side comparison of Amazon suspension appeal pricing, turnaround times, and service models.'
   };
@@ -889,7 +985,7 @@ function renderComparePage() {
       <h2>Don’t get burned</h2>
       <p>Be careful with anyone who “guarantees” reinstatement, charges thousands upfront before reading the case, pressures you to pay today, or asks for your Seller Central password. Start with our free Notice Decoder and checklist. Pay only if you want us to write it, at flat, upfront prices.</p>
     </div>
-    <div style="overflow-x:auto;margin-bottom:24px">
+    <div style="margin-bottom:24px">
       <div class="table-wrap"><table>
         <thead>
           <tr>
@@ -902,11 +998,11 @@ function renderComparePage() {
         </thead>
         <tbody>
           <tr class="highlight-row">
-            <td><strong>AccountHealthAppeals.com</strong></td>
+            <td><strong>Account Health Appeals</strong></td>
             <td>Operator-led (27 yrs on Amazon combined; 43 yrs eBay combined)</td>
             <td>$249 Starter · $549 Plus · $999 Full · $1,299 Emergency</td>
-            <td>$199/brand ungating · $299–$549 ASIN</td>
-            <td>26 Free Guides + Calculators + $49–$79 PDF Kits</td>
+            <td>$199/brand ungating · $549 ASIN &amp; Buy Box</td>
+            <td>26 free guides, calculators, and a $69 DIY POA Kit</td>
           </tr>
         <tr>
           <td>Exclusiva Inc</td>
@@ -992,17 +1088,27 @@ function renderComparePage() {
     <div class="cta-box">
       <div style="max-width:560px">
         <h3 style="color:#fff;font-size:1.3rem;margin-bottom:6px">Ready for calm, direct help from real Amazon operators?</h3>
-        <p>Start with our free calculators, grab a $49–$79 DIY kit, or talk directly with Lee Garr &amp; Team.</p>
+        <p>Start with the free tools, the $69 DIY POA Kit, or a custom quote from Lee Garr &amp; Team.</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a href="/#pricing" class="btn btn-primary">See Prices &amp; Start</a>
         <a href="/blog/amazon-reinstatement-service-pricing-comparison-2026" class="btn btn-ghost">Read Full Breakdown</a>
       </div>
-    </div>`;
+    </div>
+    <script>
+    (function(){
+      document.querySelectorAll('.table-wrap table').forEach(function(table){
+        var heads=[].map.call(table.querySelectorAll('th'),function(th){return th.textContent.trim()});
+        table.querySelectorAll('tbody tr').forEach(function(tr){
+          [].forEach.call(tr.children,function(td,i){td.setAttribute('data-label',heads[i]||'')});
+        });
+      });
+    })();
+    </script>`;
 
   return renderLayout({
-    title: 'Amazon Reinstatement Service Pricing Comparison (2026–2027) | AccountHealthAppeals.com',
-    description: 'Compare published Amazon suspension appeal pricing across AccountHealthAppeals.com, Exclusiva, ListingAudit, Seller Pickle and Motion Trust Digital.',
+    title: 'Appeal Pricing Comparison',
+    description: 'Compare published Amazon appeal prices, including Account Health Appeals plans from $69 to $1,299.',
     canonicalPath: '/compare',
     jsonLd,
     bodyHtml
@@ -1099,7 +1205,7 @@ function leadMagnetHtml(sourcePath, shareTitle, shareUrl) {
       <form class="aha-lead-magnet-form" data-source="${safeSrc}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end">
         <div>
           <label style="display:block;font-size:.82rem;font-weight:700;margin-bottom:4px">Email Address</label>
-          <input type="email" name="email" required placeholder="you@yourbrand.com" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #cbd8d2;font-size:.92rem;background:#fff" />
+          <input type="email" name="email" required placeholder="Your email" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #cbd8d2;font-size:.92rem;background:#fff" />
         </div>
         <div>
           <label style="display:block;font-size:.82rem;font-weight:700;margin-bottom:4px">#1 Store Focus</label>
@@ -1165,7 +1271,7 @@ function renderBlogIndex(posts) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'AccountHealthAppeals.com Blog',
+    name: BRAND_NAME + ' Blog',
     url: `${SITE_URL}/blog`,
     description: 'Short, practical guides on Amazon account appeals, staying safe during a suspension, reducing losses, and diversifying beyond a single sales channel.'
   };
@@ -1192,8 +1298,8 @@ function renderBlogIndex(posts) {
     ${rest.length ? `<h2>More articles</h2><div class="grid">${rest.map(card).join('')}</div>` : ''}`;
 
   return renderLayout({
-    title: 'Amazon Account Health & Section 3 Appeal Blog | AccountHealthAppeals.com',
-    description: 'In-depth Amazon reinstatement, Account Health Rating (AHR), brand ungating, and e-commerce SEO articles from 27-year Amazon operators.',
+    title: 'Amazon Appeal Blog',
+    description: 'Practical Amazon appeal, Account Health, and ungating articles. We never promise reinstatement.',
     canonicalPath: '/blog',
     jsonLd,
     bodyHtml
@@ -1212,7 +1318,7 @@ function renderBlogPost(post, allPosts) {
         datePublished: post.publishedAt,
         dateModified: post.updatedAt || post.publishedAt,
         author: { '@type': 'Organization', name: post.author },
-        publisher: { '@type': 'Organization', name: 'AccountHealthAppeals.com — E-commerce Solutions', url: SITE_URL },
+        publisher: { '@type': 'Organization', name: BRAND_NAME, slogan: BRAND_TAGLINE, url: SITE_URL, sameAs: [X_URL] },
         mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`
       },
       {
@@ -1279,7 +1385,9 @@ function renderBlogPost(post, allPosts) {
 }
 
 function renderGuidePage(guide, allGuides) {
-  const prod = DIGITAL_PRODUCTS[guide.relatedProductId] || DIGITAL_PRODUCTS['prod-poa'];
+  const mappedId = { 'prod-ungate': 'svc-ungating', 'prod-seo': 'prod-poa', 'prod-dir': 'prod-poa', 'prod-bundle-all': 'prod-poa' }[guide.relatedProductId] || guide.relatedProductId;
+  const prod = DIGITAL_PRODUCTS[mappedId] || DIGITAL_PRODUCTS['prod-poa'];
+  const priceLabel = '$' + Math.round(prod.priceCents / 100).toLocaleString('en-US') + (prod.mode === 'subscription' ? '/mo' : '');
   const canonicalPath = `/guides/${encodeURIComponent(guide.slug)}`;
   const related = allGuides.filter(g => g.slug !== guide.slug && g.category === guide.category).slice(0, 3);
 
@@ -1312,7 +1420,7 @@ function renderGuidePage(guide, allGuides) {
     <span class="eyebrow">${escapeHtml(guide.category)}</span>
     <h1>${escapeHtml(guide.title)}</h1>
     <p class="lead">${escapeHtml(guide.summary)}</p>
-    <div class="trust-bar"><strong>Operator-Verified Playbook:</strong> Written by E-commerce Solutions (27 combined years on Amazon). Need hands-on help? <a href="/services/amazon-section-3-reinstatement">Section 3 Appeals</a> · <a href="/services/amazon-account-health-appeal">Account Health</a> · <a href="/services/amazon-brand-ungating">Brand Ungating ($199)</a>.</div>
+    <div class="trust-bar"><strong>Operator-verified playbook:</strong> Written by ${BRAND_NAME}, ${BRAND_TAGLINE} (27 combined years on Amazon). Need hands-on help? <a href="/services/amazon-section-3-reinstatement">Section 3 appeals</a> · <a href="/services/amazon-account-health-appeal">Account Health</a> · <a href="/services/amazon-brand-ungating">Brand ungating ($199 per brand)</a>.</div>
     <section class="card">
       <h2 style="margin-top:0">Step-by-Step Resolution Checklist</h2>
       <ol class="steps">
@@ -1322,12 +1430,12 @@ function renderGuidePage(guide, allGuides) {
     ${leadMagnetHtml(canonicalPath, guide.title, `${SITE_URL}${canonicalPath}`)}
     <section class="cta-box">
       <div style="max-width:560px">
-        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#8be4e0;font-weight:700">Recommended Digital Kit</div>
-        <h3 style="color:#fff;font-size:1.3rem;margin:4px 0">${escapeHtml(prod.name)} — $${Math.round(prod.priceCents / 100)}${prod.mode === 'subscription' ? '/mo' : ''}</h3>
+        <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#8be4e0;font-weight:700">If you want help with this</div>
+        <h3 style="color:#fff;font-size:1.3rem;margin:4px 0">${escapeHtml(prod.name)} — ${priceLabel}</h3>
         <p>${escapeHtml(prod.desc)}</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button id="buyNowBtn" type="button" class="btn btn-primary">Buy Digital Kit</button>
+        <button id="buyNowBtn" type="button" class="btn btn-primary">Checkout — ${priceLabel}</button>
         <a href="/#pricing" class="btn btn-ghost">Get Help With Your Case</a>
       </div>
     </section>
@@ -1350,10 +1458,10 @@ function renderGuidePage(guide, allGuides) {
           const data = await res.json();
           if (data.url) window.location.href = data.url;
           else if (data.downloadUrl) window.location.href = data.downloadUrl;
-          else { btn.disabled = false; btn.textContent = 'Buy Digital Kit'; }
+          else { btn.disabled = false; btn.textContent = 'Checkout — ${priceLabel}'; }
         } catch {
           btn.disabled = false;
-          btn.textContent = 'Buy Digital Kit';
+          btn.textContent = 'Checkout — ${priceLabel}';
         }
       });
     </script>`;
@@ -1440,7 +1548,7 @@ const server = http.createServer(async (req, res) => {
   }
   const pathname = pathnameRaw;
   const lowerPath = pathname.toLowerCase();
-  const KNOWN_LOWER = new Set(['/ai-hub','/ai-accelerator','/scanner','/decoder','/partners','/terms','/privacy','/compare','/blog','/checklist','/sitemap.xml','/robots.txt','/llms.txt','/rss.xml','/refund','/refunds','/pricing','/about']);
+  const KNOWN_LOWER = new Set(['/ai-hub','/ai-accelerator','/scanner','/decoder','/partners','/terms','/privacy','/compare','/blog','/checklist','/sitemap.xml','/robots.txt','/llms.txt','/rss.xml','/refund','/refunds','/pricing','/about','/contact','/faq']);
   const serviceSlug = pathname.startsWith('/services/') ? pathname.slice(10).toLowerCase() : '';
   if (pathname !== lowerPath && (KNOWN_LOWER.has(lowerPath) || (serviceSlug && SERVICE_PAGES[serviceSlug]))) {
     res.writeHead(301, { Location: `${SITE_URL}${serviceSlug ? '/services/' + serviceSlug : lowerPath}${urlObj.search}` });
@@ -1465,7 +1573,7 @@ const server = http.createServer(async (req, res) => {
     }
     return sendJson(res, 200, {
       status: 'ok',
-      brand: 'AccountHealthAppeals.com — E-commerce Solutions',
+      brand: BRAND_NAME + ' — ' + BRAND_TAGLINE,
       canonicalSiteUrl: SITE_URL,
       stripeConfigured: Boolean(STRIPE_KEY),
       paypalConfigured: Boolean(PAYPAL_ME_URL),
@@ -1503,8 +1611,8 @@ const server = http.createServer(async (req, res) => {
     const guides = readJson(GUIDES_FILE, []);
     const posts = readJson(BLOG_FILE, []);
     const lines = [
-      '# AccountHealthAppeals.com — E-commerce Solutions',
-      '> Operator-led Amazon account health appeals, Section 3 reinstatement, brand ungating ($199/brand), ASIN suppression recovery, and e-commerce storefront SEO. 27 combined years on Amazon.',
+      '# ' + BRAND_NAME + ' — ' + BRAND_TAGLINE,
+      '> Operator-led Amazon account health appeals, Section 3 help, brand ungating ($199 per brand), ASIN and Buy Box recovery ($549), and a $69 DIY POA Kit. 27 combined years on Amazon. ' + HOURS_LINE + ' Email ' + SUPPORT_EMAIL + '.',
       '',
       '## Commercial Service Pages',
       ...Object.values(SERVICE_PAGES).map(s => `- [${s.title}](${SITE_URL}/services/${s.slug}): ${s.priceRange} (${s.turnaround})`),
@@ -1558,7 +1666,7 @@ const server = http.createServer(async (req, res) => {
         <guid>${SITE_URL}/blog/${encodeURIComponent(p.slug)}</guid>
         <description>${escapeHtml(p.excerpt)}</description>
       </item>`).join('');
-    const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>AccountHealthAppeals.com Blog</title><link>${SITE_URL}/blog</link><description>Amazon Account Health, Section 3 Appeals &amp; E-Commerce SEO Playbooks</description>${items}</channel></rss>`;
+    const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${escapeHtml(BRAND_NAME)} Blog</title><link>${SITE_URL}/blog</link><description>Amazon account health and appeal articles from ${escapeHtml(BRAND_NAME)}, ${escapeHtml(BRAND_TAGLINE)}.</description>${items}</channel></rss>`;
     res.writeHead(200, { 'Content-Type': 'application/rss+xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
     return res.end(rss);
   }
@@ -1590,6 +1698,14 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(301, { Location: `${SITE_URL}/#about` });
     return res.end();
   }
+  if (pathname === '/contact' && isRead) {
+    res.writeHead(301, { Location: `${SITE_URL}/#review` });
+    return res.end();
+  }
+  if (pathname === '/faq' && isRead) {
+    res.writeHead(301, { Location: `${SITE_URL}/#faq` });
+    return res.end();
+  }
   if (pathname === '/privacy' && isRead) {
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=3600' });
     return res.end(renderPrivacyPage());
@@ -1609,7 +1725,7 @@ const server = http.createServer(async (req, res) => {
     const svc = SERVICE_PAGES[slug];
     if (!svc) {
       res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' });
-      return res.end(NOT_FOUND_HTML);
+      return res.end(notFoundPage());
     }
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
     return res.end(renderServicePage(svc, readJson(GUIDES_FILE, [])));
@@ -1626,7 +1742,7 @@ const server = http.createServer(async (req, res) => {
     const post = posts.find(p => p.slug === slug);
     if (!post) {
       res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end('<h1>Article not found</h1><p><a href="/blog">Return to Blog</a></p>');
+      return res.end(notFoundPage());
     }
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
     return res.end(renderBlogPost(post, posts));
@@ -1638,7 +1754,7 @@ const server = http.createServer(async (req, res) => {
     const guide = guides.find(g => g.slug === slug);
     if (!guide) {
       res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end('<h1>Guide not found</h1><p><a href="/">Return to AccountHealthAppeals.com</a></p>');
+      return res.end(notFoundPage());
     }
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=600' });
     return res.end(renderGuidePage(guide, guides));
@@ -1703,13 +1819,14 @@ const server = http.createServer(async (req, res) => {
     const sessionId = urlObj.searchParams.get('session_id') || '';
     let verifiedMode = 'preview';
     if (STRIPE_KEY && !(await isPaidSession(sessionId))) {
-      res.writeHead(402, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' });
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' });
       return res.end(renderLayout({
-        title: 'Payment needed | AccountHealthAppeals.com',
-        description: 'Downloads unlock after checkout.',
+        title: 'Downloads unlock after checkout',
+        description: 'Downloads unlock after a completed checkout.',
         canonicalPath: '/downloads',
+        robots: 'noindex, nofollow',
         jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Downloads' },
-        bodyHtml: '<div class="card"><h1>Downloads unlock after checkout</h1><p class="lead">We could not verify a completed payment for this link. If you just paid, wait a few seconds and refresh. Otherwise head back to the <a href="/#pricing">kits</a> or email <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a> and we will sort it out.</p></div>',
+        bodyHtml: '<div class="card"><h1>Downloads unlock after checkout</h1><p class="lead">We could not verify a completed payment for this link. If you just paid, wait a few seconds and refresh. Otherwise head back to the <a href="/#pricing">plans</a> or email <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a> and we will sort it out.</p></div>',
         ogType: 'website'
       }));
     }
@@ -1946,7 +2063,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
-  const STATIC = { '/og-image.jpg': 'image/jpeg', '/hero-locked.webp': 'image/webp', '/hero-free.webp': 'image/webp', '/blog-eggs-basket.webp': 'image/webp', '/pay.js': 'text/javascript; charset=utf-8', '/scanner-manifest.json': 'application/manifest+json; charset=utf-8', '/icons/icon-192.png': 'image/png', '/icons/icon-512.png': 'image/png' };
+  const STATIC = { '/og-image.jpg': 'image/jpeg', '/brand-mark.jpg': 'image/jpeg', '/hero-locked.webp': 'image/webp', '/hero-free.webp': 'image/webp', '/blog-eggs-basket.webp': 'image/webp', '/pay.js': 'text/javascript; charset=utf-8', '/scanner-manifest.json': 'application/manifest+json; charset=utf-8', '/icons/icon-32.png': 'image/png', '/icons/icon-192.png': 'image/png', '/icons/icon-512.png': 'image/png', '/apple-touch-icon.png': 'image/png', '/favicon.ico': 'image/x-icon', '/tailwind.css': 'text/css; charset=utf-8' };
   if (pathname === '/ai-accelerator' && isRead) {
     res.writeHead(301, { Location: `${SITE_URL}/ai-hub${urlObj.search}` });
     return res.end();
@@ -2002,10 +2119,9 @@ const server = http.createServer(async (req, res) => {
     return res.end('Not found');
   }
 
-  if ((pathname === '/favicon.svg' || pathname === '/favicon.ico') && isRead) {
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#19b3b1"/><stop offset="100%" stop-color="#0d5c54"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><path d="M12 42c6-4 12-4 18 0s12 4 18 0 6-3 8-2" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M32 32c0-10 8-17 18-18-1 10-8 18-18 18z" fill="#fff" opacity=".95"/><path d="M32 32c0-8-6-13-14-14 1 8 6 14 14 14z" fill="#d7fbf7" opacity=".9"/></svg>';
-    res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=604800' });
-    return res.end(req.method === 'HEAD' ? '' : svg);
+  if (pathname === '/favicon.svg' && isRead) {
+    res.writeHead(301, { Location: '/favicon.ico' });
+    return res.end();
   }
 
   if (pathname === '/' || pathname === '/index.html') {
@@ -2016,7 +2132,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' });
-  res.end(req.method === 'HEAD' ? undefined : NOT_FOUND_HTML);
+  res.end(req.method === 'HEAD' ? undefined : notFoundPage());
 });
 
 server.listen(PORT, () => {

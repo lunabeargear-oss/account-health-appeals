@@ -3,52 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F2740" />
+  <meta name="theme-color" content="#01265a" />
+  <title>Listing Risk Scanner &amp; POA Studio | Account Health Appeals</title>
+  <meta name="description" content="Free Amazon listing risk scanner, FBA margin calculator, and Plan of Action builder. Check policy triggers before you publish." />
+  <link rel="canonical" href="https://accounthealthappeals.com/scanner" />
+  <meta property="og:site_name" content="Account Health Appeals" />
+  <meta property="og:title" content="Listing Risk Scanner and POA Studio | Account Health Appeals" />
+  <meta property="og:description" content="Free Amazon listing risk scanner, FBA margin calculator, and Plan of Action builder." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://accounthealthappeals.com/scanner" />
+  <meta property="og:image" content="https://accounthealthappeals.com/og-image.jpg" />
+  <meta property="og:image:alt" content="Account Health Appeals: a navy shield in a stone arch over a wooden door with a key." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Listing Risk Scanner and POA Studio | Account Health Appeals" />
+  <meta name="twitter:description" content="Free Amazon listing risk scanner, FBA margin calculator, and Plan of Action builder." />
+  <meta name="twitter:image" content="https://accounthealthappeals.com/og-image.jpg" />
   <link rel="manifest" href="/scanner-manifest.json" />
-  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-  <title>Free Amazon Listing Risk Scanner &amp; POA Studio | AccountHealthAppeals.com</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="/tailwind.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Georgia', 'Iowan Old Style', 'Times New Roman', 'serif']
-          },
-          colors: {
-            aha: {
-              navy: '#0F2740',
-              navy2: '#1a3a55',
-              cream: '#F7F4EE',
-              paper: '#fffdf9',
-              line: '#e3d8c6',
-              green: '#0d7f5f',
-              greenDark: '#0a664c',
-              greenSoft: '#e3f4ec',
-              amber: '#f2a93b',
-              urgent: '#C4472C',
-              urgentDark: '#A83822'
-            }
-          }
-        }
-      }
-    };
-  </script>
   <style>
     body { font-family: 'Inter', system-ui, sans-serif; background-color: #F7F4EE; color: #1b2a36; }
     h1, h2, .font-display { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
     .tab-active { background-color: #0d7f5f; color: #ffffff; }
     .tab-inactive { color: #dbe6f0; }
     .tab-inactive:hover { background-color: rgba(255, 255, 255, 0.12); color: #ffffff; }
-    .tab-mobile-active { background-color: #0F2740; color: #ffffff; }
+    .tab-mobile-active { background-color: #01265a; color: #ffffff; }
     .tab-mobile-inactive { color: #53626e; }
-    .tab-mobile-inactive:hover { background-color: #ebe4d7; color: #0F2740; }
+    .tab-mobile-inactive:hover { background-color: #ebe4d7; color: #01265a; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    #siteMenu.open { display: grid; }
     mark.flag-high { background-color: #fde2dc; color: #9c2b17; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
     mark.flag-med { background-color: #fef0d1; color: #8c5308; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
     .toast-enter { animation: slideUp 0.25s ease-out forwards; }
@@ -60,19 +50,14 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
-  <!-- Native AccountHealthAppeals.com Navy Header -->
   <header class="bg-aha-navy text-white border-b border-white/10 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="https://accounthealthappeals.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 shrink-0 group">
-        <div class="w-9 h-9 rounded-full bg-aha-green text-white flex items-center justify-center ring-2 ring-emerald-300/40 shadow-sm">
-          <i data-lucide="shield-check" class="w-5 h-5"></i>
-        </div>
-        <div class="leading-tight">
-          <span class="font-extrabold text-base sm:text-lg tracking-tight text-white block">AccountHealthAppeals.com</span>
-          <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Account Health: Healthy
-          </span>
-        </div>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2 flex items-center justify-between gap-2">
+      <a href="/" class="flex items-center gap-2 min-w-0">
+        <img src="/icons/icon-192.png" alt="" width="36" height="36" class="w-9 h-9 rounded-lg object-cover shrink-0" />
+        <span class="leading-tight min-w-0">
+          <span class="font-extrabold text-sm sm:text-base tracking-tight text-white block truncate">Account Health Appeals</span>
+          <span class="hidden sm:block text-[11px] font-semibold text-slate-300">E-Commerce Solutions</span>
+        </span>
       </a>
 
       <!-- Desktop Tool Tabs -->
@@ -88,17 +73,28 @@
         </button>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button id="install-app-btn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="install-app-btn" type="button" class="hidden sm:flex px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs sm:text-sm font-bold transition items-center gap-1.5">
           <i data-lucide="download" class="w-4 h-4 text-emerald-300"></i>
-          <span class="hidden sm:inline">Install App</span>
+          <span>Install App</span>
         </button>
-        <button id="open-rescue-btn" type="button" class="px-3.5 py-2 rounded-xl bg-aha-urgent hover:bg-aha-urgentDark text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow-md">
+        <button id="siteMenuBtn" type="button" class="md:hidden px-3 py-2 rounded-xl border border-white/35 text-white text-sm font-bold" aria-expanded="false" aria-controls="siteMenu">Menu</button>
+        <button id="open-rescue-btn" type="button" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-aha-urgent hover:bg-aha-urgentDark text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow-md">
           <i data-lucide="life-buoy" class="w-4 h-4"></i>
-          <span>Get Rescue Now</span>
+          <span class="hidden min-[400px]:inline">Get Rescue Now</span>
+          <span class="min-[400px]:hidden">Rescue</span>
         </button>
       </div>
     </div>
+    <nav id="siteMenu" class="hidden md:hidden bg-[#011833] border-t border-white/10 px-3 py-2" aria-label="Site">
+      <a class="block py-2 font-bold text-sm" href="/">Home</a>
+      <a class="block py-2 font-bold text-sm" href="/#review">Custom quote</a>
+      <a class="block py-2 font-bold text-sm" href="/#pricing">Pricing</a>
+      <a class="block py-2 font-bold text-sm" href="/compare">Compare</a>
+      <a class="block py-2 font-bold text-sm" href="/decoder">Notice Decoder</a>
+      <a class="block py-2 font-bold text-sm" href="/ai-hub">Free AI Hub</a>
+      <button id="install-app-btn-menu" type="button" class="block py-2 font-bold text-sm text-left">Install App</button>
+    </nav>
 
     <!-- Mobile Tabs -->
     <div class="md:hidden bg-aha-paper border-t border-aha-line px-3 py-2 flex items-center gap-1 overflow-x-auto">
@@ -210,12 +206,12 @@
             <div id="rescue-cta-box" class="mt-4 pt-4 border-t border-aha-line space-y-2.5">
               <div class="flex items-start justify-between gap-2">
                 <div>
-                  <p id="rescue-cta-title" class="text-sm font-bold text-aha-navy">Need this ASIN reinstated or a custom POA?</p>
+                  <p id="rescue-cta-title" class="text-sm font-bold text-aha-navy">Need help with this ASIN, or a custom POA?</p>
                   <p id="rescue-cta-sub" class="text-xs text-slate-600 mt-0.5">Cards, Apple Pay &amp; Google Pay accepted.</p>
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" data-aha-buy="svc-asin" data-aha-fallback="https://accounthealthappeals.com/services/amazon-asin-suppression-recovery" class="aha-buy-btn py-2.5 px-3 rounded-xl bg-aha-urgent hover:bg-aha-urgentDark text-white text-xs font-bold transition shadow-sm">ASIN Recovery — $299</button>
+                <button type="button" data-aha-buy="svc-asin" data-aha-fallback="https://accounthealthappeals.com/services/amazon-asin-suppression-recovery" class="aha-buy-btn py-2.5 px-3 rounded-xl bg-aha-urgent hover:bg-aha-urgentDark text-white text-xs font-bold transition shadow-sm">ASIN Recovery — $549</button>
                 <button type="button" data-aha-buy="prod-poa" data-aha-fallback="https://accounthealthappeals.com/#pricing" class="aha-buy-btn py-2.5 px-3 rounded-xl bg-aha-navy hover:bg-aha-navy2 text-white text-xs font-bold transition">DIY POA Kit — $69</button>
               </div>
             </div>
@@ -236,7 +232,7 @@
     <!-- ==================== TAB 2: FBA PROFIT & MARGIN CALCULATOR ==================== -->
     <section id="panel-calculator" class="tab-panel hidden space-y-6">
       <div class="bg-aha-paper rounded-2xl border border-aha-line p-5 shadow-sm">
-        <h1 class="text-2xl sm:text-3xl font-bold text-aha-navy mt-0.5">FBA Margin Calculator</h1>
+        <h2 class="text-2xl sm:text-3xl font-bold text-aha-navy mt-0.5">FBA Margin Calculator</h2>
         <p class="text-sm text-slate-600 mt-1">Verify your true net profit per unit and see how much daily revenue is at stake if an ASIN is suppressed.</p>
       </div>
 
@@ -332,7 +328,7 @@
     <section id="panel-poa" class="tab-panel hidden space-y-6">
       <div class="bg-aha-paper rounded-2xl border border-aha-line p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 class="text-2xl sm:text-3xl font-bold text-aha-navy mt-0.5">POA Builder</h1>
+          <h2 class="text-2xl sm:text-3xl font-bold text-aha-navy mt-0.5">POA Builder</h2>
           <p class="text-sm text-slate-600 mt-1">Verify every Amazon Seller Performance requirement before submitting—or hand your case to our 27-year Amazon specialist desk.</p>
         </div>
         <div class="shrink-0">
@@ -382,12 +378,12 @@
   <!-- Native Footer -->
   <footer class="bg-aha-navy text-slate-300 border-t border-white/10 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-      <p><strong class="text-white">E-commerce Solutions</strong> · AccountHealthAppeals.com — Fair, Caring &amp; Results-Based Amazon Appeal Desk.</p>
-      <p>Questions? Email <a href="mailto:help@accounthealthappeals.com" class="text-emerald-300 font-semibold hover:underline">help@accounthealthappeals.com</a></p>
+      <p><strong class="text-white">Account Health Appeals</strong> · E-Commerce Solutions<br/>We reply the same business day, usually within a few hours (8 AM–8 PM ET).</p>
+      <p>Email <a href="mailto:help@accounthealthappeals.com" class="text-emerald-300 font-semibold hover:underline">help@accounthealthappeals.com</a> · <a href="https://x.com/AcctHealthApp" class="text-emerald-300 font-semibold hover:underline" rel="noopener noreferrer">X @AcctHealthApp</a></p>
     </div>
   </footer>
 
-  <!-- Live Stripe Checkout Modal (All Real AccountHealthAppeals.com Tiers) -->
+  <!-- Checkout modal -->
   <div id="rescue-modal" class="fixed inset-0 z-50 hidden bg-aha-navy/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-aha-paper rounded-2xl max-w-4xl w-full p-6 shadow-2xl border border-aha-line max-h-[90vh] overflow-y-auto space-y-5">
       <div class="flex items-start justify-between gap-4">
@@ -431,14 +427,14 @@
           <div>
             <span class="inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-aha-green text-white mb-1">Most Popular</span>
             <p class="text-xs font-extrabold uppercase text-aha-greenDark">ASIN Suppression Recovery</p>
-            <p class="text-2xl font-extrabold text-aha-navy mt-1">$299</p>
+            <p class="text-2xl font-extrabold text-aha-navy mt-1">$549</p>
             <ul class="mt-2.5 space-y-1 text-xs text-slate-700">
               <li>• Suppressed ASIN &amp; Buy Box rescue</li>
               <li>• Compliance copy cleanup &amp; appeal</li>
               <li>• Direct Seller Performance follow-up</li>
             </ul>
           </div>
-          <button type="button" data-aha-buy="svc-asin" data-aha-fallback="https://accounthealthappeals.com/services/amazon-asin-suppression-recovery" class="aha-buy-btn mt-4 w-full py-2.5 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-xs font-bold transition">Checkout — $299</button>
+          <button type="button" data-aha-buy="svc-asin" data-aha-fallback="https://accounthealthappeals.com/services/amazon-asin-suppression-recovery" class="aha-buy-btn mt-4 w-full py-2.5 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-xs font-bold transition">Checkout — $549</button>
         </div>
 
         <div class="rounded-xl bg-white border border-aha-line p-4 flex flex-col justify-between">
@@ -459,7 +455,7 @@
             <p class="text-xs font-extrabold uppercase text-slate-500">Full Rescue (Section 3)</p>
             <p class="text-2xl font-extrabold text-aha-navy mt-1">$999</p>
             <ul class="mt-2.5 space-y-1 text-xs text-slate-600">
-              <li>• Section 3 &amp; full account reinstatement</li>
+              <li>• Section 3 and complex-case appeal</li>
               <li>• Supply chain &amp; invoice package</li>
               <li>• Multi-round appeal representation</li>
             </ul>
@@ -482,7 +478,7 @@
         </div>
       </div>
 
-      <p class="text-xs text-slate-500 text-center">Not sure which tier fits your notice? Email <a href="mailto:help@accounthealthappeals.com" class="text-aha-greenDark font-bold hover:underline">help@accounthealthappeals.com</a> for a free case review.</p>
+      <p class="text-xs text-slate-600 text-center">Don&rsquo;t want to be treated like another brick in the wall? <a href="/#review" class="text-aha-greenDark font-bold hover:underline">Send us your issue and get your own custom quote.</a> Or email <a href="mailto:help@accounthealthappeals.com" class="text-aha-greenDark font-bold hover:underline">help@accounthealthappeals.com</a>.</p>
     </div>
   </div>
 
@@ -1063,11 +1059,11 @@
           showToast('Live Stripe Checkout opened!', 'success');
         } else {
           window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-          showToast('Opened AccountHealthAppeals.com live checkout.', 'info');
+          showToast('Opened Account Health Appeals checkout.', 'info');
         }
       } catch (err) {
         window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-        showToast('Opened AccountHealthAppeals.com live checkout.', 'info');
+        showToast('Opened Account Health Appeals checkout.', 'info');
       } finally {
         btn.disabled = false;
         btn.textContent = origText;
@@ -1106,6 +1102,15 @@
       e.preventDefault();
       deferredInstallPrompt = e;
       if (nativeInstallBtn) nativeInstallBtn.classList.remove('hidden');
+    });
+
+    document.getElementById('siteMenuBtn').addEventListener('click', () => {
+      const menu = document.getElementById('siteMenu');
+      const nowHidden = menu.classList.toggle('hidden');
+      document.getElementById('siteMenuBtn').setAttribute('aria-expanded', nowHidden ? 'false' : 'true');
+    });
+    document.getElementById('install-app-btn-menu').addEventListener('click', () => {
+      document.getElementById('install-app-btn').click();
     });
 
     document.getElementById('install-app-btn').addEventListener('click', async () => {

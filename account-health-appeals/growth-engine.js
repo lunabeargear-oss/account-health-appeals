@@ -80,9 +80,9 @@ const BLOG_DRIP_BANK = [
     ],
     cta: {
       headline: 'Stuck with catalog merge errors or suppressed ASINs?',
-      text: 'Try our free Flat-File Error Debugger & Variation Auditor skills on /ai-hub, or let our team recover suppressed/split ASINs for a flat $299.',
+      text: 'Try our free Flat-File Error Debugger and Variation Auditor skills on /ai-hub, or ask the team to recover suppressed or split ASINs for a flat $549.',
       buyId: 'svc-asin',
-      buyLabel: 'ASIN Recovery — $299'
+      buyLabel: 'ASIN Recovery — $549'
     },
     sections: [
       {

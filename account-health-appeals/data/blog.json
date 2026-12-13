@@ -42,7 +42,7 @@
       {
         "heading": "The Free Stack You Can Run Today (Zero Agency Paywall)",
         "paragraphs": [
-          "We built the Free Amazon AI Hub at AccountHealthAppeals.com/ai-hub so any seller can set this up in 10 minutes without booking a sales call:"
+          "We built the Free Amazon AI Hub at accounthealthappeals.com/ai-hub so any seller can set this up in 10 minutes without booking a sales call:"
         ],
         "bullets": [
           "42 ready-made skills formatted for Claude, ChatGPT, and Gemini—covering PPC bleeder audits, Rufus-ready SEO, main-image split-test briefs, FBA dimension overcharges, 90-day restock forecasting, variation flat-file debugging, and Account Health/Section 3 defense.",
@@ -122,7 +122,7 @@
       {
         "heading": "Run It Free in 30 Seconds (Zero Data Upload)",
         "paragraphs": [
-          "Open AccountHealthAppeals.com/ai-hub#analyzers, set your Target ACoS, and drop your Search Term CSV straight into the browser. You will immediately see total wasted spend, export a clean Negative Keywords CSV, and copy a ready-to-paste action prompt for Claude, ChatGPT, or Gemini."
+          "Open accounthealthappeals.com/ai-hub#analyzers, set your Target ACoS, and drop your Search Term CSV straight into the browser. You will immediately see total wasted spend, export a clean Negative Keywords CSV, and copy a ready-to-paste action prompt for Claude, ChatGPT, or Gemini."
         ]
       }
     ],
@@ -186,7 +186,7 @@
           "2. Account Health Dashboard (3 min): Check ODR (<1%), Late Shipment Rate (<4%), Valid Tracking (>95%), and every Policy Compliance line item—especially Suspected vs. Received IP.",
           "3. Inactive/Zero-Stock Catalog Cleanup (3 min): Permanently delete SKUs you no longer sell so old listings cannot attract bot violations months later.",
           "4. Voice of the Customer / NCX (3 min): Spot any ASIN drifting to 'Poor' or 'Very Poor' before Amazon suppresses the listing; fix expectation mismatches in bullets/images immediately.",
-          "5. Listing Copy Pre-Check (3 min): Before saving any new AI-assisted title or bullet edit, run it through AccountHealthAppeals.com/scanner to catch restricted pesticide/FDA/guarantee words."
+          "5. Listing Copy Pre-Check (3 min): Before saving any new AI-assisted title or bullet edit, run it through accounthealthappeals.com/scanner to catch restricted pesticide/FDA/guarantee words."
         ]
       }
     ],
@@ -405,11 +405,11 @@
     "cta": {
       "mode": "pay",
       "headline": "Need help on a specific issue?",
-      "text": "Start with the free first-aid checklist, or send a free case review. Account Health & IP defense is $549. ASIN and Buy Box recovery is $299 if the problem is a hidden or removed listing.",
+      "text": "Start with the free first-aid checklist, or send a free case review. Account Health & IP defense is $549. ASIN and Buy Box recovery is $549 if the problem is a hidden or removed listing.",
       "buyId": "svc-ahr",
       "buyLabel": "Pay for Account Health & IP — $549",
       "secondaryBuyId": "svc-asin",
-      "secondaryBuyLabel": "ASIN / Buy Box — $299"
+      "secondaryBuyLabel": "ASIN / Buy Box — $549"
     },
     "sections": [
       {
@@ -455,7 +455,7 @@
       },
       {
         "q": "What if I have both an account notice and a suppressed ASIN?",
-        "a": "Work the account-level notice first if selling is shut off or funds are held. Then handle the ASIN. Our Account Health & IP service is $549, and ASIN / Buy Box recovery is $299."
+        "a": "Work the account-level notice first if selling is shut off or funds are held. Then handle the ASIN. Our Account Health & IP service is $549, and ASIN / Buy Box recovery is $549."
       }
     ]
   },
@@ -729,7 +729,7 @@
       "Amazon video verification interview",
       "Amazon supply chain invoice audit"
     ],
-    "excerpt": "Amazon Section 3 notices are intentionally vague—and rushing a generic template appeal is the fastest way to burn your appeal slots. Here is the exact operator-tested diagnostic, invoice verification, and video interview framework that gets accounts reinstated.",
+    "excerpt": "Amazon Section 3 notices are intentionally vague—and rushing a generic template appeal is the fastest way to burn your appeal slots. Here is the exact operator-tested diagnostic, invoice verification, and video interview framework for building a clear, evidence-backed appeal.",
     "sections": [
       {
         "heading": "Why Most Amazon Section 3 Appeals Get Rejected Within 24 Hours",
@@ -861,14 +861,14 @@
     "id": "blog-3",
     "slug": "amazon-reinstatement-service-pricing-comparison-2026",
     "title": "Amazon Reinstatement Service Pricing Compared (2026–2027): Riverbend vs. eGrowth Partners vs. Law Firms vs. Operator-Led Appeals",
-    "metaDescription": "Compare real published pricing, turnaround times, and service models across Riverbend Consulting, eGrowth Partners, My Amazon Guy, AMZ Sellers Attorney, Seller Candy, and AccountHealthAppeals.com.",
+    "metaDescription": "Compare real published pricing, turnaround times, and service models across Riverbend Consulting, eGrowth Partners, My Amazon Guy, AMZ Sellers Attorney, Seller Candy, and Account Health Appeals.",
     "category": "Competitor Comparisons",
     "publishedAt": "2026-12-03",
     "updatedAt": "2026-12-03",
     "readTime": "8 min read",
     "author": "Lee Garr & Team — 27 Combined Years on Amazon",
     "relatedServiceSlug": "amazon-section-3-reinstatement",
-    "relatedProductId": "prod-bundle-all",
+    "relatedProductId": "prod-poa",
     "keywords": [
       "Amazon reinstatement service cost",
       "Riverbend Consulting alternatives",
@@ -881,7 +881,7 @@
       {
         "heading": "What Amazon Reinstatement Services Actually Cost in 2026–2027",
         "paragraphs": [
-          "Amazon appeal pricing falls into three distinct tiers: DIY playbooks ($49–$149), fixed-fee specialist consultancies ($750–$2,750 standard, up to $5,000 expedited), and e-commerce law firms ($1,500–$3,500+ for POAs, plus separate fees for BSA arbitration).",
+          "Amazon appeal pricing falls into three distinct tiers: DIY kits (our POA Kit is $69), fixed-fee specialist consultancies ($750–$2,750 standard, up to $5,000 expedited), and e-commerce law firms ($1,500–$3,500+ for POAs, plus separate fees for BSA arbitration).",
           "Published competitor pricing across major providers shows wide spreads: eGrowth Partners publishes $2,750 for standard account reinstatement (3–5 business days), $5,000 for 24-hour expedited service, and $1,500 for ASIN reinstatement. My Amazon Guy publishes Tier 1 ($1,000 for ODR/metrics) and Tier 2 ($2,000 for Section 3, IP, dropshipping, and verification). AMZ Sellers Attorney publishes $1,500 flat for Section 3 appeals and $2,300 when related accounts or IP are involved. Scaledon starts at $750+, while Riverbend Consulting offers Pro monitoring starting at $99/month plus custom appeal quotes."
         ]
       },
@@ -891,15 +891,15 @@
           "Choosing the wrong tier either wastes thousands of dollars or burns your best appeal shot:"
         ],
         "bullets": [
-          "DIY PDF Playbook ($49–$79) is best when: You have a straightforward metrics issue (ODR/LSR/VTR), a clean brand ungating invoice packet, or a first-time listing suppression and just need exact checklists and reviewer-ready structure.",
-          "Operator-Led Specialist ($199 ungating / $299–$549 ASIN / $549–$999 Account Health / $549–$1,299 Section 3) is best when: You want hands-on Seller Central operators with 27 combined years on Amazon diagnosing root cause, auditing invoices, preparing you for video verification, and handling follow-ups without corporate agency bloat.",
+          "The $69 DIY POA Kit is best when: You have a straightforward metrics issue (ODR/LSR/VTR), a clean brand ungating invoice packet, or a first-time listing suppression and just need exact checklists and reviewer-ready structure.",
+          "Operator-Led Specialist ($199 per brand ungating, $549 ASIN and Buy Box recovery, $549 Account Health and IP, and Section 3 plans from $249 to $1,299) is best when: You want hands-on Seller Central operators with 27 combined years on Amazon diagnosing root cause, auditing invoices, preparing you for video verification, and handling follow-ups without corporate agency bloat.",
           "Licensed Amazon Attorney ($1,500–$3,500+ / Arbitration) is best when: You face federal trademark/patent litigation, counterfeit cease-and-desist disputes, or need formal AAA arbitration under the Business Solutions Agreement to recover large withheld funds after appeals are exhausted."
         ]
       },
       {
-        "heading": "Why We Publish Every Price Upfront at AccountHealthAppeals.com",
+        "heading": "Why We Publish Every Price Upfront",
         "paragraphs": [
-          "We have spent 27 combined years running real marketplace catalogs across Amazon, Shopify, Squarespace, WooCommerce, eBay, and Walmart. We publish transparent pricing—from $49–$79 DIY kits and $199 brand ungating up to $549–$1,299 Section 3 reinstatement—so you can make a calm, informed decision in minutes instead of sitting through high-pressure sales funnels."
+          "We have spent 27 combined years running real marketplace catalogs across Amazon, Shopify, Squarespace, WooCommerce, eBay, and Walmart. We publish transparent pricing—from a $69 DIY POA Kit and $199 per brand ungating up to $1,299 Emergency Rescue—so you can make a calm, informed decision in minutes instead of sitting through high-pressure sales funnels."
         ]
       }
     ],

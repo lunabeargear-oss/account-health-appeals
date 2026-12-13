@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F2740" />
-  <title>Free Amazon AI Skills Hub &amp; Private Report Analyzers | AccountHealthAppeals.com</title>
-  <meta name="description" content="42 free ready-made Amazon seller AI skills for ChatGPT, Claude, and Gemini plus 100% private in-browser PPC Search Term and Business Report analyzers. Upgrade to Pro for $149/mo — less than half of $347/mo AI groups." />
+  <meta name="theme-color" content="#01265a" />
+  <title>Free Amazon AI Skills Hub | Account Health Appeals</title>
+  <meta name="description" content="42 free Amazon seller AI skills for ChatGPT, Claude, and Gemini, plus private in-browser report analyzers. Pro is $149/mo." />
   <link rel="canonical" href="https://accounthealthappeals.com/ai-hub" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <meta property="og:title" content="Free Amazon AI Skills Hub for ChatGPT, Claude &amp; Gemini | AccountHealthAppeals.com" />
-  <meta property="og:description" content="42 free ready-to-use Amazon seller AI skills and private in-browser CSV report analyzers. Optional Pro Command Center with self-hosted Seller MCP and live 1-on-1 setup for $149/mo." />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:site_name" content="Account Health Appeals" />
+  <meta property="og:title" content="Free Amazon AI Skills Hub | Account Health Appeals" />
+  <meta property="og:description" content="42 free Amazon seller AI skills for ChatGPT, Claude, and Gemini, plus private report analyzers. Pro is $149/mo." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://accounthealthappeals.com/ai-hub" />
   <meta property="og:image" content="https://accounthealthappeals.com/og-image.jpg" />
@@ -19,7 +22,7 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "AccountHealthAppeals.com Free Amazon AI Skills Hub",
+        "name": "Account Health Appeals Free Amazon AI Skills Hub",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "url": "https://accounthealthappeals.com/ai-hub",
@@ -55,47 +58,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="/tailwind.css" />
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            serif: ['Georgia', 'Iowan Old Style', 'Times New Roman', 'serif']
-          },
-          colors: {
-            aha: {
-              navy: '#0F2740',
-              navy2: '#1a3a55',
-              cream: '#F7F4EE',
-              paper: '#fffdf9',
-              line: '#e3d8c6',
-              green: '#0d7f5f',
-              greenDark: '#0a664c',
-              greenSoft: '#e3f4ec',
-              amber: '#f2a93b',
-              urgent: '#C4472C',
-              urgentDark: '#A83822'
-            }
-          }
-        }
-      }
-    };
-  </script>
   <style>
     body { font-family: 'Inter', system-ui, sans-serif; background-color: #F7F4EE; color: #1b2a36; }
     h1, h2, h3, .font-display { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
     .tab-active { background-color: #0d7f5f; color: #ffffff; }
     .tab-inactive { color: #dbe6f0; }
     .tab-inactive:hover { background-color: rgba(255, 255, 255, 0.12); color: #ffffff; }
-    .tab-mobile-active { background-color: #0F2740; color: #ffffff; }
+    .tab-mobile-active { background-color: #01265a; color: #ffffff; }
     .tab-mobile-inactive { color: #53626e; }
-    .tab-mobile-inactive:hover { background-color: #ebe4d7; color: #0F2740; }
-    .cat-active { background-color: #0F2740; color: #ffffff; border-color: #0F2740; }
+    .tab-mobile-inactive:hover { background-color: #ebe4d7; color: #01265a; }
+    .cat-active { background-color: #01265a; color: #ffffff; border-color: #01265a; }
     .cat-inactive { background-color: #fffdf9; color: #1b2a36; border-color: #e3d8c6; }
-    .cat-inactive:hover { border-color: #0F2740; background-color: #f3ede2; }
+    .cat-inactive:hover { border-color: #01265a; background-color: #f3ede2; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     .ai-active { background-color: #0d7f5f; color: #ffffff; border-color: #0d7f5f; }
     .ai-inactive { background-color: #ffffff; color: #1b2a36; border-color: #e3d8c6; }
     .ai-inactive:hover { border-color: #0d7f5f; }
@@ -106,17 +83,15 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
-  <!-- Native AccountHealthAppeals.com Navy Header -->
+  <!-- Header -->
   <header class="bg-aha-navy text-white border-b border-white/10 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="/" class="flex items-center gap-2.5 shrink-0 group">
-        <img src="/mascot-luna-bear.png" alt="AccountHealthAppeals mascot" width="36" height="36" class="w-9 h-9 rounded-full object-cover ring-2 ring-emerald-300/40 bg-white" />
-        <div class="leading-tight">
-          <span class="font-extrabold text-sm sm:text-base tracking-tight text-white block">AccountHealthAppeals.com</span>
-          <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Free Amazon AI Hub
-          </span>
-        </div>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2 flex items-center justify-between gap-2">
+      <a href="/" class="flex items-center gap-2 min-w-0">
+        <img src="/icons/icon-192.png" alt="" width="36" height="36" class="w-9 h-9 rounded-lg object-cover shrink-0" />
+        <span class="leading-tight min-w-0">
+          <span class="font-extrabold text-sm sm:text-base tracking-tight text-white block truncate">Account Health Appeals</span>
+          <span class="hidden sm:block text-[11px] font-semibold text-slate-300">E-Commerce Solutions</span>
+        </span>
       </a>
 
       <!-- Desktop Tool Tabs -->
@@ -136,9 +111,11 @@
         <a href="/scanner" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition">
           <i data-lucide="shield-check" class="w-4 h-4 text-emerald-300"></i> Listing Scanner
         </a>
-        <button type="button" data-buy="sub-ai-pro" class="px-3.5 py-2 rounded-xl bg-aha-urgent hover:bg-aha-urgentDark text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow-md">
+        <a href="/#review" class="hidden sm:inline-flex px-3 py-2 rounded-xl border border-white/35 text-white text-xs font-bold">Free case review</a>
+        <button type="button" data-buy="sub-ai-pro" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-aha-urgent hover:bg-aha-urgentDark text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow-md shrink-0">
           <i data-lucide="zap" class="w-4 h-4"></i>
-          <span>Go Pro &mdash; $149/mo</span>
+          <span class="hidden min-[400px]:inline">Go Pro &mdash; $149/mo</span>
+          <span class="min-[400px]:hidden">Pro $149</span>
         </button>
       </div>
     </div>
@@ -179,7 +156,7 @@
           <ul class="space-y-2 text-xs sm:text-sm text-slate-100">
             <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>42 free skills</strong> &mdash; PPC, SEO, FBA fees, inventory, variations &amp; Account Health</span></li>
             <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>Private CSV tools</strong> &mdash; runs locally in your browser; zero data uploaded</span></li>
-            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>Pro is $149/mo</strong> &mdash; cancel anytime, 14-day guarantee, self-hosted MCP kit</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>Pro is $149/mo</strong> &mdash; cancel anytime, refunds case by case, self-hosted MCP kit</span></li>
           </ul>
           <div class="flex flex-wrap gap-2 pt-1">
             <button type="button" id="hero-download-all" class="flex-1 px-3.5 py-2 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-xs sm:text-sm font-bold transition text-center">
@@ -188,7 +165,9 @@
             <button type="button" data-jump-tab="pro" class="px-3.5 py-2 rounded-xl bg-white text-aha-navy hover:bg-aha-cream text-xs sm:text-sm font-bold transition">
               Compare Pro
             </button>
+            <a href="/#review" class="px-3.5 py-2 rounded-xl border border-white/40 text-white text-xs sm:text-sm font-bold">Free case review</a>
           </div>
+          <p class="text-xs text-slate-200">We reply the same business day, usually within a few hours (8 AM–8 PM ET). <a href="mailto:help@accounthealthappeals.com" class="underline text-white">help@accounthealthappeals.com</a></p>
         </div>
       </div>
     </div>
@@ -516,7 +495,7 @@
                 <span class="text-4xl font-extrabold text-white font-display">$149</span>
                 <span class="text-sm text-emerald-200 font-semibold">/ month &middot; cancel anytime</span>
               </div>
-              <p class="text-xs text-emerald-200 mt-1">14-day money-back guarantee &middot; No long-term contracts</p>
+              <p class="text-xs text-emerald-200 mt-1">Refunds are handled case by case, in good faith. Cancel anytime.</p>
             </div>
             <ul class="space-y-2.5 text-sm text-slate-100">
               <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>Self-Hosted Amazon Seller MCP Starter Kit (.zip):</strong> Connect your own SP-API + Amazon Ads API &amp; local CSVs directly to Claude, ChatGPT, or Gemini &mdash; your credentials never leave your machine</span></li>
@@ -591,7 +570,7 @@
               </div>
               <div>
                 <label for="ai-email" class="block text-xs font-bold text-aha-navy mb-1">Email Address</label>
-                <input id="ai-email" name="email" type="email" required placeholder="you@yourbrand.com" class="w-full rounded-xl border border-aha-line bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-aha-green" />
+                <input id="ai-email" name="email" type="email" required placeholder="Your email" class="w-full rounded-xl border border-aha-line bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-aha-green" />
               </div>
             </div>
             <div>
@@ -625,7 +604,7 @@
           </details>
           <details class="py-3">
             <summary class="font-bold text-sm text-aha-navy cursor-pointer">How do I cancel AI Command Center Pro?</summary>
-            <p class="text-sm text-slate-600 mt-1.5">Email <a href="mailto:help@accounthealthappeals.com" class="text-aha-green font-semibold underline">help@accounthealthappeals.com</a> anytime and we cancel immediately and confirm in writing. Plus, new Pro members are covered by our 14-day money-back guarantee.</p>
+            <p class="text-sm text-slate-600 mt-1.5">Email <a href="mailto:help@accounthealthappeals.com" class="text-aha-green font-semibold underline">help@accounthealthappeals.com</a> anytime and we cancel immediately and confirm in writing. Refund requests are handled case by case, in good faith. Digital products are final once downloaded.</p>
           </details>
           <details class="py-3">
             <summary class="font-bold text-sm text-aha-navy cursor-pointer">Are my CSV uploads or API credentials stored on your servers?</summary>
@@ -641,11 +620,13 @@
   <footer class="bg-aha-navy text-slate-300 border-t border-white/10 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between gap-4 text-xs sm:text-sm">
       <div class="space-y-1">
-        <div class="font-bold text-white">AccountHealthAppeals.com (E-commerce Solutions)</div>
-        <div>27 Combined Years on Amazon &middot; Email: <a href="mailto:help@accounthealthappeals.com" class="text-emerald-300 underline">help@accounthealthappeals.com</a></div>
-        <div class="text-xs text-slate-400">Independent e-commerce consultancy. Not affiliated with, endorsed by, or connected to Amazon.com, Inc.</div>
+        <div class="font-bold text-white">Account Health Appeals · E-Commerce Solutions</div>
+        <div>We reply the same business day, usually within a few hours (8 AM–8 PM ET).</div>
+        <div>Email: <a href="mailto:help@accounthealthappeals.com" class="text-emerald-300 underline">help@accounthealthappeals.com</a> · <a href="https://x.com/AcctHealthApp" class="text-emerald-300 underline" rel="noopener noreferrer">X @AcctHealthApp</a></div>
+        <div class="text-xs text-slate-400">Independent consultancy. Not affiliated with, endorsed by, or connected to Amazon.com, Inc. We never promise reinstatement.</div>
       </div>
       <div class="flex flex-wrap items-center gap-4 font-semibold">
+        <a href="/#review" class="hover:text-white">Free case review</a>
         <a href="/" class="hover:text-white">Home</a>
         <a href="/scanner" class="hover:text-white">Listing Scanner</a>
         <a href="/decoder" class="hover:text-white">Notice Decoder</a>
@@ -1311,12 +1292,12 @@ TASKS:
     function formatSkillForAi(skill, aiName) {
       const catLabel = CATEGORY_META[skill.cat]?.label || skill.cat;
       if (aiName === 'Claude') {
-        return `---\nname: ${skill.id}\ndescription: ${skill.outcome}\nplatform: Amazon Seller Central\ncategory: ${catLabel}\nsource: AccountHealthAppeals.com Free Amazon AI Hub\n---\n\n# ${skill.title}\n\n## What Data to Provide\n${skill.inputHint}\n\n## Instructions\n${skill.prompt}\n`;
+        return `---\nname: ${skill.id}\ndescription: ${skill.outcome}\nplatform: Amazon Seller Central\ncategory: ${catLabel}\nsource: Account Health Appeals Free Amazon AI Hub\n---\n\n# ${skill.title}\n\n## What Data to Provide\n${skill.inputHint}\n\n## Instructions\n${skill.prompt}\n`;
       }
       if (aiName === 'Gemini') {
-        return `# Gemini Gem Instructions: ${skill.title}\nCategory: ${catLabel} | Source: AccountHealthAppeals.com\n\n## Goal\n${skill.outcome}\n\n## Data You Will Receive\n${skill.inputHint}\n\n## Execution Rules\n${skill.prompt}\n`;
+        return `# Gemini Gem Instructions: ${skill.title}\nCategory: ${catLabel} | Source: Account Health Appeals\n\n## Goal\n${skill.outcome}\n\n## Data You Will Receive\n${skill.inputHint}\n\n## Execution Rules\n${skill.prompt}\n`;
       }
-      return `# ChatGPT Custom Instructions / Prompt: ${skill.title}\nCategory: ${catLabel} | Source: AccountHealthAppeals.com\n\n**What to paste below this prompt:** ${skill.inputHint}\n\n${skill.prompt}\n`;
+      return `# ChatGPT Custom Instructions / Prompt: ${skill.title}\nCategory: ${catLabel} | Source: Account Health Appeals\n\n**What to paste below this prompt:** ${skill.inputHint}\n\n${skill.prompt}\n`;
     }
 
     function downloadTextFile(filename, text, mime = 'text/markdown;charset=utf-8') {
@@ -1454,9 +1435,9 @@ TASKS:
     });
 
     function downloadAllSkills() {
-      const header = `# AccountHealthAppeals.com — 42 Free Amazon Seller AI Skills (${activeAi} Edition)\nGenerated from https://accounthealthappeals.com/ai-hub\nNeed live 1-on-1 setup, our self-hosted Seller Central + Ads MCP starter kit, or weekly Q&A? Visit https://accounthealthappeals.com/ai-hub#pro ($149/month, cancel anytime).\n\n`;
+      const header = `# Account Health Appeals — 42 Free Amazon Seller AI Skills (${activeAi} Edition)\nE-Commerce Solutions\nGenerated from https://accounthealthappeals.com/ai-hub\nNeed live 1-on-1 setup, our self-hosted Seller Central + Ads MCP starter kit, or weekly Q&A? Visit https://accounthealthappeals.com/ai-hub#pro ($149/month, cancel anytime). Refunds are handled case by case, in good faith.\n\n`;
       const body = SKILLS.map((s, idx) => `\n## ${idx + 1}. ${s.title} (${CATEGORY_META[s.cat].label})\n\n` + formatSkillForAi(s, activeAi)).join('\n---\n');
-      downloadTextFile(`AccountHealthAppeals-42-Amazon-AI-Skills-${activeAi}.md`, header + body);
+      downloadTextFile(`Account-Health-Appeals-42-Amazon-AI-Skills-${activeAi}.md`, header + body);
       showToast(`Downloaded all 42 skills for ${activeAi}!`);
     }
     $('#download-all-skills-btn').addEventListener('click', downloadAllSkills);

@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F2740" />
+  <title>Free Amazon AI Skills Hub &amp; Private Report Analyzers | AccountHealthAppeals.com</title>
+  <meta name="description" content="42 free ready-made Amazon seller AI skills for ChatGPT, Claude, and Gemini plus 100% private in-browser PPC Search Term and Business Report analyzers. Upgrade to Pro for $149/mo — less than half of $347/mo AI groups." />
+  <link rel="canonical" href="https://accounthealthappeals.com/ai-hub" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="Free Amazon AI Skills Hub for ChatGPT, Claude &amp; Gemini | AccountHealthAppeals.com" />
+  <meta property="og:description" content="42 free ready-to-use Amazon seller AI skills and private in-browser CSV report analyzers. Optional Pro Command Center with self-hosted Seller MCP and live 1-on-1 setup for $149/mo." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://accounthealthappeals.com/ai-hub" />
+  <meta property="og:image" content="https://accounthealthappeals.com/og-image.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "AccountHealthAppeals.com Free Amazon AI Skills Hub",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://accounthealthappeals.com/ai-hub",
+        "description": "42 free Amazon seller AI skills for ChatGPT, Claude, and Gemini, plus private in-browser Search Term and Business Report CSV analyzers and optional $149/month Pro Command Center with self-hosted Amazon MCP kit.",
+        "offers": [
+          { "@type": "Offer", "name": "Free Amazon AI Skills Hub", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Amazon AI Command Center Pro", "price": "149", "priceCurrency": "USD", "billingDuration": "P1M" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the Amazon AI Skills Library and CSV Analyzer really free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. All 42 Amazon seller AI skills for ChatGPT, Claude, and Gemini and both private in-browser report analyzers are free to use with no account required." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does my Seller Central CSV data get uploaded to your servers?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Both CSV analyzers run 100% locally inside your web browser. Your Search Term Reports and Business Reports never leave your device." }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Amazon AI Command Center Pro different from $347/month Amazon AI groups?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Pro is $149/month (saving $2,376/year compared to $347/month groups), works across ChatGPT, Claude, and Gemini, includes a self-hosted Amazon Seller MCP Starter Kit so your API credentials stay on your own computer, adds live 1-on-1 setup and weekly Q&A, and includes priority Account Health desk support." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Georgia', 'Iowan Old Style', 'Times New Roman', 'serif']
+          },
+          colors: {
+            aha: {
+              navy: '#0F2740',
+              navy2: '#1a3a55',
+              cream: '#F7F4EE',
+              paper: '#fffdf9',
+              line: '#e3d8c6',
+              green: '#0d7f5f',
+              greenDark: '#0a664c',
+              greenSoft: '#e3f4ec',
+              amber: '#f2a93b',
+              urgent: '#C4472C',
+              urgentDark: '#A83822'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #F7F4EE; color: #1b2a36; }
+    h1, h2, h3, .font-display { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
+    .tab-active { background-color: #0d7f5f; color: #ffffff; }
+    .tab-inactive { color: #dbe6f0; }
+    .tab-inactive:hover { background-color: rgba(255, 255, 255, 0.12); color: #ffffff; }
+    .tab-mobile-active { background-color: #0F2740; color: #ffffff; }
+    .tab-mobile-inactive { color: #53626e; }
+    .tab-mobile-inactive:hover { background-color: #ebe4d7; color: #0F2740; }
+    .cat-active { background-color: #0F2740; color: #ffffff; border-color: #0F2740; }
+    .cat-inactive { background-color: #fffdf9; color: #1b2a36; border-color: #e3d8c6; }
+    .cat-inactive:hover { border-color: #0F2740; background-color: #f3ede2; }
+    .ai-active { background-color: #0d7f5f; color: #ffffff; border-color: #0d7f5f; }
+    .ai-inactive { background-color: #ffffff; color: #1b2a36; border-color: #e3d8c6; }
+    .ai-inactive:hover { border-color: #0d7f5f; }
+    .toast-enter { animation: slideUp 0.22s ease-out forwards; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    pre.prompt-box { white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- Native AccountHealthAppeals.com Navy Header -->
+  <header class="bg-aha-navy text-white border-b border-white/10 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 shrink-0 group">
+        <img src="/mascot-stbernard.png" alt="AccountHealthAppeals mascot" width="36" height="36" class="w-9 h-9 rounded-full object-cover ring-2 ring-emerald-300/40 bg-white" />
+        <div class="leading-tight">
+          <span class="font-extrabold text-sm sm:text-base tracking-tight text-white block">AccountHealthAppeals.com</span>
+          <span class="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Free Amazon AI Hub
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Tool Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-aha-navy2/90 p-1 rounded-xl border border-white/10" aria-label="AI Hub tools">
+        <button type="button" data-tab="skills" class="nav-tab tab-active px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> 42 Free Skills
+        </button>
+        <button type="button" data-tab="analyzers" class="nav-tab tab-inactive px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Private CSV Analyzers
+        </button>
+        <button type="button" data-tab="pro" class="nav-tab tab-inactive px-3.5 py-1.5 rounded-lg text-sm font-semibold transition flex items-center gap-1.5">
+          <i data-lucide="plug-zap" class="w-4 h-4"></i> MCP &amp; Pro ($149/mo)
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="/scanner" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-300"></i> Listing Scanner
+        </a>
+        <button type="button" data-buy="sub-ai-pro" class="px-3.5 py-2 rounded-xl bg-aha-urgent hover:bg-aha-urgentDark text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 shadow-md">
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          <span>Go Pro &mdash; $149/mo</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Tabs -->
+    <div class="md:hidden bg-aha-paper border-t border-aha-line px-3 py-2 flex items-center gap-1 overflow-x-auto">
+      <button type="button" data-tab="skills" class="nav-tab-mobile tab-mobile-active flex-1 px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-center">42 Free Skills</button>
+      <button type="button" data-tab="analyzers" class="nav-tab-mobile tab-mobile-inactive flex-1 px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-center">CSV Analyzers</button>
+      <button type="button" data-tab="pro" class="nav-tab-mobile tab-mobile-inactive flex-1 px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap text-center">MCP &amp; Pro ($149)</button>
+    </div>
+  </header>
+
+  <!-- Compact Hero Banner -->
+  <section class="bg-aha-navy text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="inline-flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">Free Forever Core</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15">ChatGPT &middot; Claude &middot; Gemini</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">Pro at $149/mo &mdash; Half of $347/mo Groups</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-bold text-white leading-tight">
+            ChatGPT, Claude &amp; Gemini &mdash; Set Up for Amazon Sellers. Free.
+          </h1>
+          <p class="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
+            Use our 42 ready-made Amazon AI skills and 100% private in-browser report analyzers right now with zero signup. Want our self-hosted Seller Central + Ads MCP starter kit, live 1-on-1 setup, weekly Q&amp;A, and priority Account Health support? Upgrade to Pro for <strong class="text-white">$149/month</strong> (save $2,376/year vs. $347/mo accelerators).
+          </p>
+          <div id="checkout-canceled-banner" class="hidden rounded-xl bg-amber-500/20 border border-amber-300/40 px-4 py-2.5 text-sm text-amber-100">
+            Checkout was canceled &mdash; no charge was made. Keep using all 42 free skills and private analyzers anytime, or email <a href="mailto:help@accounthealthappeals.com" class="underline font-semibold text-white">help@accounthealthappeals.com</a> with questions.
+          </div>
+        </div>
+        <div class="lg:col-span-4 bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-emerald-300">
+            <span>Why Sellers Switch Here</span>
+            <span>27 Yrs on Amazon</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-100">
+            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>42 free skills</strong> &mdash; PPC, SEO, FBA fees, inventory, variations &amp; Account Health</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>Private CSV tools</strong> &mdash; runs locally in your browser; zero data uploaded</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>Pro is $149/mo</strong> &mdash; cancel anytime, 14-day guarantee, self-hosted MCP kit</span></li>
+          </ul>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" id="hero-download-all" class="flex-1 px-3.5 py-2 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-xs sm:text-sm font-bold transition text-center">
+              Download All 42 Skills (.md)
+            </button>
+            <button type="button" data-jump-tab="pro" class="px-3.5 py-2 rounded-xl bg-white text-aha-navy hover:bg-aha-cream text-xs sm:text-sm font-bold transition">
+              Compare Pro
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-8">
+
+    <!-- ==================== TAB 1: 42 FREE AI SKILLS LIBRARY ==================== -->
+    <section id="panel-skills" class="tab-panel space-y-5">
+      <!-- Controls Bar -->
+      <div class="bg-aha-paper rounded-2xl border border-aha-line p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-aha-navy">Free Amazon AI Skills Library</h2>
+            <p class="text-sm text-slate-600 mt-0.5">Pick your AI tool below, copy or download any skill as a ready-to-use <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">.md</code> file, and run it on your real numbers.</p>
+          </div>
+
+          <!-- AI Platform Switcher -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Format for:</span>
+            <div class="inline-flex rounded-xl border border-aha-line bg-aha-cream p-1 gap-1" role="group" aria-label="Choose AI assistant">
+              <button type="button" data-ai="Claude" class="ai-btn ai-active px-3 py-1.5 rounded-lg text-xs font-bold border transition">Claude</button>
+              <button type="button" data-ai="ChatGPT" class="ai-btn ai-inactive px-3 py-1.5 rounded-lg text-xs font-bold border transition">ChatGPT</button>
+              <button type="button" data-ai="Gemini" class="ai-btn ai-inactive px-3 py-1.5 rounded-lg text-xs font-bold border transition">Gemini</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search + Category Filters -->
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="skill-search" type="search" placeholder="Search 42 skills (e.g., TACoS, main image, Section 3, FBA dimension, variations)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-aha-line bg-white text-sm focus:outline-none focus:ring-2 focus:ring-aha-green focus:border-aha-green" />
+          </div>
+          <button type="button" id="download-all-skills-btn" class="px-4 py-2.5 rounded-xl bg-aha-navy hover:bg-aha-navy2 text-white text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 shrink-0">
+            <i data-lucide="download" class="w-4 h-4 text-emerald-300"></i> Download Full Pack (.md)
+          </button>
+        </div>
+
+        <div id="category-pills" class="flex flex-wrap gap-2">
+          <button type="button" data-cat="all" class="cat-btn cat-active px-3 py-1.5 rounded-full text-xs font-bold border transition">All Skills (42)</button>
+          <button type="button" data-cat="ppc" class="cat-btn cat-inactive px-3 py-1.5 rounded-full text-xs font-bold border transition">PPC &amp; Ads (7)</button>
+          <button type="button" data-cat="seo" class="cat-btn cat-inactive px-3 py-1.5 rounded-full text-xs font-bold border transition">Listing SEO &amp; Images (7)</button>
+          <button type="button" data-cat="profit" class="cat-btn cat-inactive px-3 py-1.5 rounded-full text-xs font-bold border transition">Profit &amp; FBA Fees (7)</button>
+          <button type="button" data-cat="inventory" class="cat-btn cat-inactive px-3 py-1.5 rounded-full text-xs font-bold border transition">Inventory &amp; Supply (7)</button>
+          <button type="button" data-cat="catalog" class="cat-btn cat-inactive px-3 py-1.5 rounded-full text-xs font-bold border transition">Catalog &amp; Variations (7)</button>
+          <button type="button" data-cat="health" class="cat-btn cat-inactive px-3 py-1.5 rounded-full text-xs font-bold border transition">Account Health &amp; Defense (7)</button>
+        </div>
+      </div>
+
+      <!-- Result Count -->
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-500 px-1">
+        <span id="skills-count-label">Showing 42 of 42 free skills</span>
+        <span>Tip: Pair with our <button type="button" data-jump-tab="analyzers" class="text-aha-green underline font-bold">Private CSV Analyzers</button> to auto-fill your real Seller Central numbers.</span>
+      </div>
+
+      <!-- Skills Grid -->
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 2: PRIVATE IN-BROWSER CSV ANALYZERS ==================== -->
+    <section id="panel-analyzers" class="tab-panel hidden space-y-6">
+      <!-- Local Privacy Guarantee Bar -->
+      <div class="bg-aha-greenSoft border border-emerald-300/70 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-aha-green text-white flex items-center justify-center shrink-0">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-aha-navy">100% Private &mdash; Runs Inside Your Browser</h2>
+            <p class="text-xs sm:text-sm text-slate-700">Your Seller Central CSVs are never uploaded to any server. Drop in your report, see wasted ad spend or low-conversion leaks instantly, and copy a clean prompt for ChatGPT, Claude, or Gemini.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYZER 1: PPC SEARCH TERM WASTED-SPEND FINDER -->
+      <div class="bg-aha-paper rounded-2xl border border-aha-line p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-aha-green">Analyzer 1 &middot; Sponsored Products</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-aha-navy mt-0.5">PPC Search Term Wasted-Spend Finder</h3>
+            <p class="text-sm text-slate-600 mt-1">Upload any Seller Central <strong>Search Term Report (.csv or .tsv)</strong> to flag zero-order bleeders, high-ACoS leaks, and exact-match winners.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="load-sample-str" class="px-3.5 py-2 rounded-xl bg-aha-cream hover:bg-stone-200 text-aha-navy border border-aha-line text-xs font-bold transition">Load Sample Report</button>
+            <label class="cursor-pointer px-4 py-2 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-xs sm:text-sm font-bold transition inline-flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="upload" class="w-4 h-4"></i> Upload Search Term CSV
+              <input id="str-file-input" type="file" accept=".csv,.tsv,.txt" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Threshold Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-aha-cream/70 border border-aha-line rounded-xl p-3.5">
+          <div>
+            <label for="str-target-acos" class="block text-xs font-bold text-aha-navy mb-1">Target ACoS (%)</label>
+            <input id="str-target-acos" type="number" min="1" max="150" value="28" class="w-full rounded-lg border border-aha-line bg-white px-3 py-1.5 text-sm font-semibold" />
+          </div>
+          <div>
+            <label for="str-min-clicks" class="block text-xs font-bold text-aha-navy mb-1">Min Clicks for 0-Order Bleeder</label>
+            <input id="str-min-clicks" type="number" min="1" max="100" value="8" class="w-full rounded-lg border border-aha-line bg-white px-3 py-1.5 text-sm font-semibold" />
+          </div>
+          <div class="flex items-end">
+            <button type="button" id="str-recalc-btn" class="w-full px-3 py-2 rounded-lg bg-aha-navy hover:bg-aha-navy2 text-white text-xs font-bold transition">Recalculate Thresholds</button>
+          </div>
+        </div>
+
+        <!-- STR Results Area -->
+        <div id="str-results" class="hidden space-y-4">
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="bg-white rounded-xl border border-aha-line p-3.5">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Total Spend</div>
+              <div id="kpi-str-spend" class="text-xl font-extrabold text-aha-navy mt-0.5">$0</div>
+            </div>
+            <div class="bg-white rounded-xl border border-aha-line p-3.5">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Ad Sales</div>
+              <div id="kpi-str-sales" class="text-xl font-extrabold text-aha-navy mt-0.5">$0</div>
+            </div>
+            <div class="bg-white rounded-xl border border-aha-line p-3.5">
+              <div class="text-[11px] font-bold uppercase text-slate-500">Blended ACoS</div>
+              <div id="kpi-str-acos" class="text-xl font-extrabold text-aha-navy mt-0.5">0%</div>
+            </div>
+            <div class="bg-red-50 rounded-xl border border-red-200 p-3.5">
+              <div class="text-[11px] font-bold uppercase text-red-700">Wasted Spend (0 Orders)</div>
+              <div id="kpi-str-waste" class="text-xl font-extrabold text-red-700 mt-0.5">$0</div>
+            </div>
+            <div class="bg-emerald-50 rounded-xl border border-emerald-200 p-3.5">
+              <div class="text-[11px] font-bold uppercase text-emerald-800">Exact-Match Winners</div>
+              <div id="kpi-str-winners" class="text-xl font-extrabold text-emerald-800 mt-0.5">0</div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex rounded-xl border border-aha-line bg-aha-cream p-1 gap-1">
+              <button type="button" data-str-view="bleeders" class="str-view-btn cat-active px-3 py-1.5 rounded-lg text-xs font-bold transition">0-Order Bleeders</button>
+              <button type="button" data-str-view="highacos" class="str-view-btn cat-inactive px-3 py-1.5 rounded-lg text-xs font-bold transition">High-ACoS Leaks</button>
+              <button type="button" data-str-view="winners" class="str-view-btn cat-inactive px-3 py-1.5 rounded-lg text-xs font-bold transition">Exact Winners</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="str-export-negatives" class="px-3.5 py-2 rounded-xl bg-white hover:bg-aha-cream text-aha-navy border border-aha-line text-xs font-bold transition inline-flex items-center gap-1.5">
+                <i data-lucide="download" class="w-4 h-4"></i> Export Negatives CSV
+              </button>
+              <button type="button" id="str-copy-ai-prompt" class="px-3.5 py-2 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-xs font-bold transition inline-flex items-center gap-1.5 shadow-sm">
+                <i data-lucide="copy" class="w-4 h-4"></i> Copy AI Action Prompt
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-aha-line bg-white">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-aha-navy text-white text-xs">
+                <tr>
+                  <th class="px-3.5 py-2.5">Search Term</th>
+                  <th class="px-3.5 py-2.5">Campaign</th>
+                  <th class="px-3.5 py-2.5 text-right">Clicks</th>
+                  <th class="px-3.5 py-2.5 text-right">Spend</th>
+                  <th class="px-3.5 py-2.5 text-right">Sales</th>
+                  <th class="px-3.5 py-2.5 text-right">Orders</th>
+                  <th class="px-3.5 py-2.5 text-right">ACoS</th>
+                </tr>
+              </thead>
+              <tbody id="str-table-body" class="divide-y divide-aha-line/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYZER 2: BREAKEVEN TACoS CALCULATOR + BUSINESS REPORT CONVERSION LEAK FINDER -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Breakeven TACoS & Unit Economics -->
+        <div class="lg:col-span-6 bg-aha-paper rounded-2xl border border-aha-line p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-aha-green">Tool 2 &middot; Unit Economics</span>
+            <h3 class="text-xl font-bold text-aha-navy mt-0.5">Breakeven ACoS &amp; TACoS Calculator</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Know your true profit floor before touching bids or running coupons.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="calc-price" class="block text-xs font-bold text-aha-navy mb-1">Selling Price ($)</label>
+              <input id="calc-price" type="number" step="0.01" value="34.99" class="calc-input w-full rounded-xl border border-aha-line bg-white px-3 py-2 text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="calc-cogs" class="block text-xs font-bold text-aha-navy mb-1">Landed COGS ($)</label>
+              <input id="calc-cogs" type="number" step="0.01" value="8.50" class="calc-input w-full rounded-xl border border-aha-line bg-white px-3 py-2 text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="calc-ref" class="block text-xs font-bold text-aha-navy mb-1">Referral Fee (%)</label>
+              <input id="calc-ref" type="number" step="0.5" value="15" class="calc-input w-full rounded-xl border border-aha-line bg-white px-3 py-2 text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="calc-fba" class="block text-xs font-bold text-aha-navy mb-1">FBA Fulfillment Fee ($)</label>
+              <input id="calc-fba" type="number" step="0.01" value="5.85" class="calc-input w-full rounded-xl border border-aha-line bg-white px-3 py-2 text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="calc-tacos" class="block text-xs font-bold text-aha-navy mb-1">Current TACoS (%)</label>
+              <input id="calc-tacos" type="number" step="0.5" value="14" class="calc-input w-full rounded-xl border border-aha-line bg-white px-3 py-2 text-sm font-semibold" />
+            </div>
+            <div>
+              <label for="calc-other" class="block text-xs font-bold text-aha-navy mb-1">Storage / Returns ($)</label>
+              <input id="calc-other" type="number" step="0.01" value="1.25" class="calc-input w-full rounded-xl border border-aha-line bg-white px-3 py-2 text-sm font-semibold" />
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-aha-navy text-white p-4 space-y-3">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-white/10 rounded-lg p-2.5">
+                <div class="text-[11px] text-slate-300 font-semibold">Breakeven ACoS</div>
+                <div id="out-be-acos" class="text-lg sm:text-xl font-extrabold text-emerald-300">0%</div>
+              </div>
+              <div class="bg-white/10 rounded-lg p-2.5">
+                <div class="text-[11px] text-slate-300 font-semibold">Net Profit / Unit</div>
+                <div id="out-net-unit" class="text-lg sm:text-xl font-extrabold text-white">$0.00</div>
+              </div>
+              <div class="bg-white/10 rounded-lg p-2.5">
+                <div class="text-[11px] text-slate-300 font-semibold">Net Margin</div>
+                <div id="out-net-margin" class="text-lg sm:text-xl font-extrabold text-amber-300">0%</div>
+              </div>
+            </div>
+            <div id="out-calc-verdict" class="text-xs text-emerald-200 font-semibold text-center"></div>
+            <button type="button" id="copy-profit-prompt" class="w-full py-2 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+              <i data-lucide="copy" class="w-4 h-4"></i> Copy AI Profit &amp; Bid Plan Prompt
+            </button>
+          </div>
+        </div>
+
+        <!-- Business Report Conversion Leak Analyzer -->
+        <div class="lg:col-span-6 bg-aha-paper rounded-2xl border border-aha-line p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-aha-green">Analyzer 2 &middot; Business Report</span>
+              <h3 class="text-xl font-bold text-aha-navy mt-0.5">ASIN Conversion Leak Finder</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Upload a Seller Central <strong>Detail Page Sales &amp; Traffic CSV</strong> to find high-traffic ASINs leaking sales.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button type="button" id="load-sample-biz" class="px-3 py-1.5 rounded-lg bg-aha-cream hover:bg-stone-200 text-aha-navy border border-aha-line text-xs font-bold transition">Sample</button>
+              <label class="cursor-pointer px-3.5 py-1.5 rounded-lg bg-aha-navy hover:bg-aha-navy2 text-white text-xs font-bold transition inline-flex items-center gap-1.5">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload CSV
+                <input id="biz-file-input" type="file" accept=".csv,.tsv,.txt" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div id="biz-empty" class="rounded-xl border border-dashed border-aha-line bg-aha-cream/50 p-6 text-center space-y-2">
+            <i data-lucide="bar-chart-3" class="w-8 h-8 text-aha-navy/50 mx-auto"></i>
+            <p class="text-sm font-semibold text-aha-navy">Drop your Seller Central Business Report CSV or click "Sample"</p>
+            <p class="text-xs text-slate-500">Flags ASINs with 100+ sessions and low Unit Session % (&lt; 10%) or Buy Box drops (&lt; 90%).</p>
+          </div>
+
+          <div id="biz-results" class="hidden space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="biz-summary-line" class="text-xs font-bold text-aha-navy"></span>
+              <button type="button" id="biz-copy-ai-prompt" class="px-3 py-1.5 rounded-lg bg-aha-green hover:bg-aha-greenDark text-white text-xs font-bold transition inline-flex items-center gap-1">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy AI Listing Fix Prompt
+              </button>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-aha-line bg-white max-h-72 overflow-y-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-aha-navy text-white sticky top-0">
+                  <tr>
+                    <th class="px-3 py-2">ASIN</th>
+                    <th class="px-3 py-2 text-right">Sessions</th>
+                    <th class="px-3 py-2 text-right">CVR %</th>
+                    <th class="px-3 py-2 text-right">Buy Box %</th>
+                    <th class="px-3 py-2 text-right">Sales</th>
+                    <th class="px-3 py-2">Flag</th>
+                  </tr>
+                </thead>
+                <tbody id="biz-table-body" class="divide-y divide-aha-line/70"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SELF-HOSTED MCP & PRO ($149/MO) ==================== -->
+    <section id="panel-pro" class="tab-panel hidden space-y-7">
+      <!-- Price Anchor Header -->
+      <div class="bg-aha-paper rounded-2xl border border-aha-line p-6 sm:p-8 shadow-sm text-center space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-aha-greenSoft text-aha-greenDark text-xs font-extrabold uppercase tracking-wider">Save $2,376/Year vs. $347/Month AI Groups</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-aha-navy">Keep the Free Tools Forever &mdash; or Go Pro for Half the Price</h2>
+        <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
+          Other Amazon AI communities charge <strong>$347/month</strong> just to get in the door. We give every seller 42 AI skills and private CSV analyzers free &mdash; and offer live 1-on-1 setup, our self-hosted Seller Central + Ads MCP starter kit, weekly Q&amp;A, and Account Health priority access for <strong>$149/month</strong>.
+        </p>
+      </div>
+
+      <!-- 3-Column Comparison -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+        <!-- Free Column -->
+        <div class="bg-aha-paper rounded-2xl border border-aha-line p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Self-Serve</span>
+              <h3 class="text-2xl font-bold text-aha-navy mt-1">Free AI Hub</h3>
+              <div class="mt-2 flex items-baseline gap-1">
+                <span class="text-4xl font-extrabold text-aha-navy font-display">$0</span>
+                <span class="text-sm text-slate-500 font-semibold">/ forever</span>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-aha-green shrink-0 mt-0.5"></i><span>All 42 Amazon AI skills (ChatGPT, Claude &amp; Gemini)</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-aha-green shrink-0 mt-0.5"></i><span>Full Markdown skill pack download</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-aha-green shrink-0 mt-0.5"></i><span>Private in-browser PPC Search Term Analyzer</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-aha-green shrink-0 mt-0.5"></i><span>Business Report Leak Finder &amp; Breakeven TACoS Calculator</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-aha-green shrink-0 mt-0.5"></i><span>Free Listing Risk Scanner &amp; Notice Decoder</span></li>
+            </ul>
+          </div>
+          <button type="button" data-jump-tab="skills" class="w-full py-3 rounded-xl border-2 border-aha-navy text-aha-navy hover:bg-aha-navy hover:text-white text-sm font-bold transition">
+            Use Free Hub Now
+          </button>
+        </div>
+
+        <!-- Pro Column (Featured) -->
+        <div class="bg-aha-navy text-white rounded-2xl border-2 border-emerald-400 p-6 flex flex-col justify-between space-y-5 shadow-xl relative">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-aha-green text-white text-xs font-extrabold uppercase tracking-wider shadow">
+            Most Popular &middot; Half the Cost
+          </div>
+          <div class="space-y-4 pt-1">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Live Setup + Self-Hosted MCP</span>
+              <h3 class="text-2xl font-bold text-white mt-1">AI Command Center Pro</h3>
+              <div class="mt-2 flex items-baseline gap-1.5">
+                <span class="text-4xl font-extrabold text-white font-display">$149</span>
+                <span class="text-sm text-emerald-200 font-semibold">/ month &middot; cancel anytime</span>
+              </div>
+              <p class="text-xs text-emerald-200 mt-1">14-day money-back guarantee &middot; No long-term contracts</p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-100">
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>Self-Hosted Amazon Seller MCP Starter Kit (.zip):</strong> Connect your own SP-API + Amazon Ads API &amp; local CSVs directly to Claude, ChatGPT, or Gemini &mdash; your credentials never leave your machine</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>Live 1-on-1 Setup Call:</strong> We configure your workspace, MCP server, and first 3 workflows together</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>Monthly Updated Pro Skills &amp; Playbooks</strong> + all 3 commercial PDF rescue &amp; ungating kits unlocked immediately</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>Weekly Live Operator Q&amp;A &amp; Teardowns</strong> (bring your listings, PPC, or catalog issues)</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>Account Health Edge:</strong> Priority desk reviews + 15% member discount on reinstatement, ungating &amp; ASIN recovery</span></li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <button type="button" data-buy="sub-ai-pro" class="w-full py-3.5 rounded-xl bg-aha-urgent hover:bg-aha-urgentDark text-white text-sm font-extrabold transition shadow-md flex items-center justify-center gap-2">
+              <i data-lucide="lock" class="w-4 h-4"></i> Start Pro &mdash; $149/month
+            </button>
+            <p class="text-[11px] text-center text-slate-300">Secure Stripe Checkout &middot; Instant kit download &middot; Cancel anytime via email</p>
+          </div>
+        </div>
+
+        <!-- Competitor Comparison Column -->
+        <div class="bg-stone-100/80 rounded-2xl border border-aha-line p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Typical Agency AI Groups</span>
+              <h3 class="text-2xl font-bold text-slate-700 mt-1">Other Accelerators</h3>
+              <div class="mt-2 flex items-baseline gap-1">
+                <span class="text-4xl font-extrabold text-slate-700 font-display line-through decoration-red-500/70">$347</span>
+                <span class="text-sm text-slate-500 font-semibold">/ month ($4,164/yr)</span>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-600">
+              <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-red-500 shrink-0 mt-0.5"></i><span>No free skills or free CSV tools to test before applying</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-red-500 shrink-0 mt-0.5"></i><span>Gated behind a sales call that pitches done-for-you agency retainers</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-red-500 shrink-0 mt-0.5"></i><span>Often limited to ChatGPT &amp; Claude only</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-red-500 shrink-0 mt-0.5"></i><span>Your Seller Central API access runs through their hosted server</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-red-500 shrink-0 mt-0.5"></i><span>No dedicated Section 3, IP, or Account Health appeal defense</span></li>
+            </ul>
+          </div>
+          <div class="rounded-xl bg-white border border-aha-line p-3 text-center text-xs font-bold text-aha-navy">
+            You keep $2,376/year in your pocket &mdash; and keep full control of your Seller Central data.
+          </div>
+        </div>
+      </div>
+
+      <!-- Free 15-Min Setup Check Intake Form -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 bg-aha-paper rounded-2xl border border-aha-line p-6 shadow-sm space-y-4">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-aha-green">What&rsquo;s Inside the Self-Hosted MCP Starter Kit</span>
+          <h3 class="text-xl font-bold text-aha-navy">Your Data Stays on Your Own Computer</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Instead of handing your Seller Central keys to a third-party agency server, our zero-dependency Node.js MCP starter kit runs locally on your Mac or PC and connects directly to Claude Desktop, ChatGPT, or Gemini:
+          </p>
+          <ul class="space-y-2 text-sm text-slate-700">
+            <li class="flex items-start gap-2"><i data-lucide="terminal" class="w-4 h-4 text-aha-green shrink-0 mt-0.5"></i><span><strong>Direct SP-API Read Tools:</strong> Recent orders and live FBA inventory summaries using your own developer credentials.</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="bar-chart-2" class="w-4 h-4 text-aha-green shrink-0 mt-0.5"></i><span><strong>Amazon Ads API + Local CSV Tools:</strong> Inspect active Sponsored Products campaigns and local Search Term reports in one chat.</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="shield-alert" class="w-4 h-4 text-aha-green shrink-0 mt-0.5"></i><span><strong>Built-In Approval Log:</strong> Every proposed bid or listing change writes to <code class="text-xs bg-stone-100 px-1 rounded">changes.log.jsonl</code> for your review before anything goes live.</span></li>
+          </ul>
+          <div class="rounded-xl bg-aha-cream border border-aha-line p-3.5 text-xs text-slate-700">
+            <strong>Need emergency suspension help instead?</strong> Check our flat-fee <a href="/#pricing" class="text-aha-green font-bold underline">Account Rescue &amp; POA plans ($249&ndash;$1,299)</a> or <a href="/decoder" class="text-aha-green font-bold underline">Free Notice Decoder</a>.
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-aha-paper rounded-2xl border border-aha-line p-6 shadow-sm space-y-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-aha-green">Not Sure Yet?</span>
+            <h3 class="text-xl font-bold text-aha-navy mt-0.5">Request a Free 15-Min AI Setup Review</h3>
+            <p class="text-sm text-slate-600 mt-1">Tell us what you sell and which workflow you want to automate first. We&rsquo;ll reply the same business day from <a href="mailto:help@accounthealthappeals.com" class="text-aha-green font-semibold underline">help@accounthealthappeals.com</a>.</p>
+          </div>
+          <form id="ai-hub-intake-form" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="ai-name" class="block text-xs font-bold text-aha-navy mb-1">Your Name</label>
+                <input id="ai-name" name="name" type="text" required placeholder="First &amp; last name" class="w-full rounded-xl border border-aha-line bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-aha-green" />
+              </div>
+              <div>
+                <label for="ai-email" class="block text-xs font-bold text-aha-navy mb-1">Email Address</label>
+                <input id="ai-email" name="email" type="email" required placeholder="you@yourbrand.com" class="w-full rounded-xl border border-aha-line bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-aha-green" />
+              </div>
+            </div>
+            <div>
+              <label for="ai-tool" class="block text-xs font-bold text-aha-navy mb-1">Which AI do you mainly use?</label>
+              <select id="ai-tool" name="aiTool" class="w-full rounded-xl border border-aha-line bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-aha-green">
+                <option value="Claude">Claude</option>
+                <option value="ChatGPT">ChatGPT</option>
+                <option value="Gemini">Gemini</option>
+                <option value="Not sure yet">Not sure yet &mdash; help me pick</option>
+              </select>
+            </div>
+            <div>
+              <label for="ai-goal" class="block text-xs font-bold text-aha-navy mb-1">What do you want AI to take off your plate first?</label>
+              <textarea id="ai-goal" name="notes" rows="3" required placeholder="e.g., Cutting wasted PPC spend, fixing variation flat files, monitoring account health, or setting up the self-hosted MCP..." class="w-full rounded-xl border border-aha-line bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-aha-green"></textarea>
+            </div>
+            <button id="ai-intake-btn" type="submit" class="w-full py-2.5 rounded-xl bg-aha-navy hover:bg-aha-navy2 text-white text-sm font-bold transition">
+              Send My Setup Question
+            </button>
+            <p id="ai-intake-status" class="text-xs font-semibold text-aha-green min-h-[1rem]" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Compact FAQ -->
+      <div class="bg-aha-paper rounded-2xl border border-aha-line p-6 shadow-sm space-y-3">
+        <h3 class="text-xl font-bold text-aha-navy">Common Questions</h3>
+        <div class="divide-y divide-aha-line">
+          <details class="py-3" open>
+            <summary class="font-bold text-sm text-aha-navy cursor-pointer">Do I need my own ChatGPT, Claude, or Gemini account?</summary>
+            <p class="text-sm text-slate-600 mt-1.5">Yes. Our 42 free skills and Pro MCP kit run directly inside whichever AI assistant you already use (even free tiers work for the skills; paid plans give higher usage limits and desktop MCP support).</p>
+          </details>
+          <details class="py-3">
+            <summary class="font-bold text-sm text-aha-navy cursor-pointer">How do I cancel AI Command Center Pro?</summary>
+            <p class="text-sm text-slate-600 mt-1.5">Email <a href="mailto:help@accounthealthappeals.com" class="text-aha-green font-semibold underline">help@accounthealthappeals.com</a> anytime and we cancel immediately and confirm in writing. Plus, new Pro members are covered by our 14-day money-back guarantee.</p>
+          </details>
+          <details class="py-3">
+            <summary class="font-bold text-sm text-aha-navy cursor-pointer">Are my CSV uploads or API credentials stored on your servers?</summary>
+            <p class="text-sm text-slate-600 mt-1.5">Never. The CSV analyzers on this page run 100% locally in your browser, and the Pro MCP Starter Kit runs locally on your own computer using your own credentials.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-aha-navy text-slate-300 border-t border-white/10 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between gap-4 text-xs sm:text-sm">
+      <div class="space-y-1">
+        <div class="font-bold text-white">AccountHealthAppeals.com (E-commerce Solutions)</div>
+        <div>27 Combined Years on Amazon &middot; Email: <a href="mailto:help@accounthealthappeals.com" class="text-emerald-300 underline">help@accounthealthappeals.com</a></div>
+        <div class="text-xs text-slate-400">Independent e-commerce consultancy. Not affiliated with, endorsed by, or connected to Amazon.com, Inc.</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-semibold">
+        <a href="/" class="hover:text-white">Home</a>
+        <a href="/scanner" class="hover:text-white">Listing Scanner</a>
+        <a href="/decoder" class="hover:text-white">Notice Decoder</a>
+        <a href="/compare" class="hover:text-white">Compare</a>
+        <a href="/blog" class="hover:text-white">Blog</a>
+        <a href="/terms" class="hover:text-white">Terms</a>
+        <a href="/privacy" class="hover:text-white">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-aha-navy text-white px-4 py-3 rounded-xl shadow-lg border border-emerald-400/40 text-xs sm:text-sm font-bold flex items-center gap-2"></div>
+
+  <script src="/pay.js" defer></script>
+  <script>
+  (function() {
+    // ==================== 42 FREE READY-MADE AMAZON AI SKILLS ====================
+    const CATEGORY_META = {
+      ppc: { label: 'PPC & Ads', badge: 'bg-blue-50 text-blue-800 border-blue-200' },
+      seo: { label: 'Listing SEO & Images', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+      profit: { label: 'Profit & FBA Fees', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
+      inventory: { label: 'Inventory & Supply', badge: 'bg-purple-50 text-purple-800 border-purple-200' },
+      catalog: { label: 'Catalog & Variations', badge: 'bg-cyan-50 text-cyan-800 border-cyan-200' },
+      health: { label: 'Account Health & Defense', badge: 'bg-red-50 text-red-800 border-red-200' }
+    };
+
+    const SKILLS = [
+      // --- PPC & ADS (7) ---
+      {
+        id: 'ppc-search-term-bleeder',
+        cat: 'ppc',
+        title: 'Search Term Bleeder & Negative Keyword Audit',
+        timeSaved: 'Saves 2 hrs/wk',
+        outcome: 'Finds zero-order spend leaks and builds a ready-to-upload Negative Exact/Phrase list.',
+        inputHint: 'Paste your 30-day Search Term Report rows (or summary from our CSV Analyzer).',
+        prompt: `You are a senior Amazon PPC strategist managing profit-first Sponsored Products campaigns.
+INPUT: I will paste my Amazon Search Term Report data and my Target ACoS ([INSERT TARGET ACOS %]).
+TASKS:
+1. Identify all zero-order search terms with >= 8 clicks or spend >= 1x my target CPA. Rank by highest wasted spend first.
+2. Flag irrelevant root words appearing across multiple terms as Negative Phrase candidates; keep ambiguous terms as Negative Exact only.
+3. Identify high-ACoS terms (converting, but above Target ACoS) and calculate exact bid reduction percentages: New Bid = Current CPC * (Target ACoS / Actual ACoS), capped at a 25% cut per cycle.
+4. Output two clean Markdown tables: (A) Negative Keywords Bulk Upload List (Campaign, Ad Group, Term, Match Type, Spend Saved), and (B) Bid Cuts List.`
+      },
+      {
+        id: 'ppc-exact-harvester',
+        cat: 'ppc',
+        title: 'Winning Keyword Harvester (Auto/Broad to Exact)',
+        timeSaved: 'Saves 90 min/wk',
+        outcome: 'Isolates converting search terms from Auto/Broad campaigns into controlled Single-Keyword Exact campaigns.',
+        inputHint: 'Paste Search Term rows with >= 2 orders from Auto, Broad, or Phrase campaigns.',
+        prompt: `You are an Amazon Ads scaling architect.
+INPUT: Below are converting search terms from my Auto/Broad/Phrase campaigns plus my breakeven ACoS ([INSERT %]).
+TASKS:
+1. Select terms with >= 2 orders and ACoS <= Breakeven ACoS.
+2. Group them into tight intent clusters (max 5 keywords per Exact ad group) so budgets stay concentrated on top rankers.
+3. Recommend starting Exact bid (typically 10-15% above historical CPC for top-converting terms) and specify whether to add a Negative Exact in the source Auto/Broad campaign to prevent cannibalization.
+4. Output a clean Campaign Build Table + Launch Checklist.`
+      },
+      {
+        id: 'ppc-tacos-profit-audit',
+        cat: 'ppc',
+        title: 'TACoS vs. Organic Rank Diagnostic',
+        timeSaved: 'Saves 1 hr/wk',
+        outcome: 'Diagnoses whether ad spend is actually lifting organic sales or quietly eating net margin.',
+        inputHint: 'Paste last 4–8 weeks of Total Sales, Ad Sales, Ad Spend, and Unit Margin by ASIN.',
+        prompt: `You are an Amazon brand P&L advisor focused on Total ACoS (TACoS) and contribution profit.
+INPUT: Here are my weekly Total Sales, Ad Sales, Ad Spend, and pre-ad Unit Margin by ASIN.
+TASKS:
+1. Calculate weekly ACoS, TACoS, Organic Sales Share %, and Post-Ad Contribution Profit for each ASIN.
+2. Classify each ASIN into one of 4 buckets: (a) Scale Aggressively, (b) Optimize Efficiency, (c) Over-Reliant on Ads (organic not sticking), or (d) Margin Emergency.
+3. For every ASIN in buckets (c) and (d), pinpoint whether the bottleneck is click-through rate, conversion rate, or overbidding, and give 3 concrete actions for the next 7 days.`
+      },
+      {
+        id: 'ppc-placement-multiplier',
+        cat: 'ppc',
+        title: 'Placement Bid Multiplier Optimizer (Top of Search vs. Product Pages)',
+        timeSaved: 'Saves 45 min/wk',
+        outcome: 'Recalibrates base bids and Top-of-Search modifiers so you stop overpaying on weak placements.',
+        inputHint: 'Paste Campaign Placement Report (Top of Search, Rest of Search, Product Pages).',
+        prompt: `You are an Amazon PPC bidding analyst.
+INPUT: Here is my Sponsored Products Placement report (Impressions, Clicks, CTR, CPC, Spend, Sales, Orders, ACoS by placement) and Target ACoS ([INSERT %]).
+TASKS:
+1. Compare conversion rate (CVR) and ACoS across Top of Search, Rest of Search, and Product Pages for each campaign.
+2. Calculate the ideal Base Bid + Placement % Modifier combo so the worst placement stays profitable while the winning placement gets enough bid to hold share.
+3. Warn me if any campaign is overspending on Product Pages with < half the CVR of Top of Search.
+4. Output a clean Before vs. After Bid & Placement Adjustment Table.`
+      },
+      {
+        id: 'ppc-sbv-video-script',
+        cat: 'ppc',
+        title: 'Sponsored Brands Video Ad Script Builder (30-Sec Silent-First)',
+        timeSaved: 'Saves 2 hrs',
+        outcome: 'Turns real customer reviews into a high-CTR, mute-friendly Amazon video ad storyboard.',
+        inputHint: 'Paste your top 15 5-star reviews and top 10 competitor 1–3 star complaints.',
+        prompt: `You are a direct-response Amazon creative director specializing in Sponsored Brands Video (SBV).
+INPUT: Below are my product features, top positive reviews, and competitor negative reviews.
+TASKS:
+1. Write a 25–30 second SBV storyboard designed to hook mobile shoppers in the first 2 seconds WITHOUT sound.
+2. Include timestamped rows (0–2s Hook, 2–8s Problem/Proof, 8–18s Key Differentiator, 18–25s Social Proof/Demo, 25–30s Brand & CTA) with exact On-Screen Text (large, readable on a phone), Visual Shot Direction, and Compliance Check (no prohibited claims or Amazon badges).
+3. Suggest 3 alternative opening hooks to split test.`
+      },
+      {
+        id: 'ppc-competitor-asin-miner',
+        cat: 'ppc',
+        title: 'Competitor ASIN Product-Targeting Conquest Matrix',
+        timeSaved: 'Saves 1 hr',
+        outcome: 'Identifies weaker rival ASINs (higher price, fewer reviews, lower rating) to target directly.',
+        inputHint: 'Paste your product specs/price/rating + 10–20 competing ASINs from search results.',
+        prompt: `You are an Amazon conquest advertising strategist.
+INPUT: Here is my product (Price, Rating, Review Count, Key Edge) and a list of competing ASINs.
+TASKS:
+1. Score each competitor ASIN 1–10 as a Product Targeting conquest opportunity based on: (a) they cost more than me, (b) lower star rating (<4.3), (c) missing key feature/pack value I offer, or (d) weaker main image/title clarity.
+2. Split winners into Tier 1 (Strong Advantage — aggressive Exact ASIN targeting) and Tier 2 (Close Match — conservative defensive bids).
+3. Suggest Sponsored Display & Sponsored Products product-targeting structure with daily budget caps.`
+      },
+      {
+        id: 'ppc-launch-blueprint',
+        cat: 'ppc',
+        title: 'New ASIN 30-Day PPC Launch Blueprint',
+        timeSaved: 'Saves 3 hrs',
+        outcome: 'Creates a disciplined launch campaign map that builds rank without burning cash on broad noise.',
+        inputHint: 'Paste your new ASIN title, price, 10–15 primary keywords, and launch daily budget.',
+        prompt: `You are an Amazon product launch strategist.
+INPUT: Product details, price, margin, top 15 target keywords, and total 30-day launch ad budget ([INSERT $]).
+TASKS:
+1. Design a 4-campaign launch architecture: (1) Hero Exact Ranking (top 3–5 highest-intent terms), (2) Mid-Tail Exact/Phrase Discovery, (3) Tight Auto (Close Match + Substitutes separated), and (4) Brand/Variant Defense.
+2. Set exact daily budget splits, starting bid rules, and Week 1 / Week 2 / Week 3 / Week 4 optimization gates.
+3. List 5 launch mistakes to avoid so I protect inventory velocity and avoid early stockouts.`
+      },
+
+      // --- LISTING SEO & MAIN IMAGES (7) ---
+      {
+        id: 'seo-main-image-tester',
+        cat: 'seo',
+        title: 'Main Image CTR Upgrade & Split-Test Brief',
+        timeSaved: 'Saves 2 hrs',
+        outcome: 'Designs 3 compliant main-image concepts to beat your top 5 search-result competitors on mobile.',
+        inputHint: 'Paste your main keyword, product description, and what top 5 competitors show in search.',
+        prompt: `You are an Amazon CTR optimization specialist.
+INPUT: My main search keyword, product details, and notes on what the top 5 competing listings show in their main images.
+TASKS:
+1. Diagnose why shoppers scroll past average listings in this search result on mobile.
+2. Propose 3 Amazon-compliant Main Image concepts (pure white #FFFFFF background, 85%+ frame fill, zero fake badges/text overlays) that increase visual stop-rate using angle, packaging callouts (physical box/label only), count/size visibility, or accessory framing.
+3. For each concept, write a clear designer/photographer brief + Manage Your Experiments split-test hypothesis (metric: CTR and Sessions-to-Order).`
+      },
+      {
+        id: 'seo-rufus-listing-rewriter',
+        cat: 'seo',
+        title: 'Rufus AI-Search & Human Conversion Listing Rewriter',
+        timeSaved: 'Saves 2 hrs',
+        outcome: 'Rewrites title and 5 bullets for both traditional Amazon SEO and Rufus conversational AI search.',
+        inputHint: 'Paste your current title, bullets, top 15 keywords, and key customer use-cases.',
+        prompt: `You are an Amazon listing copywriter trained on both A9/COSMO keyword indexing and Rufus AI question-answering.
+INPUT: My current title, bullets, target keywords, and real buyer questions/use-cases.
+TASKS:
+1. Rewrite the Title (under 200 chars, front-loaded primary keyword + key attribute + pack/size, mobile-readable first 80 chars, no promotional fluff).
+2. Rewrite 5 Benefit-First Bullet Points (200–250 chars each) that naturally answer the top buyer questions Rufus surfaces (compatibility, sizing, materials, care, who it's for).
+3. Scrub ALL restricted medical/pesticide/guarantee trigger words so the copy stays 100% policy-safe.
+4. Provide a keyword coverage checklist showing where each priority keyword landed.`
+      },
+      {
+        id: 'seo-backend-search-terms',
+        cat: 'seo',
+        title: 'Backend Generic Keywords Byte-Maximizer (249 Bytes)',
+        timeSaved: 'Saves 45 min',
+        outcome: 'Packs high-value synonyms, Spanish terms, and long-tails into Amazon’s strict byte cap with zero waste.',
+        inputHint: 'Paste your live Title + Bullets + master keyword list.',
+        prompt: `You are an Amazon catalog indexing specialist.
+INPUT: My live Title, Bullets, and candidate keyword list.
+TASKS:
+1. Strip out every word already indexed in my Title or Bullets, plus brand names, competitor trademarks, ASINs, punctuation, and filler words ("best", "cheap", "free").
+2. Add high-intent synonyms, common spelling variants, use-case nouns, and relevant US Spanish buyer terms where applicable.
+3. Build a clean space-separated Generic Keywords string strictly under 249 UTF-8 bytes (report exact byte count).
+4. List any remaining high-value terms to place in Subject Matter / Intended Use / A+ Image Alt-Text.`
+      },
+      {
+        id: 'seo-aplus-storyboard',
+        cat: 'seo',
+        title: 'Premium A+ Content & Comparison Chart Storyboard',
+        timeSaved: 'Saves 3 hrs',
+        outcome: 'Maps out a 6-module A+ page + cross-sell comparison table that lifts conversion and average order value.',
+        inputHint: 'Paste your product details, brand story, top 3 objections, and sister ASINs.',
+        prompt: `You are an Amazon Brand Registry CRO designer.
+INPUT: My product details, top customer objections, and sister ASINs in my catalog.
+TASKS:
+1. Map out a 6-module A+ Content wireframe (Module Type, Headline, Copy under 60 words/module, Visual Direction, and 100-char SEO Image Alt-Text for every image slot).
+2. Design a 4-column Product Comparison Chart that cross-sells my own variations/sister ASINs and keeps shoppers inside my brand.
+3. Ensure zero restricted claims, external URLs, pricing mentions, or warranty traps.`
+      },
+      {
+        id: 'seo-review-pain-miner',
+        cat: 'seo',
+        title: 'Customer Review & Q&A Goldmine Extractor',
+        timeSaved: 'Saves 1.5 hrs',
+        outcome: 'Extracts exact buyer phrases, hidden defects, and conversion objections from raw reviews.',
+        inputHint: 'Paste 20–50 reviews (yours and/or top competitors’ 1–4 star reviews).',
+        prompt: `You are an Amazon consumer insights analyst.
+INPUT: Raw customer reviews for my product and/or top competitors.
+TASKS:
+1. Cluster feedback into: (a) Top 5 Purchase Drivers (verbatim buyer phrases), (b) Top 5 Complaints/Return Reasons, and (c) Unanswered Questions causing hesitation.
+2. Map each complaint to either a Listing Copy Fix, an Image Callout Fix, or a Product/Packaging Improvement.
+3. Draft 5 high-impact FAQ / Infographic callouts using customers' own natural language.`
+      },
+      {
+        id: 'seo-bullet-conversion-upgrade',
+        cat: 'seo',
+        title: 'Mobile-First Bullet & Infographic Callout Overhaul',
+        timeSaved: 'Saves 1 hr',
+        outcome: 'Turns dense wall-of-text bullets into scannable benefits + matching 6-slot secondary image plan.',
+        inputHint: 'Paste your current 5 bullets and product specs.',
+        prompt: `You are an Amazon conversion rate optimization expert.
+INPUT: Current 5 bullet points and core specs.
+TASKS:
+1. Audit what is weak (feature-dumping, unreadable mobile blocks, missing proof, or policy risk).
+2. Rewrite all 5 bullets with crisp scannable lead-ins (3–4 words) followed by tangible buyer benefit and concrete spec/proof.
+3. Map Bullets 1–5 into a 6-image Secondary Gallery Blueprint (Hero Infographic, Size/Dimensions, How It Works, Comparison vs. Generic, Lifestyle Use-Case, Packaging/What's Included).`
+      },
+      {
+        id: 'seo-competitor-gap-audit',
+        cat: 'seo',
+        title: 'Top-5 Competitor Listing & Offer Gap Analyzer',
+        timeSaved: 'Saves 1.5 hrs',
+        outcome: 'Reveals exactly why rivals outrank or out-convert you—and where you can beat them.',
+        inputHint: 'Paste your ASIN summary alongside 3–5 top-ranking competitor listings.',
+        prompt: `You are an Amazon category strategist.
+INPUT: My listing details vs. 3–5 top-ranking competitors in my niche.
+TASKS:
+1. Build a structured Comparison Matrix across Price, Value/Pack Size, Title Clarity, Review Count/Rating, Image Quality, and Key Positioning Hook.
+2. Identify 3 clear "Unclaimed Angles" none of the top 5 are emphasizing well.
+3. Give me a prioritized 14-day action plan ranked by highest conversion lift for lowest effort.`
+      },
+
+      // --- PROFIT, PRICING & FBA FEES (7) ---
+      {
+        id: 'profit-breakeven-tacos',
+        cat: 'profit',
+        title: 'SKU-Level Unit Economics & Breakeven TACoS Auditor',
+        timeSaved: 'Saves 1.5 hrs',
+        outcome: 'Uncovers hidden money-losing SKUs after FBA fees, storage, returns, and ad spend.',
+        inputHint: 'Paste SKU prices, COGS, FBA fees, referral %, ad spend, and return rates.',
+        prompt: `You are an Amazon CFO and unit-economics specialist.
+INPUT: Here is my SKU-level pricing, landed COGS, Amazon referral fee, FBA fulfillment fee, storage/returns, and ad spend.
+TASKS:
+1. Compute exact Contribution Margin ($ and %), Breakeven ACoS, Current Net Profit/Unit, and Monthly Net Profit per SKU.
+2. Rank SKUs from most profitable to money-losing.
+3. For every SKU under 15% net margin, model 3 concrete levers: (a) Price increase test (+$1 to +$3), (b) FBA size-tier re-measurement/packaging trim, and (c) Ad spend/TACoS ceiling adjustment.`
+      },
+      {
+        id: 'profit-fba-dimension-claim',
+        cat: 'profit',
+        title: 'FBA Dimension Overcharge & Cubiscan Claim Finder',
+        timeSaved: 'Saves 1 hr',
+        outcome: 'Spots FBA size-tier overcharges and writes a clean Seller Support re-measurement & reimbursement case.',
+        inputHint: 'Paste your actual packaged dimensions/weight vs. Amazon Fee Preview report dimensions.',
+        prompt: `You are an Amazon FBA fee audit specialist.
+INPUT: My actual packaged product dimensions/weight vs. what Amazon is billing in my FBA Fee Preview report.
+TASKS:
+1. Identify every SKU where Amazon's recorded length/width/height/weight bumps the item into a higher FBA size tier or higher weight bracket (note dimensional weight vs. unit weight).
+2. Calculate estimated monthly and 90-day retroactive overcharge per SKU.
+3. Draft a concise, factual Seller Support Cubiscan Re-measurement & Fee Reimbursement request for each flagged SKU (including required photo proof checklist: item on calibrated scale + ruler on all 3 sides).`
+      },
+      {
+        id: 'profit-storage-surcharge-killer',
+        cat: 'profit',
+        title: 'Aged Inventory & Low-Inventory Fee Eliminator',
+        timeSaved: 'Saves 1 hr',
+        outcome: 'Builds an exact action plan to avoid 181+ day aged surcharges and low-inventory-level fees.',
+        inputHint: 'Paste your FBA Inventory Age / Health report rows.',
+        prompt: `You are an Amazon FBA fee minimization strategist.
+INPUT: My FBA Inventory Age report (units aged 91–180, 181–270, 271–365+, days of supply, and estimated surcharge).
+TASKS:
+1. Calculate total upcoming 30-day storage & aged inventory surcharges by SKU.
+2. For each at-risk SKU, recommend the highest-cash-recovery exit: (a) Targeted Coupon/Price Drop, (b) Amazon Outlet Deal, (c) Removal/Multi-Channel Fulfillment, or (d) Liquidation — showing break-even math for each option.
+3. Also flag any fast movers under 28 days of supply at risk of Low-Inventory-Level Fees.`
+      },
+      {
+        id: 'profit-price-elasticity-sim',
+        cat: 'profit',
+        title: 'Price Increase & Margin Sensitivity Simulator',
+        timeSaved: 'Saves 45 min',
+        outcome: 'Shows how much unit volume you can afford to lose on a $1–$4 price hike and still make MORE profit.',
+        inputHint: 'Paste your current price, daily units, landed COGS, and FBA/referral fees.',
+        prompt: `You are an e-commerce pricing economist.
+INPUT: My current selling price, daily unit velocity, landed COGS, referral fee %, FBA fee, and current TACoS.
+TASKS:
+1. Build a sensitivity table testing price changes of -$2, -$1, +$1, +$2, +$3, and +$5 (accounting for referral fee scaling and any low-price FBA fee threshold crossings like $10).
+2. Calculate the exact Maximum Acceptable Velocity Drop (%) at each higher price point where total daily profit stays equal or rises.
+3. Recommend a low-risk 7-day price-test protocol that protects Buy Box eligibility.`
+      },
+      {
+        id: 'profit-reimbursement-checklist',
+        cat: 'profit',
+        title: 'Lost, Damaged & Unreturned Refund Reimbursement Auditor',
+        timeSaved: 'Saves 1.5 hrs',
+        outcome: 'Audits FBA ledger discrepancies and drafts policy-compliant reimbursement cases.',
+        inputHint: 'Paste FBA Inventory Ledger adjustments, Inbound Shipment discrepancies, or refund-without-return rows.',
+        prompt: `You are an Amazon FBA reimbursement auditor.
+INPUT: My FBA inventory adjustments, shipment receiving discrepancies, or customer refunds past 45 days with no return.
+TASKS:
+1. Group claimable items by Amazon reimbursement window and eligibility rule (Inbound Missing, Warehouse Lost/Damaged, Refund Not Returned after 45 days, Customer Return Damaged/Swapped).
+2. Filter out items already reimbursed or outside the filing window so I never submit invalid claims.
+3. Draft crisp, single-issue Seller Support case templates with exact Shipment IDs, FNSKUs, Transaction IDs, and proof-of-ownership checklist.`
+      },
+      {
+        id: 'profit-sku-pnl-diagnostic',
+        cat: 'profit',
+        title: 'Monthly Amazon P&L Executive Summary Builder',
+        timeSaved: 'Saves 2 hrs/mo',
+        outcome: 'Turns messy Seller Central Date Range Transaction exports into a clean 1-page owner P&L.',
+        inputHint: 'Paste your Monthly Summary / Date Range Transaction totals and COGS.',
+        prompt: `You are an e-commerce fractional CFO.
+INPUT: My Seller Central Monthly Date Range Summary (Product Sales, Promo Rebates, Refunds, Selling Fees, FBA Fees, Ad Spend, Storage, Other) and total COGS.
+TASKS:
+1. Produce a clean, board-ready Monthly Amazon P&L table showing Dollars and % of Gross Sales for every line item.
+2. Benchmark my Refund Rate %, Promo %, Ad Spend (TACoS) %, FBA Fee %, and Net Operating Margin % against healthy category norms.
+3. Highlight the #1 and #2 biggest dollar leaks and give concrete targets for next month.`
+      },
+      {
+        id: 'profit-promo-deal-roi',
+        cat: 'profit',
+        title: 'Coupon, Prime Deal & Lightning Deal ROI Calculator',
+        timeSaved: 'Saves 45 min',
+        outcome: 'Tests whether a Deal fee + discount actually nets profit or loses money once coupon fees hit.',
+        inputHint: 'Paste product price, margin, proposed discount %, deal/coupon fee, and expected unit lift.',
+        prompt: `You are an Amazon promotions profitability analyst.
+INPUT: Product price, pre-promo profit/unit, proposed discount (% or $), Amazon Deal/Coupon fee, and baseline daily units.
+TASKS:
+1. Calculate post-discount profit per unit (including Amazon's coupon redemption fees and referral fee adjustment).
+2. Calculate the exact Unit Lift Multiplier needed during the promo just to break even vs. normal full-price sales.
+3. Advise whether to run a Percentage-Off Coupon, Prime Exclusive Discount, or skip the promo and redirect budget to Exact PPC instead.`
+      },
+
+      // --- INVENTORY & SUPPLY CHAIN (7) ---
+      {
+        id: 'inv-90day-restock-forecaster',
+        cat: 'inventory',
+        title: '90-Day FBA Restock & Lead-Time Reorder Planner',
+        timeSaved: 'Saves 2 hrs/wk',
+        outcome: 'Calculates exact reorder dates and quantities factoring in supplier lead time and FBA check-in delays.',
+        inputHint: 'Paste SKU daily sales velocity, FBA available + inbound + local stock, and lead time in days.',
+        prompt: `You are an Amazon supply-chain planner.
+INPUT: SKU inventory levels (FBA Available, Inbound, Warehouse/3PL), 30-day & 90-day daily unit sales, supplier production + transit lead time, and desired safety buffer days.
+TASKS:
+1. Calculate Days of Cover (FBA-only and Total) and exact Stockout Date for every SKU.
+2. Calculate the exact Reorder Trigger Date and Recommended Reorder Quantity (plus FBA Replenishment Quantity).
+3. Flag any SKU in the Red Zone (< lead time + 14 days cover) for immediate action.`
+      },
+      {
+        id: 'inv-stockout-ad-pacing',
+        cat: 'inventory',
+        title: 'Anti-Stockout Ad Pacing & Price Throttle Plan',
+        timeSaved: 'Saves 45 min',
+        outcome: 'Protects BSR and prevents stockout penalties by stepping down ads and nudging price cleanly.',
+        inputHint: 'Paste your low-stock ASIN, remaining units, daily sales, and inbound ETA date.',
+        prompt: `You are an Amazon inventory & rank-protection operator.
+INPUT: ASIN current FBA units, daily velocity (organic vs. PPC), current price, and expected inbound check-in date.
+TASKS:
+1. Calculate the exact daily unit velocity needed to bridge the gap without hitting zero stock.
+2. Build a staged throttling ladder (Step 1: pause high-ACoS/broad campaigns; Step 2: raise price +5–10% to boost margin while slowing velocity; Step 3: preserve top exact-match rank terms only).
+3. Include a post-restock relaunch checklist to recover organic velocity smoothly.`
+      },
+      {
+        id: 'inv-awd-vs-fba-split',
+        cat: 'inventory',
+        title: 'AWD vs. 3PL vs. Direct-to-FBA Cost Comparison',
+        timeSaved: 'Saves 1 hr',
+        outcome: 'Compares Amazon Warehousing & Distribution (AWD) against your 3PL/warehouse and inbound placement fees.',
+        inputHint: 'Paste carton dimensions, units per carton, monthly carton volume, and current 3PL/prep rates.',
+        prompt: `You are an Amazon FBA logistics cost analyst.
+INPUT: Carton dimensions, units/carton, monthly shipping volume, and my current 3PL storage/prep/inbound fees.
+TASKS:
+1. Compare total landed cost per unit across: (a) Direct-to-FBA (with Inbound Placement Fee options), (b) Amazon AWD auto-replenishment, and (c) Independent 3PL + SPD/LTL drip-feed.
+2. Factor in Q4 peak FBA storage spikes and low-inventory-level fee exemptions.
+3. Recommend the lowest-cost, lowest-stockout-risk split for my SKU velocity profile.`
+      },
+      {
+        id: 'inv-ipi-recovery-plan',
+        cat: 'inventory',
+        title: 'IPI Score & FBA Capacity Limit Recovery Plan',
+        timeSaved: 'Saves 1 hr',
+        outcome: 'Targets the 4 exact IPI levers (Excess, Sell-Through, Stranded, In-Stock) to expand storage limits.',
+        inputHint: 'Paste your current IPI score, Excess %, Sell-Through rate, Stranded count, and In-Stock %.',
+        prompt: `You are an Amazon FBA capacity & IPI specialist.
+INPUT: My current IPI score, Excess Inventory %, FBA Sell-Through Rate, Stranded Inventory count, and In-Stock Rate.
+TASKS:
+1. Diagnose which of the 4 IPI pillars is dragging my score down most severely.
+2. Build a prioritized 30-day IPI Recovery Sprint (quick wins in 72 hours like fixing stranded/removing dead units, followed by 30-day sell-through lifts).
+3. Provide a weekly IPI tracking KPI checklist.`
+      },
+      {
+        id: 'inv-supplier-negotiation',
+        cat: 'inventory',
+        title: 'Supplier Cost-Down, MOQ & Payment Terms Negotiation Script',
+        timeSaved: 'Saves 1 hr',
+        outcome: 'Writes polite, firm supplier emails to lower unit cost, split MOQs, or move to 30/70 net terms.',
+        inputHint: 'Paste your current unit cost, order history, target cost/terms, and supplier relationship context.',
+        prompt: `You are an experienced e-commerce sourcing negotiator.
+INPUT: My current supplier unit cost, MOQ, payment terms, annual order volume, and what I want to negotiate.
+TASKS:
+1. Draft 2 ready-to-send supplier emails: (a) Collaborative volume-tier discount & payment-terms upgrade request, and (b) Firm follow-up when they push back on raw material costs.
+2. Include 3 non-price concessions I can ask for if they hold firm on unit cost (free polybag/FNSKU labeling, carton optimization to cut FBA tier fees, or 2% defect replacement buffer).`
+      },
+      {
+        id: 'inv-q4-peak-buffer',
+        cat: 'inventory',
+        title: 'Peak Season / Holiday Inventory & Cashflow Forecaster',
+        timeSaved: 'Saves 2 hrs',
+        outcome: 'Models Q4/seasonal velocity multipliers, FBA cutoff dates, and peak storage impact.',
+        inputHint: 'Paste baseline monthly units, prior peak multiplier (or category), and available working capital.',
+        prompt: `You are an Amazon seasonal demand planner.
+INPUT: My top SKUs, baseline monthly unit sales, unit landed cost, margin, and peak-season demand assumptions.
+TASKS:
+1. Build a Conservative / Base / Stretch peak forecast by SKU with required FBA ship-by cutoff dates.
+2. Allocate my available working capital strictly to highest-ROI, fastest-turning SKUs first so cash doesn't get trapped in slow movers.
+3. Add a contingency FBM backup-offer plan in case FBA check-in backs up.`
+      },
+      {
+        id: 'inv-slow-mover-exit',
+        cat: 'inventory',
+        title: 'Slow-Mover Liquidation vs. Bundle vs. Removal Decision Matrix',
+        timeSaved: 'Saves 45 min',
+        outcome: 'Recovers maximum cash from dead stock instead of letting monthly storage fees bleed it dry.',
+        inputHint: 'Paste slow-moving SKUs, on-hand FBA units, landed cost, current price, and monthly storage fee.',
+        prompt: `You are an Amazon inventory cash-recovery specialist.
+INPUT: Slow-moving SKUs with FBA quantity, landed cost, current price, 90-day sales, and monthly storage cost.
+TASKS:
+1. Calculate net cash recovered per unit under 4 paths: (a) Aggressive price cut / Outlet deal, (b) Virtual Bundle with a bestseller, (c) Removal to sell wholesale/off-Amazon, or (d) FBA Liquidations.
+2. Rank the best exit path per SKU with clear 14-day execution steps.`
+      },
+
+      // --- CATALOG & VARIATIONS (7) ---
+      {
+        id: 'cat-variation-theme-audit',
+        cat: 'catalog',
+        title: 'Parent-Child Variation Family Auditor & Merger Plan',
+        timeSaved: 'Saves 2 hrs',
+        outcome: 'Audits split/orphaned child ASINs and plans a safe reparenting strategy without losing reviews or inventory.',
+        inputHint: 'Paste your Parent ASIN/SKU, orphaned Child ASINs/SKUs, sizes/colors, and product type.',
+        prompt: `You are an Amazon catalog architecture specialist.
+INPUT: My Parent ASIN/SKU, separated child ASINs/SKUs, product type, and variation theme (e.g. SIZE/COLOR).
+TASKS:
+1. Check every child SKU for variation policy compliance (same product type, legitimate theme match, no mixing multipacks/different silhouettes into one parent).
+2. Map out the exact safe flat-file columns required using PartialUpdate (never full overwrite) while keeping all existing SKUs intact to protect live FBA/FBM inventory.
+3. Flag any catalog merge conflicts or missing brand/department/size-normalization attributes before upload.`
+      },
+      {
+        id: 'cat-flatfile-partial-mapper',
+        cat: 'catalog',
+        title: 'Seller Central Flat-File Partial Update Error Debugger',
+        timeSaved: 'Saves 1.5 hrs',
+        outcome: 'Decodes cryptic Amazon flat-file error codes (8541, 8542, 8560, 8016, 99010) and gives exact cell fixes.',
+        inputHint: 'Paste the exact Processing Report error codes and affected SKU rows.',
+        prompt: `You are an Amazon Seller Central flat-file & feed-error specialist.
+INPUT: Here are my Processing Report error codes, messages, and affected SKU/attribute values.
+TASKS:
+1. Translate each Amazon error code (e.g., 8541 matching conflict, 8016 variation mismatch, 8560 missing required attribute, 5665 brand approval) into plain English.
+2. Specify the exact column name and cell value to fix in my Add-New-Variant / Category flat file using PartialUpdate.
+3. Tell me when a flat-file fix will resolve it directly vs. when a Seller Support Catalog Case with GS1/manufacturer proof is required.`
+      },
+      {
+        id: 'cat-suppressed-asin-fixer',
+        cat: 'catalog',
+        title: 'Suppressed & Search-Stranded Listing Root-Cause Fixer',
+        timeSaved: 'Saves 1 hr',
+        outcome: 'Diagnoses why an ASIN vanished from search or lost the Buy Box and maps the fastest fix.',
+        inputHint: 'Paste the ASIN status, suppression message, recent edits, and current price vs. reference price.',
+        prompt: `You are an Amazon ASIN recovery specialist.
+INPUT: My suppressed/stranded ASIN details, Seller Central warning text, recent price or listing changes, and category.
+TASKS:
+1. Identify the exact suppression trigger (missing mandatory attribute, high-pricing error vs. external reference price, main image violation, restricted keyword bot, or detail-page quality alert).
+2. Provide step-by-step fix instructions in Seller Central (or via flat-file PartialUpdate).
+3. Draft a concise Seller Support escalation message if the automated bot fails to lift the suppression after 24 hours.`
+      },
+      {
+        id: 'cat-hijack-unauthorized-edit',
+        cat: 'catalog',
+        title: 'Listing Hijack & Unauthorized Catalog Edit Escalation Packet',
+        timeSaved: 'Saves 1 hr',
+        outcome: 'Documents unauthorized title/image/brand swaps and drafts a crisp Brand Registry / Catalog case.',
+        inputHint: 'Paste ASIN, what changed, your GS1/brand proof, and unauthorized seller details (if applicable).',
+        prompt: `You are an Amazon Brand Registry & catalog integrity specialist.
+INPUT: My ASIN, unauthorized catalog changes (title/images/category/brand swap) or hijacker details, and my brand ownership proof.
+TASKS:
+1. Build a clean evidence checklist (official brand website URL matching UPC/EAN, GS1 certificate, clear photos of product & permanently affixed brand packaging).
+2. Draft a factual, policy-aligned Brand Registry / Seller Support Catalog Correction ticket asking to revert the detail page and lock brand contribution authority.
+3. Provide a proactive weekly catalog-change monitoring checklist.`
+      },
+      {
+        id: 'cat-bundle-multipack-builder',
+        cat: 'catalog',
+        title: 'High-Margin Multipack & Virtual Bundle Strategy Builder',
+        timeSaved: 'Saves 1 hr',
+        outcome: 'Designs higher-AOV multipacks and virtual bundles that cut FBA fee % and shield your listing.',
+        inputHint: 'Paste your top 5–10 ASINs, prices, FBA fees, and frequently bought together items.',
+        prompt: `You are an Amazon average-order-value (AOV) strategist.
+INPUT: My catalog ASINs, unit prices, COGS, and FBA fulfillment fees.
+TASKS:
+1. Propose 5 high-converting Multipack (physical 2-pack/3-pack) and Brand Registry Virtual Bundle combinations.
+2. Estimate the FBA fee % savings on physical multipacks vs. single units.
+3. Outline compliant title, main image, and UPC/GTIN rules so bundles never trigger policy violations.`
+      },
+      {
+        id: 'cat-browse-node-audit',
+        cat: 'catalog',
+        title: 'Browse Node & Referral Fee Category Misclassification Audit',
+        timeSaved: 'Saves 45 min',
+        outcome: 'Catches wrong browse nodes that kill search visibility or charge a higher referral fee %.',
+        inputHint: 'Paste your ASIN’s current browse node, referral fee %, and top competitors’ browse nodes.',
+        prompt: `You are an Amazon catalog taxonomy specialist.
+INPUT: My ASIN's current browse node/category path, referral fee %, and where top competitors are categorized.
+TASKS:
+1. Check whether my ASIN is stuck in a mismatched or overly broad browse node hurting relevance or referral fee rate.
+2. Recommend the exact target Browse Node ID / Item Type Keyword to align with category leaders.
+3. Draft a concise Seller Support Browse Node Change request with supporting proof.`
+      },
+      {
+        id: 'cat-gtin-brand-cleanup',
+        cat: 'catalog',
+        title: 'GTIN / UPC & Brand Attribute Compliance Check',
+        timeSaved: 'Saves 45 min',
+        outcome: 'Verifies UPC/GS1 alignment and brand-name formatting before launching new SKUs or merging variations.',
+        inputHint: 'Paste your brand name, GS1 company prefix status, and planned SKU/UPC list.',
+        prompt: `You are an Amazon catalog compliance specialist.
+INPUT: My Brand Registry name, GS1 status, and planned new SKUs/UPCs.
+TASKS:
+1. Audit brand-name capitalization/spacing consistency and UPC-to-brand GS1 prefix alignment to prevent Error 5461 / 8572.
+2. Explain when to use GS1 UPCs vs. GTIN Exemption cleanly.
+3. Give me a pre-upload verification checklist before creating new listings.`
+      },
+
+      // --- ACCOUNT HEALTH & POLICY DEFENSE (7) — SIGNATURE EDGE ---
+      {
+        id: 'health-section3-decoder',
+        cat: 'health',
+        title: 'Amazon Section 3 & Suspension Notice Plain-English Decoder',
+        timeSaved: 'Saves 3 hrs',
+        outcome: 'Breaks down which exact Section 3 trigger fired, what evidence Amazon expects, and what NOT to send.',
+        inputHint: 'Paste the full Performance Notification text (remove personal account IDs/passwords).',
+        prompt: `You are a veteran Amazon Account Health consultant with 27 combined years of platform experience. (Note: provide operational guidance, not legal advice, and never guarantee reinstatement.)
+INPUT: Below is the exact Amazon Performance Notification / Section 3 deactivation email I received.
+TASKS:
+1. Identify the exact primary violation trigger (Authenticity/Supply Chain, Related Account, Identity/Verification, Drop-Shipping Policy, Review Manipulation, or Deceptive Activity) and quote the key phrases from the notice that prove it.
+2. List the exact documents Amazon investigators verify for this trigger (e.g., 365-day invoices, utility bill character match, bank statement, LOA).
+3. Warn me about the top 3 mistakes sellers make on their first appeal that cause instant auto-rejection.
+4. Outline a crisp 3-part Plan of Action structure (Root Cause, Completed Corrective Actions, Systemic Preventive Controls) tailored strictly to this notice.`
+      },
+      {
+        id: 'health-invoice-verifier',
+        cat: 'health',
+        title: '365-Day Supplier Invoice Compliance Pre-Flight Audit',
+        timeSaved: 'Saves 2 hrs',
+        outcome: 'Checks your supplier invoices against Amazon’s strict authenticity criteria before you hit submit.',
+        inputHint: 'Paste the text/fields from your invoice + your Seller Central legal entity name & address.',
+        prompt: `You are an Amazon supply-chain verification auditor.
+INPUT: My Seller Central legal entity name/address, ASIN/units sold over the past 365 days, and the exact fields shown on my supplier invoice(s).
+TASKS:
+1. Audit the invoice line by line against Amazon's core acceptance rules: (a) dated within 365 days and prior to the complaint/sales dates, (b) exact character match on business name and address, (c) verifiable supplier name, address, phone, and website, (d) itemized product identifiers (UPC/ASIN/SKU/model) matching the listing, (e) quantities covering total 365-day sales volume, and (f) paid commercial invoice (not pro-forma, quote, or retail receipt).
+2. Flag every single gap or mismatch in RED before I upload.
+3. Give exact instructions on how to annotate/highlight the PDF cleanly without altering any original invoice figures.`
+      },
+      {
+        id: 'health-ip-authenticity-triage',
+        cat: 'health',
+        title: 'IP, Trademark & Counterfeit Complaint Triage & Defense Plan',
+        timeSaved: 'Saves 2 hrs',
+        outcome: 'Separates real infringement from baseless competitor/brand attacks and drafts the right response path.',
+        inputHint: 'Paste the Account Health violation details, complaint type (TM/Copyright/Patent/Counterfeit), and sourcing proof.',
+        prompt: `You are an Amazon Account Health & IP operations specialist (operational guidance only, not legal counsel).
+INPUT: My Account Health IP/authenticity violation notice, complaint type, rights owner info, and how I sourced/listed the item.
+TASKS:
+1. Determine the right resolution path: (a) Valid Sourcing Appeal (Invoices + LOA), (b) Listing Detail-Page Correction + POA (e.g., accidental trademark word in bullet/title), (c) Retraction Request to Rights Owner, or (d) Escalation if complaint is visibly erroneous.
+2. Draft a calm, factual retraction outreach email (if applicable) AND a concise Seller Central dispute/POA draft.
+3. Highlight the 180-day Account Health Rating impact and what to remove/close immediately to stop repeat hits.`
+      },
+      {
+        id: 'health-restricted-word-scrubber',
+        cat: 'health',
+        title: 'Restricted-Word & Pesticide/Medical Bot Listing Scrubber',
+        timeSaved: 'Saves 1 hr',
+        outcome: 'Catches words that trigger Amazon’s automated pesticide, FDA medical, or hazmat takedown bots.',
+        inputHint: 'Paste your Title, Bullets, Description, Backend Search Terms, and A+ copy.',
+        prompt: `You are an Amazon listing compliance screener.
+INPUT: My full Amazon listing copy (Title, Bullets, Description, Backend Keywords, A+ copy) and product category.
+TASKS:
+1. Scan every word for automated bot triggers: Pesticide/EPA claims ("antibacterial", "antimicrobial", "repels", "mold-resistant", "sanitizes"), FDA/Disease claims ("cures", "treats", "prevents", "anti-inflammatory", "anxiety relief"), Hazmat/Battery triggers, Trademark misuse, and Prohibited promotional language ("100% guaranteed", "best seller", "free shipping").
+2. Return a table of Flagged Term | Risk Level (Critical/Warning) | Why Amazon Flags It | Safe Replacement Phrase.
+3. Output a fully cleaned, policy-safe version of the copy ready to paste into Seller Central.`
+      },
+      {
+        id: 'health-odr-lsr-poa',
+        cat: 'health',
+        title: 'ODR, Late Shipment (LSR) & Valid Tracking POA Builder',
+        timeSaved: 'Saves 1.5 hrs',
+        outcome: 'Turns operational shipping or defect metrics into a tight, factual 1-page Plan of Action.',
+        inputHint: 'Paste your Account Health metric numbers (ODR/LSR/VTR), what actually went wrong, and what you already fixed.',
+        prompt: `You are an Amazon Seller Performance Plan of Action writer.
+INPUT: My Account Health metric warning (ODR > 1%, LSR > 4%, or VTR < 95%), real operational root cause, affected order dates, and steps already taken.
+TASKS:
+1. Write a crisp, reviewer-friendly 1-page Plan of Action with zero fluff or excuses, structured into:
+   - Root Cause (specific dates, operational failure, exact metrics)
+   - Immediate Corrective Actions Completed (with concrete actions taken for every affected buyer)
+   - Systemic Preventive Measures (handling-time adjustments, carrier/Scan-Form workflow, QC checks, daily metric ownership)
+2. Keep paragraphs short with scannable bullets so an Amazon reviewer can verify every point in under 90 seconds.`
+      },
+      {
+        id: 'health-voc-ncx-fixer',
+        cat: 'health',
+        title: 'Voice of the Customer (NCX) "Very Poor" Listing Rescue',
+        timeSaved: 'Saves 1 hr',
+        outcome: 'Fixes High Return Rate / Poor NCX complaints before Amazon suppresses your ASIN.',
+        inputHint: 'Paste your Voice of the Customer NCX rate, top return comments, and current listing summary.',
+        prompt: `You are an Amazon Voice of the Customer (VOC) & returns reduction specialist.
+INPUT: My ASIN's NCX rate, return reason breakdown, and verbatim buyer return comments.
+TASKS:
+1. Classify return causes into: (a) Listing Expectation Mismatch (sizing/color/compatibility unclear), (b) Packaging/Transit Damage, (c) Defective Batch / Warehouse Commingling, or (d) Misleading Main Image/Title.
+2. Produce an immediate 48-hour Fix Plan (exact listing edits, infographic additions, FBA bin check / removal order if defective batch).
+3. Draft the concise Seller Central "Listing Reinstatement / NCX Resolved" note to submit once fixes are live.`
+      },
+      {
+        id: 'health-180day-weekly-routine',
+        cat: 'health',
+        title: 'Weekly 15-Minute Account Health Defense Checklist',
+        timeSaved: 'Saves 1 hr/wk',
+        outcome: 'Creates a custom weekly routine for you or a VA so small warnings never become a Section 3 shutdown.',
+        inputHint: 'Paste your business model (Private Label, Wholesale, Hybrid), SKU count, and fulfillment mix (FBA/FBM).',
+        prompt: `You are an Amazon Account Health risk-management operator.
+INPUT: My selling model (Private Label / Wholesale / Hybrid), approximate active SKU count, and FBA/FBM mix.
+TASKS:
+1. Build a custom 15-minute Weekly Account Health SOP that I (or my VA) can run every Monday morning.
+2. Cover exact Seller Central screens to check (Account Health Rating, Performance Notifications, Voice of the Customer, Stranded/Suppressed Inventory, Brand/IP Alerts, Business Info & Tax/Bank verification alerts).
+3. Include Red-Flag Escalation Rules (what can wait 48 hours vs. what requires same-day intervention before funds or listings freeze).`
+      }
+    ];
+
+    // ==================== STATE & HELPERS ====================
+    let activeAi = 'Claude';
+    let activeCat = 'all';
+    let searchQuery = '';
+    let strRowsParsed = [];
+    let strCurrentView = 'bleeders';
+    let strSummaryObj = null;
+    let bizLeaks = [];
+
+    function $(sel, root) { return (root || document).querySelector(sel); }
+    function $$(sel, root) { return Array.from((root || document).querySelectorAll(sel)); }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function showToast(msg) {
+      const t = $('#toast');
+      if (!t) return;
+      t.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i><span>' + esc(msg) + '</span>';
+      t.classList.remove('hidden');
+      t.classList.add('toast-enter');
+      if (window.lucide) lucide.createIcons();
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.classList.add('hidden'); }, 2800);
+    }
+
+    function formatSkillForAi(skill, aiName) {
+      const catLabel = CATEGORY_META[skill.cat]?.label || skill.cat;
+      if (aiName === 'Claude') {
+        return `---\nname: ${skill.id}\ndescription: ${skill.outcome}\nplatform: Amazon Seller Central\ncategory: ${catLabel}\nsource: AccountHealthAppeals.com Free Amazon AI Hub\n---\n\n# ${skill.title}\n\n## What Data to Provide\n${skill.inputHint}\n\n## Instructions\n${skill.prompt}\n`;
+      }
+      if (aiName === 'Gemini') {
+        return `# Gemini Gem Instructions: ${skill.title}\nCategory: ${catLabel} | Source: AccountHealthAppeals.com\n\n## Goal\n${skill.outcome}\n\n## Data You Will Receive\n${skill.inputHint}\n\n## Execution Rules\n${skill.prompt}\n`;
+      }
+      return `# ChatGPT Custom Instructions / Prompt: ${skill.title}\nCategory: ${catLabel} | Source: AccountHealthAppeals.com\n\n**What to paste below this prompt:** ${skill.inputHint}\n\n${skill.prompt}\n`;
+    }
+
+    function downloadTextFile(filename, text, mime = 'text/markdown;charset=utf-8') {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // ==================== TAB NAVIGATION ====================
+    function switchTab(tabName) {
+      $$('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'panel-' + tabName));
+      $$('.nav-tab').forEach(b => {
+        const on = b.getAttribute('data-tab') === tabName;
+        b.classList.toggle('tab-active', on);
+        b.classList.toggle('tab-inactive', !on);
+      });
+      $$('.nav-tab-mobile').forEach(b => {
+        const on = b.getAttribute('data-tab') === tabName;
+        b.classList.toggle('tab-mobile-active', on);
+        b.classList.toggle('tab-mobile-inactive', !on);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    $$('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))));
+    $$('[data-jump-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.getAttribute('data-jump-tab'))));
+
+    // Check URL hash or checkout canceled param
+    if (location.search.includes('checkout=canceled')) {
+      $('#checkout-canceled-banner')?.classList.remove('hidden');
+    }
+    if (location.hash === '#analyzers') switchTab('analyzers');
+    if (location.hash === '#pro') switchTab('pro');
+
+    // ==================== RENDER SKILLS ====================
+    function renderSkills() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = SKILLS.filter(s => {
+        const catOk = activeCat === 'all' || s.cat === activeCat;
+        if (!catOk) return false;
+        if (!q) return true;
+        return (s.title + ' ' + s.outcome + ' ' + s.inputHint + ' ' + s.prompt + ' ' + CATEGORY_META[s.cat].label).toLowerCase().includes(q);
+      });
+
+      $('#skills-count-label').textContent = `Showing ${filtered.length} of ${SKILLS.length} free skills (formatted for ${activeAi})`;
+      const grid = $('#skills-grid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full bg-aha-paper rounded-2xl border border-aha-line p-8 text-center text-sm text-slate-600">No skills matched your search. Try clearing the search box or choosing "All Skills".</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => {
+        const meta = CATEGORY_META[s.cat];
+        const formatted = formatSkillForAi(s, activeAi);
+        return `
+          <article class="bg-aha-paper rounded-2xl border border-aha-line p-4 sm:p-5 shadow-sm flex flex-col justify-between gap-4 hover:border-aha-navy/40 transition">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${meta.badge}">${esc(meta.label)}</span>
+                <span class="text-[11px] font-semibold text-slate-500">${esc(s.timeSaved)}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-aha-navy leading-snug">${esc(s.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${esc(s.outcome)}</p>
+              <div class="rounded-xl bg-aha-cream/80 border border-aha-line/80 px-3 py-2 text-[11px] text-slate-700">
+                <strong class="text-aha-navy">Paste in:</strong> ${esc(s.inputHint)}
+              </div>
+              <details class="group">
+                <summary class="text-xs font-bold text-aha-green cursor-pointer select-none hover:underline">Preview full ${esc(activeAi)} prompt</summary>
+                <pre class="prompt-box mt-2 p-3 rounded-xl bg-slate-900 text-slate-100 text-[11px] leading-relaxed max-h-56 overflow-y-auto">${esc(formatted)}</pre>
+              </details>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-aha-line/70">
+              <button type="button" data-copy-skill="${esc(s.id)}" class="flex-1 py-2 px-3 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy for ${esc(activeAi)}
+              </button>
+              <button type="button" data-dl-skill="${esc(s.id)}" class="py-2 px-3 rounded-xl bg-white hover:bg-aha-cream text-aha-navy border border-aha-line text-xs font-bold transition flex items-center gap-1" title="Download Markdown skill file">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> .md
+              </button>
+            </div>
+          </article>`;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Skill interactions
+    $$('.ai-btn').forEach(btn => btn.addEventListener('click', () => {
+      activeAi = btn.getAttribute('data-ai');
+      $$('.ai-btn').forEach(b => {
+        const on = b.getAttribute('data-ai') === activeAi;
+        b.classList.toggle('ai-active', on);
+        b.classList.toggle('ai-inactive', !on);
+      });
+      renderSkills();
+    }));
+
+    $$('.cat-btn').forEach(btn => btn.addEventListener('click', () => {
+      activeCat = btn.getAttribute('data-cat');
+      $$('.cat-btn').forEach(b => {
+        const on = b.getAttribute('data-cat') === activeCat;
+        b.classList.toggle('cat-active', on);
+        b.classList.toggle('cat-inactive', !on);
+      });
+      renderSkills();
+    }));
+
+    $('#skill-search').addEventListener('input', e => {
+      searchQuery = e.target.value || '';
+      renderSkills();
+    });
+
+    $('#skills-grid').addEventListener('click', e => {
+      const copyBtn = e.target.closest('[data-copy-skill]');
+      if (copyBtn) {
+        const skill = SKILLS.find(s => s.id === copyBtn.getAttribute('data-copy-skill'));
+        if (!skill) return;
+        navigator.clipboard.writeText(formatSkillForAi(skill, activeAi))
+          .then(() => showToast(`Copied "${skill.title}" for ${activeAi}!`))
+          .catch(() => showToast('Copy failed — open Preview to select text manually.'));
+        return;
+      }
+      const dlBtn = e.target.closest('[data-dl-skill]');
+      if (dlBtn) {
+        const skill = SKILLS.find(s => s.id === dlBtn.getAttribute('data-dl-skill'));
+        if (!skill) return;
+        downloadTextFile(`${skill.id}-${activeAi.toLowerCase()}.md`, formatSkillForAi(skill, activeAi));
+        showToast(`Downloaded ${skill.id}-${activeAi.toLowerCase()}.md`);
+      }
+    });
+
+    function downloadAllSkills() {
+      const header = `# AccountHealthAppeals.com — 42 Free Amazon Seller AI Skills (${activeAi} Edition)\nGenerated from https://accounthealthappeals.com/ai-hub\nNeed live 1-on-1 setup, our self-hosted Seller Central + Ads MCP starter kit, or weekly Q&A? Visit https://accounthealthappeals.com/ai-hub#pro ($149/month, cancel anytime).\n\n`;
+      const body = SKILLS.map((s, idx) => `\n## ${idx + 1}. ${s.title} (${CATEGORY_META[s.cat].label})\n\n` + formatSkillForAi(s, activeAi)).join('\n---\n');
+      downloadTextFile(`AccountHealthAppeals-42-Amazon-AI-Skills-${activeAi}.md`, header + body);
+      showToast(`Downloaded all 42 skills for ${activeAi}!`);
+    }
+    $('#download-all-skills-btn').addEventListener('click', downloadAllSkills);
+    $('#hero-download-all').addEventListener('click', downloadAllSkills);
+
+    // ==================== CSV PARSING HELPERS (100% LOCAL) ====================
+    function parseNum(v) {
+      if (v === null || v === undefined) return 0;
+      const n = Number(String(v).replace(/[$,%\s,]/g, '').trim());
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function parseCsvLine(line, delim) {
+      const out = [];
+      let cur = '', inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+          else inQ = !inQ;
+        } else if (ch === delim && !inQ) {
+          out.push(cur.trim()); cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function parseCsvText(text) {
+      const cleaned = String(text || '').replace(/^\uFEFF/, '');
+      const lines = cleaned.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) return [];
+      const delim = lines[0].includes('\t') ? '\t' : ',';
+      const headers = parseCsvLine(lines[0], delim);
+      return lines.slice(1).map(l => {
+        const cols = parseCsvLine(l, delim);
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = cols[i] ?? ''; });
+        return obj;
+      });
+    }
+
+    function pickCol(row, patterns) {
+      const keys = Object.keys(row);
+      for (const re of patterns) {
+        const k = keys.find(key => re.test(key.toLowerCase()));
+        if (k) return row[k];
+      }
+      return '';
+    }
+
+    // ==================== ANALYZER 1: SEARCH TERM REPORT ====================
+    const SAMPLE_STR_CSV = `Campaign Name,Ad Group Name,Customer Search Term,Impressions,Clicks,Spend,7 Day Total Sales,7 Day Total Orders
+SP - Core Tees - Auto,Auto Main,cheap polyester gym shirt,1420,24,$26.40,$0.00,0
+SP - Core Tees - Auto,Auto Main,heavyweight cotton pocket tee mens,3110,41,$39.20,$284.90,10
+SP - Core Tees - Broad,Broad Mens,free t shirt giveaway,890,15,$17.85,$0.00,0
+SP - Core Tees - Broad,Broad Mens,garment dyed crewneck tee,2850,36,$34.10,$249.50,8
+SP - Core Tees - Broad,Broad Mens,mens summer shirts slim fit,2410,33,$44.55,$64.98,2
+SP - Core Tees - Auto,Auto Main,womens crop top white,1120,19,$21.85,$0.00,0
+SP - Core Tees - Exact,Exact Core,ring spun cotton heavy t shirt,4020,52,$48.90,$412.00,14
+SP - Core Tees - Broad,Broad Mens,graphic band tees vintage,1680,12,$16.20,$0.00,0
+SP - Core Tees - Broad,Broad Mens,vintage washed pocket t shirt,1950,27,$38.40,$79.96,3
+SP - Core Tees - Auto,Auto Main,b09xsample12,640,11,$13.75,$0.00,0`;
+
+    function analyzeStrRows(rows) {
+      strRowsParsed = rows;
+      const targetAcos = Math.max(1, Number($('#str-target-acos').value) || 28);
+      const minClicks = Math.max(1, Number($('#str-min-clicks').value) || 8);
+
+      let totalSpend = 0, totalSales = 0, totalOrders = 0;
+      const bleeders = [], highacos = [], winners = [];
+
+      rows.forEach(r => {
+        const term = pickCol(r, [/customer search term/, /search term/, /targeting/]) || '(unnamed)';
+        const campaign = pickCol(r, [/campaign name/, /campaign/]) || '-';
+        const clicks = parseNum(pickCol(r, [/^clicks$/]));
+        const spend = parseNum(pickCol(r, [/^spend/, /cost/]));
+        const sales = parseNum(pickCol(r, [/7 day total sales/, /14 day total sales/, /sales/]));
+        const orders = parseNum(pickCol(r, [/7 day total orders/, /14 day total orders/, /orders/]));
+        const acos = sales > 0 ? (spend / sales) * 100 : null;
+
+        totalSpend += spend;
+        totalSales += sales;
+        totalOrders += orders;
+
+        const item = { term, campaign, clicks, spend, sales, orders, acos };
+        if (orders === 0 && clicks >= minClicks && spend > 0) bleeders.push(item);
+        else if (orders > 0 && acos !== null && acos > targetAcos) highacos.push(item);
+        else if (orders >= 2 && acos !== null && acos <= targetAcos) winners.push(item);
+      });
+
+      bleeders.sort((a, b) => b.spend - a.spend);
+      highacos.sort((a, b) => b.spend - a.spend);
+      winners.sort((a, b) => b.sales - a.sales);
+
+      const wastedTotal = bleeders.reduce((s, x) => s + x.spend, 0);
+      const blendedAcos = totalSales > 0 ? (totalSpend / totalSales) * 100 : 0;
+      strSummaryObj = { targetAcos, minClicks, totalSpend, totalSales, totalOrders, blendedAcos, wastedTotal, bleeders, highacos, winners };
+
+      $('#kpi-str-spend').textContent = '$' + totalSpend.toFixed(2);
+      $('#kpi-str-sales').textContent = '$' + totalSales.toFixed(2);
+      $('#kpi-str-acos').textContent = blendedAcos.toFixed(1) + '%';
+      $('#kpi-str-waste').textContent = '$' + wastedTotal.toFixed(2);
+      $('#kpi-str-winners').textContent = String(winners.length);
+      $('#str-results').classList.remove('hidden');
+      renderStrTable();
+    }
+
+    function renderStrTable() {
+      if (!strSummaryObj) return;
+      const list = strSummaryObj[strCurrentView] || [];
+      const tbody = $('#str-table-body');
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-500">No rows matched this filter under your current thresholds.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.slice(0, 60).map(r => `
+        <tr class="hover:bg-aha-cream/50">
+          <td class="px-3.5 py-2 font-semibold text-aha-navy">${esc(r.term)}</td>
+          <td class="px-3.5 py-2 text-slate-600">${esc(r.campaign)}</td>
+          <td class="px-3.5 py-2 text-right">${r.clicks}</td>
+          <td class="px-3.5 py-2 text-right font-semibold">$${r.spend.toFixed(2)}</td>
+          <td class="px-3.5 py-2 text-right">$${r.sales.toFixed(2)}</td>
+          <td class="px-3.5 py-2 text-right">${r.orders}</td>
+          <td class="px-3.5 py-2 text-right font-bold ${r.acos === null ? 'text-red-700' : (r.acos > strSummaryObj.targetAcos ? 'text-amber-700' : 'text-emerald-700')}">${r.acos === null ? '0 Orders' : r.acos.toFixed(1) + '%'}</td>
+        </tr>`).join('');
+    }
+
+    $('#load-sample-str').addEventListener('click', () => {
+      analyzeStrRows(parseCsvText(SAMPLE_STR_CSV));
+      showToast('Loaded sample Search Term Report locally.');
+    });
+
+    $('#str-file-input').addEventListener('change', e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const rows = parseCsvText(reader.result);
+        if (!rows.length) return showToast('Could not read rows from that CSV.');
+        analyzeStrRows(rows);
+        showToast(`Analyzed ${rows.length} search term rows locally in your browser.`);
+      };
+      reader.readAsText(f);
+    });
+
+    $('#str-recalc-btn').addEventListener('click', () => {
+      if (strRowsParsed.length) { analyzeStrRows(strRowsParsed); showToast('Recalculated with new thresholds.'); }
+      else { analyzeStrRows(parseCsvText(SAMPLE_STR_CSV)); showToast('Loaded sample report to demonstrate thresholds.'); }
+    });
+
+    $$('.str-view-btn').forEach(btn => btn.addEventListener('click', () => {
+      strCurrentView = btn.getAttribute('data-str-view');
+      $$('.str-view-btn').forEach(b => {
+        const on = b.getAttribute('data-str-view') === strCurrentView;
+        b.classList.toggle('cat-active', on);
+        b.classList.toggle('cat-inactive', !on);
+      });
+      renderStrTable();
+    }));
+
+    $('#str-export-negatives').addEventListener('click', () => {
+      if (!strSummaryObj || !strSummaryObj.bleeders.length) return showToast('No zero-order bleeders found to export.');
+      const csv = ['Campaign Name,Search Term,Suggested Match Type,Clicks,Wasted Spend']
+        .concat(strSummaryObj.bleeders.map(b => `"${b.campaign.replace(/"/g,'""')}","${b.term.replace(/"/g,'""')}",Negative Exact,${b.clicks},${b.spend.toFixed(2)}`))
+        .join('\n');
+      downloadTextFile('amazon-negative-keywords-candidates.csv', csv, 'text/csv;charset=utf-8');
+      showToast('Exported Negative Keyword candidates CSV.');
+    });
+
+    $('#str-copy-ai-prompt').addEventListener('click', () => {
+      if (!strSummaryObj) return;
+      const s = strSummaryObj;
+      const prompt = `Act as a senior Amazon PPC strategist. Analyze my Search Term Report summary (Target ACoS: ${s.targetAcos}%) and give me an exact 7-day execution plan:\n\nSUMMARY:\n- Total Spend: $${s.totalSpend.toFixed(2)} | Ad Sales: $${s.totalSales.toFixed(2)} | Blended ACoS: ${s.blendedAcos.toFixed(1)}%\n- Wasted Spend (0 Orders, >=${s.minClicks} clicks): $${s.wastedTotal.toFixed(2)} across ${s.bleeders.length} terms\n\nTOP WASTED TERMS (0 ORDERS):\n${s.bleeders.slice(0, 15).map(b => `- "${b.term}" (${b.campaign}): ${b.clicks} clicks, $${b.spend.toFixed(2)} spend`).join('\n') || '- None'}\n\nTOP HIGH-ACOS LEAKS:\n${s.highacos.slice(0, 10).map(h => `- "${h.term}" (${h.campaign}): $${h.spend.toFixed(2)} spend, $${h.sales.toFixed(2)} sales (${h.acos.toFixed(1)}% ACoS)`).join('\n') || '- None'}\n\nTOP EXACT-MATCH WINNERS:\n${s.winners.slice(0, 10).map(w => `- "${w.term}" (${w.campaign}): ${w.orders} orders, $${w.sales.toFixed(2)} sales (${w.acos.toFixed(1)}% ACoS)`).join('\n') || '- None'}\n\nPlease output: (1) Negative Exact vs. Negative Phrase recommendations, (2) exact bid adjustments for high-ACoS terms, and (3) which winners to move into Exact Match campaigns.`;
+      navigator.clipboard.writeText(prompt).then(() => showToast(`Copied AI PPC Action Prompt with your real numbers!`));
+    });
+
+    // ==================== TOOL 2: BREAKEVEN TACOS CALCULATOR ====================
+    function recalcMargin() {
+      const price = parseNum($('#calc-price').value);
+      const cogs = parseNum($('#calc-cogs').value);
+      const refPct = parseNum($('#calc-ref').value);
+      const fba = parseNum($('#calc-fba').value);
+      const tacosPct = parseNum($('#calc-tacos').value);
+      const other = parseNum($('#calc-other').value);
+
+      const refFee = price * (refPct / 100);
+      const preAdProfit = price - cogs - refFee - fba - other;
+      const beAcos = price > 0 ? (preAdProfit / price) * 100 : 0;
+      const adPerUnit = price * (tacosPct / 100);
+      const netProfit = preAdProfit - adPerUnit;
+      const netMargin = price > 0 ? (netProfit / price) * 100 : 0;
+
+      $('#out-be-acos').textContent = beAcos.toFixed(1) + '%';
+      $('#out-net-unit').textContent = (netProfit < 0 ? '-$' : '$') + Math.abs(netProfit).toFixed(2);
+      $('#out-net-margin').textContent = netMargin.toFixed(1) + '%';
+
+      const verdict = $('#out-calc-verdict');
+      if (netMargin >= 20) {
+        verdict.textContent = 'Healthy Scale Zone — Strong room to invest in Exact PPC and rank.';
+        verdict.className = 'text-xs text-emerald-300 font-semibold text-center';
+      } else if (netMargin >= 10) {
+        verdict.textContent = 'Moderate Margin — Keep TACoS tight and audit wasted search terms weekly.';
+        verdict.className = 'text-xs text-amber-200 font-semibold text-center';
+      } else {
+        verdict.textContent = 'Margin Alert — Test a $1–$3 price increase, audit FBA dimensions, and trim bleeders immediately.';
+        verdict.className = 'text-xs text-red-300 font-semibold text-center';
+      }
+    }
+    $$('.calc-input').forEach(el => el.addEventListener('input', recalcMargin));
+    recalcMargin();
+
+    $('#copy-profit-prompt').addEventListener('click', () => {
+      const prompt = `Act as an Amazon CFO and PPC strategist. Here are my real unit economics for an ASIN:\n- Selling Price: $${parseNum($('#calc-price').value).toFixed(2)}\n- Landed COGS: $${parseNum($('#calc-cogs').value).toFixed(2)}\n- Referral Fee: ${parseNum($('#calc-ref').value)}%\n- FBA Fulfillment Fee: $${parseNum($('#calc-fba').value).toFixed(2)}\n- Storage/Returns: $${parseNum($('#calc-other').value).toFixed(2)}\n- Current TACoS: ${parseNum($('#calc-tacos').value)}%\n- Computed Breakeven ACoS: ${$('#out-be-acos').textContent} | Net Profit/Unit: ${$('#out-net-unit').textContent} (${$('#out-net-margin').textContent})\n\nGive me: (1) My safe Target ACoS & Target TACoS ceilings, (2) whether a $1–$3 price increase makes sense mathematically, and (3) top 3 ways to lift net margin by 5+ points.`;
+      navigator.clipboard.writeText(prompt).then(() => showToast('Copied AI Profit & Bid Plan prompt!'));
+    });
+
+    // ==================== ANALYZER 2: BUSINESS REPORT LEAK FINDER ====================
+    const SAMPLE_BIZ_CSV = `(Child) ASIN,Title,Sessions - Total,Unit Session Percentage,Featured Offer (Buy Box) Percentage,Ordered Product Sales
+B0SAMPLE01,Heavyweight Cotton Pocket Tee - Navy L,1420,6.4%,98%,$2,680.00
+B0SAMPLE02,Heavyweight Cotton Pocket Tee - Black M,1890,14.8%,100%,$8,240.00
+B0SAMPLE03,Garment Dyed Crewneck Sweatshirt - Moss XL,980,7.1%,74%,$2,790.00
+B0SAMPLE04,Garment Dyed Crewneck Sweatshirt - Pepper L,1640,16.2%,99%,$10,620.00
+B0SAMPLE05,Long Sleeve Vintage Tee - Ivory S,610,5.2%,96%,$1,015.00`;
+
+    function analyzeBizRows(rows) {
+      bizLeaks = rows.map(r => {
+        const asin = pickCol(r, [/child.*asin/, /^asin$/]) || '-';
+        const sessions = parseNum(pickCol(r, [/sessions.*total/, /^sessions$/]));
+        const cvr = parseNum(pickCol(r, [/unit session percentage/, /session percentage/]));
+        const bb = parseNum(pickCol(r, [/buy box/, /featured offer/])) || 100;
+        const sales = parseNum(pickCol(r, [/ordered product sales/, /sales/]));
+        let flag = 'Healthy';
+        if (bb < 90 && sessions >= 50) flag = 'Buy Box Leak';
+        else if (sessions >= 100 && cvr < 10) flag = 'Low CVR Leak';
+        return { asin, sessions, cvr, bb, sales, flag };
+      }).sort((a, b) => (a.flag === 'Healthy' ? 1 : -1) - (b.flag === 'Healthy' ? 1 : -1) || b.sessions - a.sessions);
+
+      const flagged = bizLeaks.filter(x => x.flag !== 'Healthy');
+      $('#biz-empty').classList.add('hidden');
+      $('#biz-results').classList.remove('hidden');
+      $('#biz-summary-line').textContent = `${rows.length} ASINs checked · ${flagged.length} conversion / Buy Box leak(s) flagged`;
+      $('#biz-table-body').innerHTML = bizLeaks.slice(0, 50).map(x => `
+        <tr class="hover:bg-aha-cream/50">
+          <td class="px-3 py-2 font-bold text-aha-navy">${esc(x.asin)}</td>
+          <td class="px-3 py-2 text-right">${x.sessions.toLocaleString()}</td>
+          <td class="px-3 py-2 text-right font-semibold ${x.cvr < 10 ? 'text-red-700' : 'text-emerald-700'}">${x.cvr.toFixed(1)}%</td>
+          <td class="px-3 py-2 text-right ${x.bb < 90 ? 'text-red-700 font-bold' : ''}">${x.bb.toFixed(0)}%</td>
+          <td class="px-3 py-2 text-right">$${x.sales.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</td>
+          <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${x.flag === 'Healthy' ? 'bg-emerald-50 text-emerald-800' : 'bg-red-100 text-red-800'}">${esc(x.flag)}</span></td>
+        </tr>`).join('');
+    }
+
+    $('#load-sample-biz').addEventListener('click', () => {
+      analyzeBizRows(parseCsvText(SAMPLE_BIZ_CSV));
+      showToast('Loaded sample Business Report locally.');
+    });
+
+    $('#biz-file-input').addEventListener('change', e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const rows = parseCsvText(reader.result);
+        if (!rows.length) return showToast('Could not parse Business Report CSV.');
+        analyzeBizRows(rows);
+        showToast(`Scanned ${rows.length} ASINs locally in your browser.`);
+      };
+      reader.readAsText(f);
+    });
+
+    $('#biz-copy-ai-prompt').addEventListener('click', () => {
+      const flagged = bizLeaks.filter(x => x.flag !== 'Healthy').slice(0, 15);
+      const prompt = `Act as an Amazon CRO and Catalog Specialist. Here are my flagged ASINs from Seller Central's Business Report:\n\n${flagged.map(x => `- ASIN ${x.asin}: ${x.sessions} sessions, ${x.cvr.toFixed(1)}% Unit Session %, ${x.bb.toFixed(0)}% Buy Box, $${x.sales.toFixed(0)} sales [${x.flag}]`).join('\n') || 'All scanned ASINs look healthy.'}\n\nFor each flagged ASIN, tell me the top 3 likely causes (main image, price/value mismatch, variation stockouts, Buy Box competition, or negative reviews) and give me a prioritized 7-day fix plan.`;
+      navigator.clipboard.writeText(prompt).then(() => showToast('Copied AI Listing Fix Prompt!'));
+    });
+
+    // ==================== PRO SETUP REVIEW INTAKE FORM ====================
+    $('#ai-hub-intake-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = $('#ai-intake-btn');
+      const status = $('#ai-intake-status');
+      const name = $('#ai-name').value.trim();
+      const email = $('#ai-email').value.trim();
+      const aiTool = $('#ai-tool').value;
+      const notes = $('#ai-goal').value.trim();
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      status.textContent = '';
+      try {
+        const resp = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            tag: 'ai-hub',
+            source: '/ai-hub',
+            issueType: `AI Hub Setup Review (${aiTool})`,
+            notes
+          })
+        });
+        if (!resp.ok) throw new Error('Could not send right now.');
+        status.textContent = 'Received! We will reply from help@accounthealthappeals.com the same business day.';
+        e.target.reset();
+        showToast('Setup review request sent!');
+      } catch (err) {
+        status.textContent = 'Please email help@accounthealthappeals.com directly if this form did not submit.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send My Setup Question';
+      }
+    });
+
+    // Initial render + icons + lightweight SEO beacon
+    renderSkills();
+    if (window.lucide) lucide.createIcons();
+    try {
+      fetch('/api/seo/signal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: '/ai-hub', event: 'pageview', referrer: document.referrer || '' })
+      }).catch(() => {});
+    } catch {}
+  })();
+  </script>
+</body>
+</html>

@@ -22,7 +22,8 @@ const LEADS_FILE = path.join(DATA_DIR, 'leads.json');
 const ALLOWED_PDFS = new Set([
   'Amazon_Reinstatement_POA_Kit.pdf',
   'Brand_Ungating_Verification_Pack.pdf',
-  'Store_SEO_Launch_Blueprint.pdf'
+  'Store_SEO_Launch_Blueprint.pdf',
+  'Amazon_Seller_MCP_Starter_Kit.zip'
 ]);
 
 const DIGITAL_PRODUCTS = {
@@ -146,6 +147,20 @@ const DIGITAL_PRODUCTS = {
     billing: '/month',
     desc: 'Full access to vetted wholesale suppliers, ungating updates, policy change alerts, and every template in the library.',
     files: [
+      'Amazon_Reinstatement_POA_Kit.pdf',
+      'Brand_Ungating_Verification_Pack.pdf',
+      'Store_SEO_Launch_Blueprint.pdf'
+    ]
+  },
+  'sub-ai-pro': {
+    id: 'sub-ai-pro',
+    name: 'Amazon AI Command Center Pro',
+    priceCents: 14900,
+    mode: 'subscription',
+    billing: '/month',
+    desc: 'Self-hosted Amazon Seller MCP Starter Kit (SP-API + Amazon Ads), monthly updated Pro AI skills for ChatGPT, Claude & Gemini, live 1-on-1 setup call, weekly operator Q&A, and priority Account Health desk support. Cancel anytime.',
+    files: [
+      'Amazon_Seller_MCP_Starter_Kit.zip',
       'Amazon_Reinstatement_POA_Kit.pdf',
       'Brand_Ungating_Verification_Pack.pdf',
       'Store_SEO_Launch_Blueprint.pdf'
@@ -289,7 +304,7 @@ async function sendLeadAlert(lead) {
       '',
       'This email is the durable lead record. Reply directly to answer the seller.'
     ].join('\n');
-    const tag = lead.tag === 'partner' ? 'PARTNER' : (lead.tag === 'decoder' ? 'DECODER' : 'CASE');
+    const tag = lead.tag === 'partner' ? 'PARTNER' : (lead.tag === 'decoder' ? 'DECODER' : (lead.tag === 'ai-hub' ? 'AI HUB' : 'CASE'));
     const payload = { from: RESEND_FROM, to: [ALERT_TO], subject: '[' + tag + '] ' + oneLine(lead.pillar, 70) + ' - ' + oneLine(lead.name, 60) + ' (reply same business day, usually within a few hours, 8 AM-8 PM ET)', text };
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email || '')) payload.reply_to = lead.email;
     await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + RESEND_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -644,6 +659,7 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogT
         <a href="/services/amazon-account-health-appeal">Account Health</a>
         <a href="/services/amazon-brand-ungating">Ungating</a>
         <a href="/#about">About</a>
+        <a href="/ai-hub">Free AI Hub</a>
         <a href="/decoder">Free Decoder</a>
         <a href="/blog">Blog</a>
         <a href="/compare">Compare</a>
@@ -659,6 +675,8 @@ function renderLayout({ title, description, canonicalPath, jsonLd, bodyHtml, ogT
         <a href="/">Home</a>
         <a href="/blog">Blog</a>
         <a href="/compare">Compare</a>
+        <a href="/ai-hub">Free AI Hub</a>
+        <a href="/scanner">Listing Scanner</a>
         <a href="/decoder">Notice Decoder</a>
         <a href="/checklist">Checklist</a>
         <a href="/#about">About</a>
@@ -745,21 +763,26 @@ function renderDownloadsPage(itemIds, verifiedMode, sessionId) {
   });
   const list = uniqueFiles.length ? uniqueFiles : Array.from(ALLOWED_PDFS);
 
+  const isAiPro = itemIds.includes('sub-ai-pro');
   const bodyHtml = `
     <div class="card">
       <span class="eyebrow">${verifiedMode === 'stripe' ? 'Payment Verified · Instant Access' : 'Instant Playbook Access · Support via help@accounthealthappeals.com'}</span>
       <h1>Thank you. Your downloads are ready</h1>
-      <p class="lead">Download your PDF playbooks below. If you bought a rescue service, please email your suspension notice to <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a> (never include passwords) so we can start your case.</p>
+      <p class="lead">${isAiPro
+        ? 'Welcome to Amazon AI Command Center Pro! Download your self-hosted Amazon Seller MCP Starter Kit and all three commercial playbooks below, then email <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a> with your preferred times so we can book your live 1-on-1 setup call.'
+        : 'Download your files below. If you bought a rescue service, please email your suspension notice to <a href="mailto:help@accounthealthappeals.com">help@accounthealthappeals.com</a> (never include passwords) so we can start your case.'}</p>
       <div style="display:grid;gap:12px">
-        ${list.map(f => `
+        ${list.map(f => {
+          const isZip = f.toLowerCase().endsWith('.zip');
+          return `
           <div style="padding:16px;border:1px solid var(--border);border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fcfaf6">
             <div>
-              <strong>${escapeHtml(f.replace(/_/g, ' ').replace('.pdf', ''))}</strong>
-              <div style="font-size:.82rem;color:var(--muted)">PDF Playbook · Instant Download</div>
+              <strong>${escapeHtml(f.replace(/_/g, ' ').replace(/\.(pdf|zip)$/i, ''))}</strong>
+              <div style="font-size:.82rem;color:var(--muted)">${isZip ? 'Self-Hosted Starter Kit (.zip) · Instant Download' : 'PDF Playbook · Instant Download'}</div>
             </div>
-            <a href="/api/download/${encodeURIComponent(f)}${sessionId ? '?session_id=' + encodeURIComponent(sessionId) : ''}" class="btn btn-primary" rel="nofollow">Download PDF</a>
-          </div>
-        `).join('')}
+            <a href="/api/download/${encodeURIComponent(f)}${sessionId ? '?session_id=' + encodeURIComponent(sessionId) : ''}" class="btn btn-primary" rel="nofollow">${isZip ? 'Download ZIP' : 'Download PDF'}</a>
+          </div>`;
+        }).join('')}
       </div>
     </div>`;
 
@@ -1280,7 +1303,8 @@ async function createStripeCheckoutSession(items) {
   const itemIds = items.map(i => i.id).join(',');
   params.append('mode', hasSub ? 'subscription' : 'payment');
   params.append('success_url', `${SITE_URL}/downloads?session_id={CHECKOUT_SESSION_ID}&items=${encodeURIComponent(itemIds)}`);
-  params.append('cancel_url', `${SITE_URL}/?checkout=canceled`);
+  const cancelPath = items.some(i => i.id === 'sub-ai-pro') ? '/ai-hub?checkout=canceled' : '/?checkout=canceled';
+  params.append('cancel_url', `${SITE_URL}${cancelPath}`);
   params.append('allow_promotion_codes', 'true');
   // Dynamic payment methods: do NOT set payment_method_types[]. Listing only
   // 'card' would hide wallets and BNPL. Methods shown are those enabled in the
@@ -1346,7 +1370,7 @@ const server = http.createServer(async (req, res) => {
   }
   const pathname = pathnameRaw;
   const lowerPath = pathname.toLowerCase();
-  const KNOWN_LOWER = new Set(['/decoder','/partners','/terms','/privacy','/compare','/blog','/checklist','/sitemap.xml','/robots.txt','/llms.txt','/rss.xml','/refund','/refunds','/pricing','/about']);
+  const KNOWN_LOWER = new Set(['/ai-hub','/ai-accelerator','/scanner','/decoder','/partners','/terms','/privacy','/compare','/blog','/checklist','/sitemap.xml','/robots.txt','/llms.txt','/rss.xml','/refund','/refunds','/pricing','/about']);
   const serviceSlug = pathname.startsWith('/services/') ? pathname.slice(10).toLowerCase() : '';
   if (pathname !== lowerPath && (KNOWN_LOWER.has(lowerPath) || (serviceSlug && SERVICE_PAGES[serviceSlug]))) {
     res.writeHead(301, { Location: `${SITE_URL}${serviceSlug ? '/services/' + serviceSlug : lowerPath}${urlObj.search}` });
@@ -1414,6 +1438,8 @@ const server = http.createServer(async (req, res) => {
       '## Commercial Service Pages',
       ...Object.values(SERVICE_PAGES).map(s => `- [${s.title}](${SITE_URL}/services/${s.slug}): ${s.priceRange} (${s.turnaround})`),
       `- [Transparent Competitor Pricing Comparison](${SITE_URL}/compare)`,
+      `- [Free Amazon AI Skills Hub & Private CSV Analyzers](${SITE_URL}/ai-hub): 42 free ready-made AI skills for ChatGPT, Claude & Gemini, private in-browser PPC Search Term and Business Report analyzers, plus optional $149/mo Pro Command Center with self-hosted Amazon Seller MCP kit`,
+      `- [Free Amazon Listing Risk Scanner & POA Studio](${SITE_URL}/scanner): installable PWA for checking listing policy triggers and FBA margins`,
       `- [Free Amazon Suspension Notice Decoder](${SITE_URL}/decoder): paste a notice, get a plain-English explanation and next steps`,
       `- [Partner Referral Program](${SITE_URL}/partners)`,
       `- [Free Amazon suspension first-aid checklist](${SITE_URL}/checklist)`,
@@ -1434,13 +1460,14 @@ const server = http.createServer(async (req, res) => {
     const today = new Date().toISOString().slice(0, 10);
     const urls = [
       `<url><loc>${SITE_URL}/</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>`,
+      `<url><loc>${SITE_URL}/ai-hub</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>`,
+      `<url><loc>${SITE_URL}/scanner</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>`,
       `<url><loc>${SITE_URL}/compare</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>`,
       `<url><loc>${SITE_URL}/privacy</loc><lastmod>${today}</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>`,
       `<url><loc>${SITE_URL}/terms</loc><lastmod>${today}</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>`,
       `<url><loc>${SITE_URL}/decoder</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>`,
       `<url><loc>${SITE_URL}/partners</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>`,
       `<url><loc>${SITE_URL}/checklist</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`,
-      `<url><loc>${SITE_URL}/terms</loc><lastmod>${today}</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>`,
       `<url><loc>${SITE_URL}/blog</loc><lastmod>${today}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>`,
       ...Object.keys(SERVICE_PAGES).map(s => `<url><loc>${SITE_URL}/services/${s}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.95</priority></url>`),
       ...posts.map(p => `<url><loc>${SITE_URL}/blog/${encodeURIComponent(p.slug)}</loc><lastmod>${p.updatedAt || today}</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>`),
@@ -1645,8 +1672,9 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       return res.end('File missing');
     }
+    const mime = filename.toLowerCase().endsWith('.zip') ? 'application/zip' : 'application/pdf';
     res.writeHead(200, {
-      'Content-Type': 'application/pdf',
+      'Content-Type': mime,
       'Content-Disposition': `attachment; filename="${filename}"`
     });
     return fs.createReadStream(fullPath).pipe(res);
@@ -1772,6 +1800,17 @@ const server = http.createServer(async (req, res) => {
   }
 
   const STATIC = { '/og-image.jpg': 'image/jpeg', '/hero-locked.webp': 'image/webp', '/hero-free.webp': 'image/webp', '/blog-eggs-basket.webp': 'image/webp', '/pay.js': 'text/javascript; charset=utf-8', '/scanner-manifest.json': 'application/manifest+json; charset=utf-8', '/icons/icon-192.png': 'image/png', '/icons/icon-512.png': 'image/png' };
+  if (pathname === '/ai-accelerator' && isRead) {
+    res.writeHead(301, { Location: `${SITE_URL}/ai-hub${urlObj.search}` });
+    return res.end();
+  }
+  if ((pathname === '/ai-hub' || pathname === '/ai-hub.html') && isRead) {
+    const p = path.join(PUBLIC_DIR, 'ai-hub.html');
+    if (fs.existsSync(p)) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+      return res.end(req.method === 'HEAD' ? undefined : fs.readFileSync(p));
+    }
+  }
   if ((pathname === '/scanner' || pathname === '/scanner.html') && isRead) {
     const p = path.join(PUBLIC_DIR, 'scanner.html');
     if (fs.existsSync(p)) {

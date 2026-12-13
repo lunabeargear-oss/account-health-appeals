@@ -202,6 +202,8 @@ function getScorecard(guides, blogPosts, serviceSlugs) {
   const state = loadAlgoState();
   const allPaths = new Set([
     '/',
+    '/ai-hub',
+    '/scanner',
     '/compare',
     '/blog',
     ...serviceSlugs.map(s => `/services/${s}`),

@@ -1,5 +1,207 @@
 [
   {
+    "id": "blog-ai-hub-2026",
+    "slug": "free-chatgpt-claude-gemini-skills-for-amazon-sellers",
+    "title": "ChatGPT, Claude & Gemini for Amazon Sellers: Build a Free AI Command Center (Instead of Paying $347/Month)",
+    "metaDescription": "Stop paying $347/month for gated Amazon AI prompt libraries. Use 42 free ready-made AI skills for ChatGPT, Claude, and Gemini plus 100% private in-browser Seller Central CSV analyzers.",
+    "category": "Amazon AI & Automation",
+    "publishedAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "readTime": "7 min read",
+    "author": "Lee Garr & Team — 27 Combined Years on Amazon",
+    "relatedServiceSlug": "amazon-account-health-appeal",
+    "relatedProductId": "sub-ai-pro",
+    "featuredHub": false,
+    "keywords": [
+      "ChatGPT for Amazon sellers",
+      "Claude skills for Amazon FBA",
+      "Amazon MCP server",
+      "free Amazon AI prompts",
+      "Sophie Society AI Accelerator alternative"
+    ],
+    "excerpt": "Several agencies now charge $347/month to put ChatGPT and Claude prompts behind a paywall. Here is how to run the exact same PPC, SEO, profit, inventory, and Account Health workflows free—and when a self-hosted MCP setup makes sense.",
+    "tldr": [
+      "You do not need a $347/month subscription to run proven PPC, listing SEO, FBA margin, and Account Health workflows in ChatGPT, Claude, or Gemini.",
+      "Our Free Amazon AI Hub (/ai-hub) gives every seller 42 downloadable skills and 100% local in-browser Search Term and Business Report CSV analyzers at $0.",
+      "If you want live SP-API + Amazon Ads MCP connectivity without handing your keys to a third-party agency server, our self-hosted Pro kit + 1-on-1 setup is $149/month (saving $2,376/year)."
+    ],
+    "cta": {
+      "headline": "Try all 42 Amazon AI skills free—or go Pro for $149/month",
+      "text": "Start immediately with our free skills and private CSV analyzers at /ai-hub, or unlock our self-hosted Amazon Seller MCP Starter Kit, live 1-on-1 setup call, and weekly Q&A for half the cost of $347/mo groups.",
+      "buyId": "sub-ai-pro",
+      "buyLabel": "Start AI Pro — $149/mo"
+    },
+    "sections": [
+      {
+        "heading": "Why Most Amazon Sellers Stall Out With Generic AI Prompts",
+        "paragraphs": [
+          "Opening a blank ChatGPT or Claude window and typing 'optimize my Amazon listing' produces generic fluff—and worse, AI often slips restricted medical or pesticide trigger words straight into your bullets.",
+          "What actually works across 6-, 7-, and 8-figure Seller Central accounts is combining three things: (1) structured operator prompts that enforce real Amazon math and policy rules, (2) clean snapshots of your real Search Term and Business Report numbers, and (3) a repeatable weekly operating rhythm."
+        ]
+      },
+      {
+        "heading": "The Free Stack You Can Run Today (Zero Agency Paywall)",
+        "paragraphs": [
+          "We built the Free Amazon AI Hub at AccountHealthAppeals.com/ai-hub so any seller can set this up in 10 minutes without booking a sales call:"
+        ],
+        "bullets": [
+          "42 ready-made skills formatted for Claude, ChatGPT, and Gemini—covering PPC bleeder audits, Rufus-ready SEO, main-image split-test briefs, FBA dimension overcharges, 90-day restock forecasting, variation flat-file debugging, and Account Health/Section 3 defense.",
+          "Private in-browser CSV analyzers—drop in your Sponsored Products Search Term Report or Business Report, get instant wasted-spend and conversion-leak tables locally in your browser (zero server upload), and click once to copy a data-packed AI action prompt.",
+          "Interactive Breakeven ACoS & TACoS Calculator—know your real unit profit floor before raising bids or launching a coupon."
+        ]
+      },
+      {
+        "heading": "Self-Hosted Amazon MCP: Talk to Live Seller Central Data Without Giving Away Your Keys",
+        "paragraphs": [
+          "Once sellers outgrow weekly CSV exports, the next step is Model Context Protocol (MCP)—letting Claude or ChatGPT read your Seller Central orders, FBA stock, and Amazon Ads campaigns directly.",
+          "Instead of routing your store credentials through a $347/month agency server, Amazon AI Command Center Pro ($149/month, cancel anytime) includes a zero-dependency self-hosted Amazon Seller MCP Starter Kit that runs on your own computer, logs every proposed edit for human approval, and comes with a live 1-on-1 setup call and weekly operator Q&A."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does the Free Amazon AI Hub work with Gemini as well as ChatGPT and Claude?",
+        "a": "Yes. You can switch the formatter between Claude, ChatGPT, and Gemini with one click and download individual .md skill files or the full 42-skill pack free."
+      },
+      {
+        "q": "Do you store my Seller Central CSV files?",
+        "a": "Never. Both CSV analyzers on /ai-hub run 100% inside your browser—your sales and ad numbers never leave your device."
+      }
+    ]
+  },
+  {
+    "id": "blog-ppc-bleeders-2026",
+    "slug": "how-to-cut-wasted-amazon-ppc-spend-in-10-minutes",
+    "title": "How to Find $500–$1,500/Month in Wasted Amazon PPC Spend in 10 Minutes (Free Private CSV Tool)",
+    "metaDescription": "Export one Sponsored Products Search Term Report and uncover zero-order click bleeders, high-ACoS leaks, and exact-match winners in 10 minutes without paying for expensive PPC software.",
+    "category": "Amazon PPC & Profit",
+    "publishedAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "readTime": "6 min read",
+    "author": "Lee Garr & Team — 27 Combined Years on Amazon",
+    "relatedServiceSlug": "amazon-asin-suppression-recovery",
+    "relatedProductId": "sub-ai-pro",
+    "featuredHub": false,
+    "keywords": [
+      "cut wasted Amazon PPC spend",
+      "Amazon search term report analyzer",
+      "free Amazon PPC audit tool",
+      "reduce Amazon ACoS and TACoS"
+    ],
+    "excerpt": "Most Amazon sellers bleed 15% to 25% of their ad budget on irrelevant search terms with zero orders. Here is the exact 10-minute Monday workflow to stop the leak without paying $299/month for bid software.",
+    "tldr": [
+      "Export your 30-day Sponsored Products Search Term Report every Monday and isolate every term with 8+ clicks and 0 orders.",
+      "Use Negative Exact on ambiguous terms and Negative Phrase only on clearly irrelevant root words—never blanket-negate profitable root keywords.",
+      "Run your CSV through our 100% private in-browser Search Term Analyzer at /ai-hub#analyzers to export Negative Keywords and an AI bid plan in 30 seconds."
+    ],
+    "cta": {
+      "headline": "Run your Search Term Report locally right now",
+      "text": "Our free PPC Wasted-Spend Finder runs 100% in your browser at /ai-hub#analyzers. Want live weekly PPC teardowns and our self-hosted Amazon MCP kit? Go Pro for $149/mo.",
+      "buyId": "sub-ai-pro",
+      "buyLabel": "Start AI Pro — $149/mo"
+    },
+    "sections": [
+      {
+        "heading": "Why Bid Software Misses Obvious Relevance Leaks",
+        "paragraphs": [
+          "Automated PPC rules often lower bids slowly while an irrelevant search term keeps chewing up $15 to $40 a week across three different Auto and Broad campaigns. Multiply that across 40 search terms and you are burning $1,000/month with zero sales to show for it.",
+          "A fast human-plus-AI weekly review catches irrelevant intent immediately—like shoppers searching for a completely different material, gender, size, or competitor brand."
+        ]
+      },
+      {
+        "heading": "The 3-Bucket Search Term Triage Rule",
+        "paragraphs": [
+          "Every Monday, split your 30-day Search Term Report into three clean buckets:"
+        ],
+        "bullets": [
+          "Bucket 1 — Zero-Order Bleeders (8+ clicks, 0 orders): Add clearly irrelevant terms as Negative Exact right away. If a bad root word appears 3+ times with zero sales, add it as Negative Phrase.",
+          "Bucket 2 — High-ACoS Leaks (Converting, but above your Breakeven ACoS): Do not pause them blindly—trim bids proportionally using New Bid = Current CPC x (Target ACoS / Actual ACoS), capped at a 25% reduction per week.",
+          "Bucket 3 — Exact-Match Winners (2+ orders below Target ACoS): Graduate these into a tightly controlled Exact campaign so they stop competing for budget against loose Broad traffic."
+        ]
+      },
+      {
+        "heading": "Run It Free in 30 Seconds (Zero Data Upload)",
+        "paragraphs": [
+          "Open AccountHealthAppeals.com/ai-hub#analyzers, set your Target ACoS, and drop your Search Term CSV straight into the browser. You will immediately see total wasted spend, export a clean Negative Keywords CSV, and copy a ready-to-paste action prompt for Claude, ChatGPT, or Gemini."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How many clicks should I wait before negating a zero-order search term?",
+        "a": "A practical baseline is 8 to 12 clicks (or spend equal to 1x your target cost per acquisition) on normal-priced products, or sooner if the search term is obviously unrelated to your product."
+      },
+      {
+        "q": "Should I negate winning search terms in my Auto campaign after moving them to Exact?",
+        "a": "Usually yes—adding a Negative Exact in the source Auto or Broad campaign keeps your Exact campaign in control of the bid, once the new Exact campaign has confirmed impressions."
+      }
+    ]
+  },
+  {
+    "id": "blog-weekly-ahr-2026",
+    "slug": "weekly-15-minute-amazon-account-health-checklist",
+    "title": "The 15-Minute Monday Amazon Account Health Routine That Stops Section 3 Shutdowns",
+    "metaDescription": "Most Amazon account deactivations give quiet warning signs weeks before funds freeze. Follow this 15-minute Monday Seller Central Account Health checklist to catch risks early.",
+    "category": "Account Health Defense",
+    "publishedAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "readTime": "5 min read",
+    "author": "Lee Garr & Team — 27 Combined Years on Amazon",
+    "relatedServiceSlug": "amazon-account-health-appeal",
+    "relatedProductId": "svc-ahr",
+    "featuredHub": false,
+    "keywords": [
+      "Amazon Account Health checklist",
+      "prevent Amazon Section 3 suspension",
+      "Amazon Seller Central weekly SOP",
+      "Voice of the Customer NCX check"
+    ],
+    "excerpt": "Almost every sudden Amazon shutdown leaves quiet clues days or weeks earlier—a stray Suspected IP warning, an ignored Voice of the Customer spike, or an aging inactive SKU. Here is the 15-minute Monday check that catches them first.",
+    "tldr": [
+      "Inactive and out-of-stock SKUs still trigger IP, authenticity, and restricted-product violations—delete dead listings instead of leaving them at zero inventory.",
+      "Check Performance Notifications, Account Health Rating, Voice of the Customer (NCX), and Business/Tax Verification banners every Monday morning.",
+      "Use our free Listing Risk Scanner (/scanner) and Notice Decoder (/decoder) the moment anything yellow or red appears."
+    ],
+    "cta": {
+      "headline": "Already seeing IP complaints or Account Health warnings?",
+      "text": "Decode any notice free at /decoder, or let our 27-year Amazon operator team clear your 180-day Account Health & IP violations before they stack into a suspension.",
+      "buyId": "svc-ahr",
+      "buyLabel": "Account Health & IP Defense — $549"
+    },
+    "sections": [
+      {
+        "heading": "Why Healthy Accounts Still Get Blindsided",
+        "paragraphs": [
+          "Sellers often watch sales dashboards daily while ignoring Seller Central’s Account Health tab for weeks. By the time a second or third policy hit lands inside the same 180-day window, Amazon’s repeat-violation tripwire can drop your Account Health Rating into 'At Risk' or trigger a Section 3 review.",
+          "Spending 15 calm minutes every Monday prevents 90% of preventable emergencies."
+        ]
+      },
+      {
+        "heading": "The 5-Point Monday Morning Account Health SOP",
+        "paragraphs": [
+          "Run these five checks in order (or hand this exact SOP to your operations VA):"
+        ],
+        "bullets": [
+          "1. Performance Notifications (3 min): Read every new message—including Policy Compliance, INFORM Consumers Act verification prompts, and bank/tax re-verification deadlines.",
+          "2. Account Health Dashboard (3 min): Check ODR (<1%), Late Shipment Rate (<4%), Valid Tracking (>95%), and every Policy Compliance line item—especially Suspected vs. Received IP.",
+          "3. Inactive/Zero-Stock Catalog Cleanup (3 min): Permanently delete SKUs you no longer sell so old listings cannot attract bot violations months later.",
+          "4. Voice of the Customer / NCX (3 min): Spot any ASIN drifting to 'Poor' or 'Very Poor' before Amazon suppresses the listing; fix expectation mismatches in bullets/images immediately.",
+          "5. Listing Copy Pre-Check (3 min): Before saving any new AI-assisted title or bullet edit, run it through AccountHealthAppeals.com/scanner to catch restricted pesticide/FDA/guarantee words."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Can an out-of-stock Amazon listing still get my account suspended?",
+        "a": "Yes. Amazon’s compliance bots and brand rights owners regularly scan inactive, zero-inventory SKUs. If you are done selling a product, delete the SKU from Manage All Inventory completely."
+      },
+      {
+        "q": "What should I do if I already received a warning or Section 3 notice?",
+        "a": "Do not rush a generic appeal. Paste the notice into our free Notice Decoder (/decoder) first so you know which exact trigger fired and which documents Amazon expects."
+      }
+    ]
+  },
+  {
     "id": "blog-hub-1",
     "slug": "how-amazon-account-appeal-works-step-by-step",
     "title": "How an Amazon Account Appeal Works, Step by Step",

@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const seoEngine = require('./seo-engine');
+const growthEngine = require('./growth-engine');
 
 const zlib = require('zlib');
 const pages = require('./pages');
@@ -304,7 +305,7 @@ async function sendLeadAlert(lead) {
       '',
       'This email is the durable lead record. Reply directly to answer the seller.'
     ].join('\n');
-    const tag = lead.tag === 'partner' ? 'PARTNER' : (lead.tag === 'decoder' ? 'DECODER' : (lead.tag === 'ai-hub' ? 'AI HUB' : 'CASE'));
+    const tag = lead.tag === 'partner' ? 'PARTNER' : (lead.tag === 'decoder' ? 'DECODER' : (lead.tag === 'ai-hub' ? 'AI HUB' : (lead.tag === 'lead-magnet' ? 'LEAD MAGNET' : 'CASE')));
     const payload = { from: RESEND_FROM, to: [ALERT_TO], subject: '[' + tag + '] ' + oneLine(lead.pillar, 70) + ' - ' + oneLine(lead.name, 60) + ' (reply same business day, usually within a few hours, 8 AM-8 PM ET)', text };
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email || '')) payload.reply_to = lead.email;
     await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + RESEND_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -1079,6 +1080,72 @@ function blogCtaHtml(post) {
     </div>`;
 }
 
+
+function leadMagnetHtml(sourcePath, shareTitle, shareUrl) {
+  const safeSrc = escapeHtml(sourcePath || '/blog');
+  const shareBtn = (shareTitle && shareUrl)
+    ? `<a href="https://x.com/intent/tweet?text=${encodeURIComponent(shareTitle + '\n\n' + shareUrl + '?utm_source=x&utm_medium=social')}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="border-color:var(--navy);color:var(--navy);font-size:.86rem">Share on X (Twitter)</a>`
+    : '';
+  return `
+    <section class="card" style="background:#f3f9f6;border:1.5px solid #bfe3d1" aria-label="Free Amazon Seller AI Toolkit">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+        <div>
+          <span class="eyebrow" style="background:#0d7f5f;color:#fff">Free Seller Toolkit &middot; Instant Unlock</span>
+          <h2 style="margin:6px 0 4px;font-size:1.3rem">Get Your Custom 7-Day Amazon Profit &amp; Health Checklist</h2>
+          <p style="margin:0;color:var(--muted);font-size:.94rem">Tell us your #1 bottleneck below to unlock a tailored 3-step action plan + our 42 free ChatGPT, Claude &amp; Gemini Amazon skills.</p>
+        </div>
+        ${shareBtn}
+      </div>
+      <form class="aha-lead-magnet-form" data-source="${safeSrc}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end">
+        <div>
+          <label style="display:block;font-size:.82rem;font-weight:700;margin-bottom:4px">Email Address</label>
+          <input type="email" name="email" required placeholder="you@yourbrand.com" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #cbd8d2;font-size:.92rem;background:#fff" />
+        </div>
+        <div>
+          <label style="display:block;font-size:.82rem;font-weight:700;margin-bottom:4px">#1 Store Focus</label>
+          <select name="focus" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #cbd8d2;font-size:.92rem;background:#fff">
+            <option value="Cut Wasted PPC Spend">Cut Wasted PPC Spend</option>
+            <option value="Protect or Fix Account Health">Protect or Fix Account Health</option>
+            <option value="Lift Listing SEO & Conversion">Lift Listing SEO &amp; Conversion</option>
+            <option value="Audit FBA Fees & Margins">Audit FBA Fees &amp; Margins</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="min-height:42px;cursor:pointer">Unlock My Free Plan</button>
+      </form>
+      <div class="aha-lead-magnet-out" style="display:none;margin-top:14px;padding:14px;border-radius:12px;background:#fff;border:1px solid #bfe3d1;font-size:.92rem"></div>
+    </section>
+    <script>
+    (function(){
+      if(window.__ahaLeadMagnetBound)return; window.__ahaLeadMagnetBound=true;
+      var PLANS={
+        'Cut Wasted PPC Spend':['1. Drop your 30-day Search Term CSV into our private in-browser analyzer (zero upload) to flag 0-order bleeders.','2. Export the Negative Exact CSV and run our "Search Term Bleeder Audit" AI skill.','3. Graduate 2+ order winners below your breakeven ACoS into controlled Exact campaigns.'],
+        'Protect or Fix Account Health':['1. Paste any Seller Central warning into our free Notice Decoder to verify which trigger fired.','2. Run live titles and bullets through our free Listing Risk Scanner to scrub pesticide/FDA triggers.','3. Follow the 15-minute Monday Account Health checklist and delete zero-stock dead SKUs.'],
+        'Lift Listing SEO & Conversion':['1. Upload your Business Report CSV in our private analyzer to spot high-session ASINs under 10% CVR.','2. Run our free "Rufus AI-Search Listing Rewriter" and "Main Image CTR Brief" skills.','3. Re-check the revised copy in our free Listing Risk Scanner before saving in Seller Central.'],
+        'Audit FBA Fees & Margins':['1. Enter your unit price, COGS, and FBA fees in our free Breakeven TACoS Calculator.','2. Run our "FBA Dimension Overcharge & Cubiscan Claim Finder" AI skill on top-20 SKUs.','3. Trim ad bids or test a $1-$2 price lift on any SKU sitting below 15% net margin.']
+      };
+      document.addEventListener('submit', function(e){
+        var f=e.target.closest&&e.target.closest('.aha-lead-magnet-form');
+        if(!f)return;
+        e.preventDefault();
+        var email=(f.querySelector('[name="email"]')||{}).value||'';
+        var focus=(f.querySelector('[name="focus"]')||{}).value||'Cut Wasted PPC Spend';
+        var btn=f.querySelector('button[type="submit"]');
+        var out=f.parentElement.querySelector('.aha-lead-magnet-out');
+        var src=f.getAttribute('data-source')||location.pathname;
+        if(btn){btn.disabled=true;btn.textContent='Unlocking...';}
+        fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Blog Seller Lead',email:email.trim(),tag:'lead-magnet',source:src,pillar:'Seller Toolkit',detail:focus,notes:'Unlocked 7-day checklist from '+src})}).catch(function(){});
+        try{fetch('/api/seo/signal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,event:'lead_submit'})}).catch(function(){});}catch(err){}
+        var steps=PLANS[focus]||PLANS['Cut Wasted PPC Spend'];
+        if(out){
+          out.style.display='block';
+          out.innerHTML='<strong>Your 3-Step Quick-Win Plan ('+focus.replace(/</g,'&lt;')+'):</strong><ul style="margin:8px 0 12px;padding-left:18px">'+steps.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/ai-hub" class="btn btn-primary" style="font-size:.86rem">Open 42 Free AI Skills &amp; CSV Tools</a><a href="/ai-hub#pro" class="btn btn-ghost" style="border-color:#0F2740;color:#0F2740;font-size:.86rem">Go Pro &mdash; $149/mo (Half of $347/mo)</a></div>';
+        }
+        if(btn){btn.textContent='Plan Unlocked';}
+      });
+    })();
+    </script>`;
+}
+
 function renderBlogIndex(posts) {
   const ordered = sortBlogPosts(posts);
   const hubs = ordered.filter(p => p.featuredHub);
@@ -1121,6 +1188,7 @@ function renderBlogIndex(posts) {
           </a>`).join('')}
       </div>
     </section>` : ''}
+    ${leadMagnetHtml('/blog', 'Free Amazon Seller Guides & 42 AI Skills for ChatGPT, Claude & Gemini', `${SITE_URL}/blog`)}
     ${rest.length ? `<h2>More articles</h2><div class="grid">${rest.map(card).join('')}</div>` : ''}`;
 
   return renderLayout({
@@ -1197,6 +1265,7 @@ function renderBlogPost(post, allPosts) {
       <h2 style="margin-top:0">Frequently Asked Questions</h2>
       ${post.faqs.map(f => `<div class="faq-item"><h3>${escapeHtml(f.q)}</h3><p style="margin-bottom:0">${escapeHtml(f.a)}</p></div>`).join('')}
     </div>` : ''}
+    ${leadMagnetHtml(`/blog/${post.slug}`, post.title, `${SITE_URL}/blog/${post.slug}`)}
     ${blogCtaHtml(post)}
     ${related.length ? `<h2>More Operator Playbooks</h2><div class="grid">${related.map(r => `<a href="/blog/${encodeURIComponent(r.slug)}" class="card" style="margin-bottom:0;display:block"><h3>${escapeHtml(r.title)}</h3><p style="font-size:.88rem;color:var(--muted);margin-bottom:8px">${escapeHtml(r.excerpt.slice(0, 120))}...</p><strong style="font-size:.85rem">Read Article &rarr;</strong></a>`).join('')}</div>` : ''}`;
 
@@ -1250,6 +1319,7 @@ function renderGuidePage(guide, allGuides) {
         ${(guide.steps || []).map((step, i) => `<li><span class="step-num">${i + 1}</span><span>${escapeHtml(step)}</span></li>`).join('')}
       </ol>
     </section>
+    ${leadMagnetHtml(canonicalPath, guide.title, `${SITE_URL}${canonicalPath}`)}
     <section class="cta-box">
       <div style="max-width:560px">
         <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#8be4e0;font-weight:700">Recommended Digital Kit</div>
@@ -1412,6 +1482,7 @@ const server = http.createServer(async (req, res) => {
       'User-agent: *',
       'Allow: /',
       'Disallow: /downloads',
+      'Disallow: /growth-studio',
       'Disallow: /api/',
       '',
       'User-agent: GPTBot',
@@ -1718,6 +1789,82 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+
+  if ((pathname === '/growth-studio' || pathname === '/growth-studio.html') && isRead) {
+    const p = path.join(PUBLIC_DIR, 'growth-studio.html');
+    if (fs.existsSync(p)) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store' });
+      return res.end(req.method === 'HEAD' ? undefined : fs.readFileSync(p));
+    }
+  }
+
+  if (pathname === '/api/growth/overview' && isRead) {
+    if (!isAdmin(req)) return denyAdmin(res);
+    const blogPosts = readJson(BLOG_FILE, []);
+    const queue = growthEngine.loadQueue(SITE_URL, blogPosts);
+    const drip = growthEngine.getDripStatus(blogPosts);
+    const xCfg = growthEngine.getXConfig();
+    return sendJson(res, 200, {
+      queue,
+      drip,
+      xApi: { configured: xCfg.configured, autoPostEnabled: xCfg.autoPostEnabled }
+    });
+  }
+
+  if (pathname === '/api/growth/queue' && req.method === 'POST') {
+    if (!isAdmin(req)) return denyAdmin(res);
+    try {
+      const body = await parseBody(req);
+      if (!String(body.text || '').trim()) return sendJson(res, 400, { error: 'Post text is required.' });
+      const item = growthEngine.addCustomPost(body);
+      return sendJson(res, 201, { item });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
+  }
+
+  if (pathname === '/api/growth/sync' && req.method === 'POST') {
+    if (!isAdmin(req)) return denyAdmin(res);
+    const blogPosts = readJson(BLOG_FILE, []);
+    const result = growthEngine.syncQueueWithBlogs(SITE_URL, blogPosts);
+    return sendJson(res, 200, result);
+  }
+
+  if (pathname === '/api/growth/status' && req.method === 'POST') {
+    if (!isAdmin(req)) return denyAdmin(res);
+    try {
+      const body = await parseBody(req);
+      const item = growthEngine.updatePostStatus(body.id, body.status === 'published' ? 'published' : 'draft');
+      if (!item) return sendJson(res, 404, { error: 'Post not found.' });
+      return sendJson(res, 200, { item });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
+  }
+
+  if (pathname === '/api/growth/publish-x' && req.method === 'POST') {
+    if (!isAdmin(req)) return denyAdmin(res);
+    try {
+      const body = await parseBody(req);
+      const blogPosts = readJson(BLOG_FILE, []);
+      const queue = growthEngine.loadQueue(SITE_URL, blogPosts);
+      const item = queue.find(q => q.id === body.id);
+      const textToPost = item ? item.text.split(/\n\n2\//)[0] : String(body.text || '').trim();
+      if (!textToPost) return sendJson(res, 400, { error: 'No post text provided.' });
+      const published = await growthEngine.publishTweetToX(textToPost);
+      if (item) growthEngine.updatePostStatus(item.id, 'published', published.url);
+      return sendJson(res, 200, { published });
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
+  }
+
+  if (pathname === '/api/growth/publish-next-blog' && req.method === 'POST') {
+    if (!isAdmin(req)) return denyAdmin(res);
+    const result = growthEngine.publishNextDripBlog(BLOG_FILE, SITE_URL);
+    return sendJson(res, 200, result);
+  }
+
   if (pathname === '/api/leads' && isRead) {
     if (!isAdmin(req)) return denyAdmin(res);
     return sendJson(res, 200, { leads: readJson(LEADS_FILE, []) });
@@ -1742,7 +1889,7 @@ const server = http.createServer(async (req, res) => {
         title: String(body.title || detail || 'New Lead'),
         detail,
         notes,
-        tag: body.type === 'partner' ? 'partner' : (body.source === 'decoder' ? 'decoder' : 'case'),
+        tag: body.tag === 'ai-hub' || body.source === '/ai-hub' ? 'ai-hub' : (body.tag === 'lead-magnet' ? 'lead-magnet' : (body.type === 'partner' ? 'partner' : (body.source === 'decoder' ? 'decoder' : 'case'))),
         status: String(body.status || 'New'),
         createdAt: new Date().toISOString(),
         time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0F2740" />
+  <title>Owner Growth &amp; Lead Generator Studio | AccountHealthAppeals.com</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], serif: ['Georgia', 'serif'] },
+          colors: {
+            aha: { navy: '#0F2740', navy2: '#1a3a55', cream: '#F7F4EE', paper: '#fffdf9', line: '#e3d8c6', green: '#0d7f5f', greenDark: '#0a664c', urgent: '#C4472C' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F7F4EE; color: #1b2a36; }
+    h1, h2, h3 { font-family: Georgia, serif; }
+    .tab-on { background: #0d7f5f; color: #fff; }
+    .tab-off { color: #dbe6f0; }
+    .tab-off:hover { background: rgba(255,255,255,.12); color: #fff; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="bg-aha-navy text-white border-b border-white/10 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <img src="/mascot-stbernard.png" alt="AccountHealthAppeals" class="w-9 h-9 rounded-full bg-white object-cover ring-2 ring-emerald-300/40" />
+        <div class="leading-tight">
+          <div class="font-extrabold text-sm sm:text-base">Owner Growth Studio</div>
+          <div class="text-[11px] text-emerald-300 font-semibold">Private Lead Generator &middot; Hidden from Public Nav</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 bg-aha-navy2 p-1 rounded-xl border border-white/10">
+        <button type="button" data-gtab="social" class="gtab tab-on px-3 py-1.5 rounded-lg text-xs font-bold transition">X &amp; Social Queue</button>
+        <button type="button" data-gtab="blog" class="gtab tab-off px-3 py-1.5 rounded-lg text-xs font-bold transition">Blog Advice Drip</button>
+        <button type="button" data-gtab="leads" class="gtab tab-off px-3 py-1.5 rounded-lg text-xs font-bold transition">Captured Leads</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="/ai-hub" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">Open AI Hub</a>
+        <a href="/blog" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold">Open Blog</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Admin Key Gate -->
+    <section id="auth-gate" class="max-w-md mx-auto bg-aha-paper rounded-2xl border border-aha-line p-6 shadow-sm space-y-4 mt-8">
+      <div class="flex items-center gap-2 text-aha-navy">
+        <i data-lucide="key-round" class="w-5 h-5 text-aha-green"></i>
+        <h1 class="text-xl font-bold">Unlock Owner Growth Studio</h1>
+      </div>
+      <p class="text-sm text-slate-600">Enter your Render <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">OWNER_ADMIN_KEY</code> to manage your lead pipeline, publish advice articles to <code class="text-xs bg-stone-100 px-1.5 py-0.5 rounded">/blog</code>, and post to X (Twitter).</p>
+      <form id="auth-form" class="space-y-3">
+        <input id="admin-key-input" type="password" required placeholder="Paste OWNER_ADMIN_KEY..." class="w-full rounded-xl border border-aha-line bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-aha-green" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-aha-navy hover:bg-aha-navy2 text-white text-sm font-bold transition">Unlock Studio</button>
+        <p id="auth-error" class="text-xs font-bold text-red-700"></p>
+      </form>
+    </section>
+
+    <!-- Unlocked Workspace -->
+    <div id="studio-app" class="hidden space-y-6">
+      <!-- Mobile Tabs -->
+      <div class="md:hidden flex gap-1 bg-aha-paper border border-aha-line rounded-xl p-1">
+        <button type="button" data-gtab="social" class="gtab-m flex-1 py-2 rounded-lg text-xs font-bold bg-aha-navy text-white">X &amp; Social</button>
+        <button type="button" data-gtab="blog" class="gtab-m flex-1 py-2 rounded-lg text-xs font-bold text-slate-600">Blog Drip</button>
+        <button type="button" data-gtab="leads" class="gtab-m flex-1 py-2 rounded-lg text-xs font-bold text-slate-600">Leads</button>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="bg-aha-paper rounded-xl border border-aha-line p-4">
+          <div class="text-[11px] font-bold uppercase text-slate-500">Captured Leads</div>
+          <div id="stat-leads" class="text-2xl font-extrabold text-aha-navy mt-0.5">0</div>
+        </div>
+        <div class="bg-aha-paper rounded-xl border border-aha-line p-4">
+          <div class="text-[11px] font-bold uppercase text-slate-500">Live Blog Articles</div>
+          <div id="stat-blogs" class="text-2xl font-extrabold text-aha-navy mt-0.5">0</div>
+        </div>
+        <div class="bg-aha-paper rounded-xl border border-aha-line p-4">
+          <div class="text-[11px] font-bold uppercase text-slate-500">Queued Blog Drips</div>
+          <div id="stat-drips" class="text-2xl font-extrabold text-aha-green mt-0.5">0</div>
+        </div>
+        <div class="bg-aha-paper rounded-xl border border-aha-line p-4">
+          <div class="text-[11px] font-bold uppercase text-slate-500">Social Drafts Ready</div>
+          <div id="stat-drafts" class="text-2xl font-extrabold text-aha-navy mt-0.5">0</div>
+        </div>
+        <div class="bg-aha-paper rounded-xl border border-aha-line p-4">
+          <div class="text-[11px] font-bold uppercase text-slate-500">X API Status</div>
+          <div id="stat-xapi" class="text-sm font-extrabold text-amber-700 mt-1.5">1-Click Web Mode</div>
+        </div>
+      </div>
+
+      <!-- PANEL 1: X & SOCIAL QUEUE -->
+      <section id="gpanel-social" class="gpanel space-y-4">
+        <div class="bg-aha-paper rounded-2xl border border-aha-line p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-aha-navy">X (Twitter) &amp; Seller Community Queue</h2>
+            <p class="text-sm text-slate-600 mt-0.5">Every post drives sellers back to <code class="text-xs bg-stone-100 px-1 rounded">/ai-hub</code>, <code class="text-xs bg-stone-100 px-1 rounded">/blog</code>, <code class="text-xs bg-stone-100 px-1 rounded">/scanner</code>, or <code class="text-xs bg-stone-100 px-1 rounded">/decoder</code> with UTM tracking. Nothing auto-posts without your click.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button id="sync-social-btn" type="button" class="px-3.5 py-2 rounded-xl bg-aha-navy hover:bg-aha-navy2 text-white text-xs font-bold transition">Sync Posts from Blog</button>
+            <button id="toggle-composer-btn" type="button" class="px-3.5 py-2 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-xs font-bold transition">+ New Post Draft</button>
+          </div>
+        </div>
+
+        <!-- Custom Post Composer -->
+        <form id="custom-post-form" class="hidden bg-aha-paper rounded-2xl border border-aha-line p-5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <select id="cp-channel" class="rounded-xl border border-aha-line bg-white px-3 py-2 text-sm">
+              <option value="X (Twitter)">X (Twitter)</option>
+              <option value="Facebook / LinkedIn Group">Facebook / LinkedIn Group</option>
+              <option value="Reddit (Value-First Reply)">Reddit (Value-First Reply)</option>
+            </select>
+            <input id="cp-topic" type="text" placeholder="Topic (e.g., FBA Fee Audit)" class="rounded-xl border border-aha-line bg-white px-3 py-2 text-sm" />
+            <input id="cp-format" type="text" value="Single Post" class="rounded-xl border border-aha-line bg-white px-3 py-2 text-sm" />
+          </div>
+          <textarea id="cp-text" rows="3" required placeholder="Write your value-first seller advice post (include https://accounthealthappeals.com/ai-hub)..." class="w-full rounded-xl border border-aha-line bg-white px-3.5 py-2.5 text-sm"></textarea>
+          <div class="flex justify-end gap-2">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-aha-green text-white text-xs font-bold">Save to Queue</button>
+          </div>
+        </form>
+
+        <!-- Channel Filter -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-sfilter="all" class="sfilter px-3 py-1.5 rounded-full text-xs font-bold bg-aha-navy text-white">All Posts</button>
+          <button type="button" data-sfilter="X (Twitter)" class="sfilter px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-aha-line text-aha-navy">X (Twitter)</button>
+          <button type="button" data-sfilter="Facebook / LinkedIn Group" class="sfilter px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-aha-line text-aha-navy">FB / LinkedIn</button>
+          <button type="button" data-sfilter="Reddit (Value-First Reply)" class="sfilter px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-aha-line text-aha-navy">Reddit Templates</button>
+        </div>
+
+        <div id="social-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- PANEL 2: BLOG ADVICE DRIP -->
+      <section id="gpanel-blog" class="gpanel hidden space-y-5">
+        <div class="bg-aha-paper rounded-2xl border border-aha-line p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-aha-navy">Built-In Blog Advice Drip Engine</h2>
+            <p class="text-sm text-slate-600 mt-0.5">Publish fresh SEO seller advice articles directly onto <code class="text-xs bg-stone-100 px-1 rounded">/blog</code>, <code class="text-xs bg-stone-100 px-1 rounded">/sitemap.xml</code>, <code class="text-xs bg-stone-100 px-1 rounded">/rss.xml</code>, and auto-queue an X promo post in one click.</p>
+          </div>
+          <button id="publish-next-blog-btn" type="button" class="px-4 py-2.5 rounded-xl bg-aha-green hover:bg-aha-greenDark text-white text-xs sm:text-sm font-bold transition shrink-0">
+            Publish Next Queued Article to /blog
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 bg-aha-paper rounded-2xl border border-aha-line p-5 space-y-3">
+            <h3 class="text-lg font-bold text-aha-navy">Queued Ready-to-Publish Articles</h3>
+            <div id="drip-queue-list" class="space-y-2.5 text-sm"></div>
+          </div>
+          <div class="lg:col-span-7 bg-aha-paper rounded-2xl border border-aha-line p-5 space-y-3">
+            <h3 class="text-lg font-bold text-aha-navy">Live Articles on /blog</h3>
+            <div id="live-blog-list" class="divide-y divide-aha-line text-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: CAPTURED LEADS -->
+      <section id="gpanel-leads" class="gpanel hidden space-y-4">
+        <div class="bg-aha-paper rounded-2xl border border-aha-line p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-aha-navy">Captured Seller Leads</h2>
+            <p class="text-sm text-slate-600 mt-0.5">Every seller from the Blog Lead Magnet, AI Hub Setup Form, Notice Decoder, and Homepage Case Review lands here.</p>
+          </div>
+          <button id="export-leads-btn" type="button" class="px-4 py-2 rounded-xl bg-aha-navy hover:bg-aha-navy2 text-white text-xs font-bold transition shrink-0">Export Leads CSV</button>
+        </div>
+
+        <div class="overflow-x-auto bg-aha-paper rounded-2xl border border-aha-line">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-aha-navy text-white text-xs">
+              <tr>
+                <th class="px-4 py-2.5">Name / Email</th>
+                <th class="px-4 py-2.5">Source / Tag</th>
+                <th class="px-4 py-2.5">Focus / Issue</th>
+                <th class="px-4 py-2.5">Notes</th>
+                <th class="px-4 py-2.5">Time</th>
+              </tr>
+            </thead>
+            <tbody id="leads-tbody" class="divide-y divide-aha-line"></tbody>
+          </table>
+        </div>
+
+        <div class="bg-aha-paper rounded-2xl border border-aha-line p-5 text-xs text-slate-600 space-y-2">
+          <div class="font-bold text-aha-navy text-sm">Optional: Enable Direct Server-Side X (Twitter) API Publishing on Render</div>
+          <p>Even without API keys, every X post above has a <strong>1-Click Post on X</strong> button. If you want direct 1-click API publishing from this studio, add these 4 keys in Render &rarr; Environment Variables (keep <code class="bg-stone-100 px-1 rounded">AUTO_POST_X=false</code> so posts always wait for your click):</p>
+          <code class="block bg-slate-900 text-emerald-300 p-3 rounded-xl overflow-x-auto">X_API_KEY=... &nbsp; X_API_SECRET=... &nbsp; X_ACCESS_TOKEN=... &nbsp; X_ACCESS_SECRET=... &nbsp; AUTO_POST_X=false</code>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="gtoast" class="fixed bottom-5 right-5 z-50 hidden bg-aha-navy text-white px-4 py-3 rounded-xl shadow-lg text-xs font-bold"></div>
+
+  <script>
+  (function() {
+    let adminKey = sessionStorage.getItem('aha_owner_key') || '';
+    let state = { queue: [], leads: [], blogs: [], drip: {}, xApi: {} };
+    let socialFilter = 'all';
+
+    const $ = (s, r) => (r || document).querySelector(s);
+    const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+    const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function toast(msg) {
+      const el = $('#gtoast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__gt);
+      window.__gt = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        ...opts,
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': adminKey, ...(opts.headers || {}) }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+      return data;
+    }
+
+    async function loadDashboard() {
+      const [overview, leadsData, blogData] = await Promise.all([
+        api('/api/growth/overview'),
+        api('/api/leads'),
+        fetch('/api/blog').then(r => r.json())
+      ]);
+      state.queue = overview.queue || [];
+      state.drip = overview.drip || {};
+      state.xApi = overview.xApi || {};
+      state.leads = leadsData.leads || [];
+      state.blogs = blogData.posts || [];
+
+      $('#auth-gate').classList.add('hidden');
+      $('#studio-app').classList.remove('hidden');
+
+      $('#stat-leads').textContent = String(state.leads.length);
+      $('#stat-blogs').textContent = String(state.blogs.length);
+      $('#stat-drips').textContent = String(state.drip.queuedCount || 0);
+      $('#stat-drafts').textContent = String(state.queue.filter(q => q.status !== 'published').length);
+      $('#stat-xapi').textContent = state.xApi.configured ? 'X API Connected' : '1-Click Web Mode';
+      $('#stat-xapi').className = 'text-sm font-extrabold mt-1.5 ' + (state.xApi.configured ? 'text-aha-green' : 'text-amber-700');
+
+      renderSocial();
+      renderBlogs();
+      renderLeads();
+    }
+
+    function renderSocial() {
+      const items = state.queue.filter(q => socialFilter === 'all' || q.channel === socialFilter);
+      const wrap = $('#social-list');
+      if (!items.length) {
+        wrap.innerHTML = '<div class="col-span-full bg-aha-paper rounded-2xl border border-aha-line p-6 text-center text-sm text-slate-500">No posts in this channel yet.</div>';
+        return;
+      }
+      wrap.innerHTML = items.map(item => {
+        const isX = item.channel === 'X (Twitter)';
+        const isPub = item.status === 'published';
+        const firstTweet = item.text.split(/\n\n2\//)[0].slice(0, 280);
+        const intentUrl = 'https://x.com/intent/tweet?text=' + encodeURIComponent(firstTweet);
+        return `
+          <article class="bg-aha-paper rounded-2xl border border-aha-line p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-full font-bold bg-aha-navy text-white">${esc(item.channel)}</span>
+                  <span class="px-2 py-0.5 rounded-full font-semibold bg-aha-cream border border-aha-line text-slate-700">${esc(item.topic || item.format)}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full font-bold ${isPub ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${isPub ? 'Published' : 'Draft'}</span>
+              </div>
+              <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-800 bg-white border border-aha-line/80 rounded-xl p-3 leading-relaxed">${esc(item.text)}</pre>
+              <div class="text-[11px] text-slate-500 flex justify-between">
+                <span>${item.text.length} chars ${isX && item.format === 'Single Post' ? (item.text.length <= 280 ? '· fits 1 tweet' : '· trim to 280') : ''}</span>
+                ${item.publishedUrl ? `<a href="${esc(item.publishedUrl)}" target="_blank" rel="noopener noreferrer" class="text-aha-green font-bold underline">View Live Post &rarr;</a>` : ''}
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-aha-line/70">
+              ${isX ? `<a href="${intentUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-black text-white text-xs font-bold">Post on X Now</a>` : ''}
+              ${isX && state.xApi.configured && !isPub ? `<button type="button" data-xapi-post="${esc(item.id)}" class="px-3 py-1.5 rounded-lg bg-aha-green hover:bg-aha-greenDark text-white text-xs font-bold">Publish via X API</button>` : ''}
+              <button type="button" data-copy-post="${esc(item.id)}" class="px-3 py-1.5 rounded-lg bg-white border border-aha-line hover:bg-aha-cream text-aha-navy text-xs font-bold">Copy</button>
+              <button type="button" data-toggle-pub="${esc(item.id)}" class="px-3 py-1.5 rounded-lg bg-white border border-aha-line hover:bg-aha-cream text-slate-700 text-xs font-bold">${isPub ? 'Mark Draft' : 'Mark Published'}</button>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderBlogs() {
+      const q = state.drip.queuedArticles || [];
+      $('#drip-queue-list').innerHTML = q.length
+        ? q.map((a, i) => `<div class="p-3 rounded-xl bg-aha-cream border border-aha-line"><div class="text-[11px] font-bold text-aha-green uppercase">#${i + 1} Next &middot; ${esc(a.category)}</div><div class="font-bold text-aha-navy mt-0.5">${esc(a.title)}</div></div>`).join('')
+        : '<p class="text-slate-500">All built-in advice articles are already published on /blog.</p>';
+
+      $('#live-blog-list').innerHTML = state.blogs.map(p => {
+        const shareUrl = 'https://x.com/intent/tweet?text=' + encodeURIComponent(`${p.title}\n\nhttps://accounthealthappeals.com/blog/${p.slug}?utm_source=x&utm_medium=social`);
+        return `<div class="py-3 flex items-center justify-between gap-3"><div><a href="/blog/${encodeURIComponent(p.slug)}" target="_blank" class="font-bold text-aha-navy hover:underline">${esc(p.title)}</a><div class="text-xs text-slate-500">${esc(p.category)} &middot; ${esc(p.publishedAt)}</div></div><a href="${shareUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold shrink-0">Tweet</a></div>`;
+      }).join('');
+    }
+
+    function renderLeads() {
+      const tb = $('#leads-tbody');
+      if (!state.leads.length) {
+        tb.innerHTML = '<tr><td colspan="5" class="px-4 py-8 text-center text-slate-500">No leads captured yet. Submit the Blog Lead Magnet or AI Hub form to test.</td></tr>';
+        return;
+      }
+      tb.innerHTML = state.leads.map(l => `
+        <tr class="hover:bg-aha-cream/50">
+          <td class="px-4 py-2.5"><div class="font-bold text-aha-navy">${esc(l.name)}</div><div class="text-xs text-aha-green">${esc(l.email)}</div></td>
+          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-aha-cream border border-aha-line">${esc(l.tag || l.source || 'site')}</span></td>
+          <td class="px-4 py-2.5 font-semibold">${esc(l.detail || l.title)}</td>
+          <td class="px-4 py-2.5 text-slate-600 max-w-xs truncate">${esc(l.notes)}</td>
+          <td class="px-4 py-2.5 text-xs text-slate-500">${esc(l.createdAt ? l.createdAt.slice(0, 16).replace('T', ' ') : (l.time || ''))}</td>
+        </tr>`).join('');
+    }
+
+    // Tabs
+    function switchGTab(name) {
+      $$('.gpanel').forEach(p => p.classList.toggle('hidden', p.id !== 'gpanel-' + name));
+      $$('.gtab').forEach(b => {
+        const on = b.getAttribute('data-gtab') === name;
+        b.classList.toggle('tab-on', on);
+        b.classList.toggle('tab-off', !on);
+      });
+      $$('.gtab-m').forEach(b => {
+        const on = b.getAttribute('data-gtab') === name;
+        b.className = 'gtab-m flex-1 py-2 rounded-lg text-xs font-bold ' + (on ? 'bg-aha-navy text-white' : 'text-slate-600');
+      });
+    }
+    $$('[data-gtab]').forEach(b => b.addEventListener('click', () => switchGTab(b.getAttribute('data-gtab'))));
+
+    $$('.sfilter').forEach(b => b.addEventListener('click', () => {
+      socialFilter = b.getAttribute('data-sfilter');
+      $$('.sfilter').forEach(x => {
+        const on = x.getAttribute('data-sfilter') === socialFilter;
+        x.className = 'sfilter px-3 py-1.5 rounded-full text-xs font-bold ' + (on ? 'bg-aha-navy text-white' : 'bg-white border border-aha-line text-aha-navy');
+      });
+      renderSocial();
+    }));
+
+    $('#auth-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      adminKey = $('#admin-key-input').value.trim();
+      $('#auth-error').textContent = '';
+      try {
+        await loadDashboard();
+        sessionStorage.setItem('aha_owner_key', adminKey);
+      } catch (err) {
+        adminKey = '';
+        $('#auth-error').textContent = err.message || 'Invalid admin key.';
+      }
+    });
+
+    $('#toggle-composer-btn').addEventListener('click', () => $('#custom-post-form').classList.toggle('hidden'));
+
+    $('#custom-post-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        await api('/api/growth/queue', {
+          method: 'POST',
+          body: JSON.stringify({
+            channel: $('#cp-channel').value,
+            topic: $('#cp-topic').value,
+            format: $('#cp-format').value,
+            text: $('#cp-text').value
+          })
+        });
+        e.target.reset();
+        $('#custom-post-form').classList.add('hidden');
+        await loadDashboard();
+        toast('Added post draft to queue.');
+      } catch (err) { toast(err.message); }
+    });
+
+    $('#sync-social-btn').addEventListener('click', async () => {
+      try {
+        const r = await api('/api/growth/sync', { method: 'POST', body: '{}' });
+        await loadDashboard();
+        toast(r.added ? `Generated ${r.added} new X post(s) from your blog!` : 'Social queue is already synced with all blog articles.');
+      } catch (err) { toast(err.message); }
+    });
+
+    $('#publish-next-blog-btn').addEventListener('click', async () => {
+      try {
+        const r = await api('/api/growth/publish-next-blog', { method: 'POST', body: '{}' });
+        await loadDashboard();
+        toast(r.published ? `Published "${r.post.title}" to /blog!` : r.reason);
+      } catch (err) { toast(err.message); }
+    });
+
+    $('#social-list').addEventListener('click', async e => {
+      const copyBtn = e.target.closest('[data-copy-post]');
+      if (copyBtn) {
+        const item = state.queue.find(q => q.id === copyBtn.getAttribute('data-copy-post'));
+        if (item) navigator.clipboard.writeText(item.text).then(() => toast('Copied post text!'));
+        return;
+      }
+      const toggleBtn = e.target.closest('[data-toggle-pub]');
+      if (toggleBtn) {
+        const item = state.queue.find(q => q.id === toggleBtn.getAttribute('data-toggle-pub'));
+        if (!item) return;
+        const nextStatus = item.status === 'published' ? 'draft' : 'published';
+        await api('/api/growth/status', { method: 'POST', body: JSON.stringify({ id: item.id, status: nextStatus }) });
+        await loadDashboard();
+        toast(`Marked post as ${nextStatus}.`);
+        return;
+      }
+      const xBtn = e.target.closest('[data-xapi-post]');
+      if (xBtn) {
+        const id = xBtn.getAttribute('data-xapi-post');
+        xBtn.disabled = true;
+        xBtn.textContent = 'Publishing...';
+        try {
+          const r = await api('/api/growth/publish-x', { method: 'POST', body: JSON.stringify({ id }) });
+          await loadDashboard();
+          toast('Published live to X (Twitter)!');
+        } catch (err) {
+          xBtn.disabled = false;
+          xBtn.textContent = 'Publish via X API';
+          toast(err.message);
+        }
+      }
+    });
+
+    $('#export-leads-btn').addEventListener('click', () => {
+      if (!state.leads.length) return toast('No leads to export yet.');
+      const csv = ['Name,Email,Tag,Detail,Notes,Time']
+        .concat(state.leads.map(l => [l.name, l.email, l.tag || '', l.detail || '', l.notes || '', l.createdAt || l.time || ''].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')))
+        .join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'accounthealthappeals-leads.csv';
+      a.click();
+      toast('Exported leads CSV.');
+    });
+
+    if (window.lucide) lucide.createIcons();
+    if (adminKey) loadDashboard().catch(() => { adminKey = ''; sessionStorage.removeItem('aha_owner_key'); });
+  })();
+  </script>
+</body>
+</html>

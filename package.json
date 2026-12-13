@@ -1,0 +1,7 @@
+{
+  "name": "account-health-appeals-root",
+  "private": true,
+  "description": "Shim so the service starts when Render runs from the repo root (app lives in account-health-appeals/).",
+  "scripts": { "start": "node account-health-appeals/server.js" },
+  "engines": { "node": ">=18.0.0" }
+}
